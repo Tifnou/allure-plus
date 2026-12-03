@@ -981,6 +981,13 @@ function renderHeroStats(stats) {
     if (vo2StatEl && typeof vo2maxGarminColor === 'function') {
       vo2StatEl.style.color = vo2maxGarminColor(vo2Display, profSex, profAge);
     }
+    // VMA estimée dans le coin de la tuile : même conversion unique que partout (calcVMA, test VMA pris en compte).
+    const vmaCorner = el('dash-vma-corner');
+    if (vmaCorner && typeof calcVMA === 'function') {
+      const vmaEst = calcVMA(vo2Display, profSex);
+      if (vmaEst) { setVal('dash-vma-value', vmaEst.toFixed(1).replace('.', ',')); vmaCorner.hidden = false; }
+      else vmaCorner.hidden = true;
+    }
     if (typeof vo2maxLabel === 'function') setVal('dash-vo2-label', vo2maxLabel(vo2Display, profSex, profAge));
     if (typeof renderVo2Bar === 'function') {
       const barEl = el('dash-vo2-bar-wrap');
