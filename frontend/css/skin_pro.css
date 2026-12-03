@@ -826,3 +826,13 @@ html[data-ui="pro"] #page-records .race-group-card { border: 1px solid var(--bor
 html[data-ui="pro"] #page-records .race-group-header:hover { background: color-mix(in srgb, var(--accent) 6%, var(--bg-white)); }
 html[data-ui="pro"] #page-records .races-table thead th { background: var(--pro-head); color: var(--text-primary); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
 html[data-ui="pro"] #page-records .races-table td { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+/* ═══ Objectifs (apparence Pro) : bandeaux gris des cartes ═══ */
+html[data-ui="pro"] #page-goals .card { padding: 0 22px 18px; overflow: clip; }
+html[data-ui="pro"] #page-goals .card > .card-header { background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0 -22px 14px; padding: 12px 22px; }
+html[data-ui="pro"] #page-goals .card > .card-header .card-title { margin: 0; }
+html[data-ui="pro"] #page-goals .goals-conditions-card { padding: 0 22px; }
+html[data-ui="pro"] #page-goals .goals-conditions-card .goals-conditions-summary { display: flex; align-items: center; gap: 8px; background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0 -22px; padding: 12px 22px; cursor: pointer; }
+html[data-ui="pro"] #page-goals .goals-conditions-card details:not([open]) .goals-conditions-summary { border-bottom: 0; }
+html[data-ui="pro"] #page-goals .goals-conditions-card #goals-conditions-body { padding: 14px 0 18px; }
+html[data-ui="pro"] #page-goals .card > .card-header, html[data-ui="pro"] #page-goals .goals-conditions-card .goals-conditions-summary { min-height: 48px; box-sizing: border-box; }
