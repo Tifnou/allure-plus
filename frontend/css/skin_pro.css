@@ -746,3 +746,14 @@ html[data-ui="pro"] #page-activities .act-header-right { flex-direction: column 
 html[data-ui="pro"] #page-activities .act-header-right .page-header-date { order: 0 !important; margin: 0 !important; }
 html[data-ui="pro"] #page-activities .act-header-right .act-view-row { order: 1; }
 html[data-ui="pro"] #page-activities .act-header-right .page-header-date { align-self: flex-end !important; }
+
+/* Activités (reprise) : date seule dans le bandeau titre ; globe + Liste/Calendrier dans la barre des filtres, sous les totaux */
+html[data-ui="pro"] #page-activities .act-header-right { display: contents !important; }
+html[data-ui="pro"] #page-activities .act-header-right .page-header-date { grid-column: 3; grid-row: 1 / 5; align-self: center !important; justify-self: end; margin: 0 !important; position: relative; top: 2px; }
+html[data-ui="pro"] #page-activities .act-header-right .act-view-row { grid-column: 3; grid-row: 5; align-self: end; justify-self: end; margin: 0 0 10px; position: relative !important; z-index: 1; }
+html[data-ui="pro"] #page-activities .act-header-left .act-header-stats-col { align-self: start; margin-top: 10px; }
+/* Listes déroulantes : plus de liseré bleu ; le choix actif passe en noir comme les pastilles d'activité */
+html[data-ui="pro"] #page-activities .activity-filter-select:focus, html[data-ui="pro"] #page-activities .activity-filter-select:focus-visible { outline: none !important; box-shadow: none !important; border-color: var(--pro-ink); }
+html[data-ui="pro"] #page-activities select.activity-filter-select:not(:has(option[value=""]:checked)) { background-color: var(--pro-ink); color: var(--pro-on-ink); border-color: var(--pro-ink); font-weight: 600; }
+html[data-ui="pro"] #page-activities select.activity-filter-select option { background: var(--bg-white); color: var(--text-primary); }
+html[data-ui="pro"] #page-activities input.activity-filter-select:not(:placeholder-shown) { background: var(--pro-ink); color: var(--pro-on-ink); border-color: var(--pro-ink); }
