@@ -3717,6 +3717,9 @@ function renderProfile() {
       const ref = ALLURE_PLUS_ZONES[key];
       const note = ref.isSweetSpot ? '95% vitesse S60' : (Math.round(ref.pctLow * 100) + '–' + Math.round(ref.pctHigh * 100) + '% VMA');
       const road = calcAllureRef(key, vma);
+      // AS10/AS21/AS42 = allures d'entraînement : on indique l'allure de course prévue (road-1) à côté
+      const hint = (typeof racePaceHint === 'function') ? racePaceHint(key, () => { if (typeof renderProfile === 'function') renderProfile(); }) : null;
+      const hintHtml = hint ? '<div class="rpt-zone-hint" title="' + hint.title + '">En course ≈ ' + hint.text + '</div>' : '';
       const routeCell = fmtPace(road.paceMin) + '<span class="rpt-dash"> – </span>' + fmtPace(road.paceMax);
       let trailCell;
       if (ref.trailCorr) {
@@ -3730,7 +3733,7 @@ function renderProfile() {
       return '<div class="rpt-row" style="border-left:3px solid ' + ref.color + '">'
         + '<div class="rpt-cell rpt-zone">'
           + '<div class="rpt-zone-name">' + ref.label + '</div>'
-          + '<div class="rpt-zone-pct">' + note + '</div>'
+          + '<div class="rpt-zone-pct">' + note + '</div>' + hintHtml
         + '</div>'
         + '<div class="rpt-cell rpt-fczone">' + (ref.fcZone || '<span class="rpt-na">–</span>') + '</div>'
         + '<div class="rpt-cell rpt-route">' + routeCell + '</div>'
@@ -3757,7 +3760,8 @@ function renderProfile() {
       + paceRow('S30')
       + '<div class="rpt-sep"></div>'
       + paceRow('VMA')
-      + '</div>';
+      + '</div>'
+      + '<p class="rpt-race-note">' + (typeof ZONE_RACE_NOTE !== 'undefined' ? ZONE_RACE_NOTE : '') + '</p>';
   } else if (racePacesEl) {
     racePacesEl.innerHTML = '<div class="profile-indicator-empty">Synchronisez Garmin pour calculer vos allures</div>';
   }

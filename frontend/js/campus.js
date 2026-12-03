@@ -67,6 +67,37 @@ function fmtPace(secsPerKm) {
   const s = total % 60;
   return `${m}'${s.toString().padStart(2,'0')}"`;
 }
+// ── Zones « allure de course » = allures d'ENTRAÎNEMENT, pas des prévisions (03/12/2026) ──────────────
+// AS10 / AS21 / AS42 portent le nom d'une distance mais viennent de la méthode d'entraînement (plans, Campus) :
+// elles sont plus rapides que ce que le coureur tient réellement en course (ex. AS42 = 76–79 % de la VMA contre
+// ~71 % prévu par road-1 et ~70 % réalisé sur ses marathons). On n'y touche PAS (partagées avec les plans, l'export
+// Garmin et le fichier Excel) : on affiche à côté l'allure de course prévue par road-1, qui tient compte des courses
+// du coureur — la même que la Synthèse. Affichage seulement, aucun calcul d'allure cible n'en dépend.
+const ZONE_RACE_DISTANCE_KM = { AS10: 10, AS21: 21.0975, AS42: 42.195 };
+let _zoneHintRacesTried = false;
+/** { paceSec, text, title } pour AS10/AS21/AS42, sinon null. `onReady` : rappelé une fois les courses chargées. */
+function racePaceHint(zoneKey, onReady) {
+  const d = ZONE_RACE_DISTANCE_KM[zoneKey];
+  if (!d || typeof predictRoadNow !== 'function') return null;
+  // les courses saisies alimentent road-1 : si la page Records n'a jamais été ouverte, on les charge une fois
+  if (!_zoneHintRacesTried && typeof ensureRacesLoaded === 'function' && !(typeof _racesData !== 'undefined' && _racesData.length)) {
+    _zoneHintRacesTried = true;
+    ensureRacesLoaded().then(() => { if (typeof onReady === 'function') onReady(); });
+  }
+  let p = null;
+  try { p = predictRoadNow(d, 0); } catch (e) { p = null; }
+  if (!p || !p.sec) return null;
+  const paceSec = p.sec / d;
+  const dist = zoneKey === 'AS42' ? 'marathon' : zoneKey === 'AS21' ? 'semi-marathon' : '10 km';
+  return {
+    paceSec,
+    text: fmtPace(paceSec) + '/km',
+    title: 'Cette zone est une allure d’entraînement. Votre allure prévue en course sur ' + dist + ' (modèle ' + p.model
+      + ', d’après vos courses et votre VO2max) est ' + fmtPace(paceSec) + '/km.',
+  };
+}
+const ZONE_RACE_NOTE = 'AS10, AS21 et AS42 sont des allures d’entraînement (méthode des plans) : elles peuvent être plus rapides que ce que vous tiendrez réellement en course. L’allure de course prévue est indiquée en regard.';
+
 function fmtWeekRange(ts) {
   const start = new Date(ts);
   const end   = new Date(ts + 6 * 86400000);
@@ -4055,7 +4086,9 @@ function buildPacesTableHTML() {
 
   const rows = PACE_MODAL_ZONES.map(key => {
     const ref = ALLURE_PLUS_ZONES[key];
-    const sub = Math.round(ref.pctLow * 100) + '-' + Math.round(ref.pctHigh * 100) + '% VMA' + (key === 'S60' ? '  ★' : '');
+    const hint = racePaceHint(key, () => { if (document.getElementById('paces-modal')) { const c = document.querySelector('#paces-modal .paces-list'); if (c) { const n = document.createElement('div'); n.innerHTML = buildPacesTableHTML(); const nl = n.querySelector('.paces-list'); if (nl) c.innerHTML = nl.innerHTML; } } });
+    const sub = Math.round(ref.pctLow * 100) + '-' + Math.round(ref.pctHigh * 100) + '% VMA' + (key === 'S60' ? '  ★' : '')
+      + (hint ? ' <span class="pace-row-race" title="' + hint.title + '">· en course ≈ ' + hint.text + '</span>' : '');
     let roadStr = '?', trailHtml = '';
     if (vmaKmh) {
       const road = calcAllureRef(key, vmaKmh);
@@ -4073,7 +4106,7 @@ function buildPacesTableHTML() {
     : '<span class="paces-type-badge paces-type-badge--road">' + personEmoji('running') + ' Route</span>';
   const vmaNote = vmaKmh ? '<span class="paces-vma-badge">VMA ' + vmaKmh + ' km/h</span>' : '';
 
-  return '<div class="paces-card-title-row"><h2 class="card-title" style="margin:0">&#x23F1; Allures de course</h2><div class="paces-badges">' + typeLabel + vmaNote + '</div></div>' + colHeader + '<div class="paces-list">' + rows + '</div>';
+  return '<div class="paces-card-title-row"><h2 class="card-title" style="margin:0">&#x23F1; Allures de course</h2><div class="paces-badges">' + typeLabel + vmaNote + '</div></div>' + colHeader + '<div class="paces-list">' + rows + '</div><p class="paces-race-note">' + ZONE_RACE_NOTE + '</p>';
 }
 
 // Modale "Voir mes allures" — construit le tableau à la demande
