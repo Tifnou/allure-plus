@@ -57,6 +57,7 @@ const {
   buildGarminFunctions
 } = require('./garmin_client');
 const { getZoneRange, annotatePaceZones, ZONE_LABELS } = require('./zones');
+const gaitProfile = require('./gait_profile');
 const { buildVmaTestWorkout } = require('./vma_test_workout');
 const { isBrouterConfigured, isTilePresent, getTileRemoteSize, downloadTile } = require('./brouter_manager');
 const { geocode, getCommunesForPostcode, getCommunesForDepartment, searchStreet, getTownHall, getPlacesForPostcodeIntl, searchStreetIntl, generateRouteOptions, normalizeAscentBand, targetFromAscentBand, buildGpxXml, trailLevelMidKmh, TRAIL_STYLE_PARAMS, routeThroughPoints, routeThroughViaPoint, TERRAIN_PROFILES } = require('./route_generator');
@@ -138,6 +139,9 @@ const PREFS_FILE              = path.join(DATA_DIR, 'prefs.json');
 const USER_DATA_FILE          = path.join(DATA_DIR, 'user_data.json');
 const ACTIVITIES_CACHE_FILE   = path.join(DATA_DIR, 'activities_cache.json');
 const SESSION_ANALYSES_FILE   = path.join(DATA_DIR, 'session_analyses.json');
+// Resumes legers du profil de foulee par activite (jamais les echantillons) - simple cache, sa perte
+// est sans gravite (recalcul depuis Garmin), comme activities_cache.json. Scope par compte.
+const GAIT_CACHE_FILE         = path.join(DATA_DIR, 'gait_cache.json');
 const GEAR_FILE                = path.join(DATA_DIR, 'gear.json');
 const ACTIVITY_GEAR_FILE       = path.join(DATA_DIR, 'activity_gear.json');
 const GOAL_GPX_FILE            = path.join(DATA_DIR, 'goal_gpx_profiles.json');
@@ -2393,6 +2397,85 @@ app.delete('/api/records/:distance', requireSession, (req, res) => {
 });
 
 // ─── Courses personnelles (saisie libre) ──────────────────────────────
+// ─── Profil de foulee (gait_profile.js, cahier "Analyse de la foulee") ────────
+// La serie seconde par seconde de chaque sortie de course (cadence, longueur de pas, contact au sol...)
+// est lue chez Garmin UNE fois, reduite a un petit resume par plage d'allure, puis mise en cache
+// (data/gait_cache.json). Le premier calcul peut durer (un appel Garmin par sortie) : il tourne en
+// arriere-plan et la route renvoie l'avancement, le client re-interroge jusqu'a "ready".
+const GAIT_JOBS = new Map(); // email -> { running, done, total, failed, failedIds:Set }
+
+async function runGaitJob(email, gc, todo, job) {
+  job.running = true; job.done = 0; job.total = todo.length;
+  try {
+    for (const a of todo) {
+      try {
+        const detail = await gc.get(`${gc.url.ACTIVITY}${a.activityId}/details?maxChartSize=20000&maxPolylineSize=100`);
+        const summary = gaitProfile.summarizeActivity(detail, {
+          id: a.activityId, typeKey: a.activityType && a.activityType.typeKey,
+          date: a.startTimeLocal, distance: a.distance,
+        });
+        const cache = readScoped(GAIT_CACHE_FILE, email, {});
+        cache[String(a.activityId)] = summary;
+        writeScoped(GAIT_CACHE_FILE, email, cache);
+      } catch (e) {
+        job.failedIds.add(String(a.activityId)); // pas de nouvel essai dans cette session (evite de boucler)
+      }
+      job.done++;
+      await new Promise(r => setTimeout(r, 250)); // on menage l'API Garmin
+    }
+    // nettoyage : on ne garde pas plus de ~18 mois de resumes
+    const cache = readScoped(GAIT_CACHE_FILE, email, {});
+    const limit = Date.now() - 550 * 86400000;
+    let pruned = false;
+    for (const [id, s] of Object.entries(cache)) {
+      const t = s && s.date ? new Date(String(s.date).replace(' ', 'T')).getTime() : NaN;
+      if (!Number.isNaN(t) && t < limit) { delete cache[id]; pruned = true; }
+    }
+    if (pruned) writeScoped(GAIT_CACHE_FILE, email, cache);
+  } finally {
+    job.running = false;
+  }
+}
+
+app.get('/api/gait/profile', requireSession, async (req, res) => {
+  try {
+    const days = Math.min(365, Math.max(30, parseInt(req.query.days, 10) || 90));
+    const email = req.session.email;
+    const activities = (await req.session.fns.getActivities(300)) || [];
+    const cutoff = Date.now() - days * 86400000;
+    const eligible = activities.filter(a =>
+      gaitProfile.classifyContext(a.activityType && a.activityType.typeKey) &&
+      new Date(String(a.startTimeLocal || '').replace(' ', 'T')).getTime() >= cutoff);
+
+    let cache = readScoped(GAIT_CACHE_FILE, email, {});
+    if (req.query.refresh === '1') { // "Recalculer" : on repart de zero pour ce compte
+      cache = {};
+      writeScoped(GAIT_CACHE_FILE, email, cache);
+      const j = GAIT_JOBS.get(email); if (j) j.failedIds.clear();
+    }
+    let job = GAIT_JOBS.get(email);
+    if (!job) { job = { running: false, done: 0, total: 0, failedIds: new Set() }; GAIT_JOBS.set(email, job); }
+
+    const fresh = c => c && c.v === gaitProfile.RULE_VERSION;
+    const todo = eligible.filter(a => !fresh(cache[String(a.activityId)]) && !job.failedIds.has(String(a.activityId)));
+    if (todo.length && !job.running) runGaitJob(email, req.session.gc, todo, job).catch(() => {});
+
+    const summaries = eligible.map(a => cache[String(a.activityId)]).filter(fresh);
+    const oldest = activities.length ? new Date(String(activities[activities.length - 1].startTimeLocal || '').replace(' ', 'T')).getTime() : null;
+    res.json({
+      days,
+      status: job.running ? 'computing' : 'ready',
+      progress: { done: job.done, total: job.total },
+      eligible: eligible.length,
+      analysed: summaries.length,
+      failed: eligible.filter(a => job.failedIds.has(String(a.activityId))).length,
+      // la liste Garmin est limitee a 300 sorties : si elle ne remonte pas jusqu'au debut de la periode, on le dit
+      truncated: activities.length >= 300 && oldest != null && oldest > cutoff,
+      profile: gaitProfile.buildProfile(summaries),
+    });
+  } catch (err) { handleError(res, err); }
+});
+
 app.get('/api/races', requireSession, (req, res) => {
   const races = readScoped(RACES_FILE, req.session.email, []);
   races.sort((a, b) => {
@@ -3611,9 +3694,9 @@ app.get('/api/activity/:id/gps', requireSession, async (req, res) => {
     // movingSec/elapsedSec (sumMovingDuration/sumElapsedDuration, cumules) :
     // ajoutes pour la detection course/marche/immobile (computeMovementSplit,
     // session-analysis.js) - retour utilisateur 29/08, les allures affichees
-    // comptaient le temps a l'arret. La cadence (directRunCadence) a aussi
-    // ete testee mais ecartee (valeurs trop basses/peu fiables, cf commentaire
-    // sur RUN_SPEED_THRESHOLD_MPS dans session-analysis.js) - pas extraite ici.
+    // comptaient le temps a l'arret. La cadence n'est pas extraite ici (route sous-echantillonnee
+    // a MAX_PTS) : directRunCadence ne compte qu'un pied ; pour la foulee, voir gait_profile.js
+    // (directDoubleCadence, deux pieds, lue a pleine resolution par /api/gait/profile).
     let elevation = [];
     if (Array.isArray(detail.metricDescriptors) && Array.isArray(detail.activityDetailMetrics)) {
       const keys = detail.metricDescriptors.map(m => m.key);

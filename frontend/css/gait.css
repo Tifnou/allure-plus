@@ -1,0 +1,75 @@
+/* Page « Foulée » — profil de foulée (gait.js). Tout encadré utilise var(--bg-white) + var(--text-primary) :
+   opaque et lisible sur la photo de fond comme dans les thèmes de saison. */
+
+/* le tableau large défile dans son cadre au lieu d'élargir toute la page (un enfant flex/grid ne rétrécit pas sous son contenu sans min-width:0) */
+#page-gait, #gait-content, .gait-card { min-width: 0; max-width: 100%; box-sizing: border-box; }
+
+.gait-controls { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 4px 0 16px; align-items: center; }
+.gait-control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gait-control-label { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); font-family: var(--font-body); }
+.gait-pills { margin: 0; }
+
+.gait-card { background: var(--bg-white); color: var(--text-primary); margin-bottom: 16px; padding: 20px 22px; display: block; }
+.gait-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+.gait-h2 { font-size: 16px; margin: 0 0 6px; font-family: var(--font); color: var(--text-primary); }
+.gait-card p { font-family: var(--font-body); font-size: 14px; line-height: 1.55; margin: 6px 0; }
+.gait-note { color: var(--text-secondary); font-size: 13px; }
+
+.gait-banner { background: var(--bg-white); color: var(--text-primary); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 10px; font-family: var(--font-body); font-size: 13px; line-height: 1.5; }
+.gait-banner--busy { border-left-color: var(--accent); }
+
+/* graphique */
+.gait-svg { width: 100%; height: auto; display: block; max-height: 340px; }
+.gait-svg-grid { stroke: var(--border); stroke-width: 1; }
+.gait-svg-tick { fill: var(--text-muted); font-size: 11px; font-family: var(--font-body); }
+.gait-svg-axis { fill: var(--text-secondary); font-size: 11px; font-family: var(--font-body); }
+.gait-svg-band { fill: var(--accent); fill-opacity: .13; stroke: none; }
+.gait-svg-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.gait-svg-whisker { stroke: var(--accent); stroke-width: 1.5; opacity: .55; }
+.gait-svg-dot { cursor: pointer; stroke-width: 2; stroke: var(--accent); outline: none; }
+.gait-svg-dot--exploitable { fill: var(--accent); }
+.gait-svg-dot--provisoire { fill: var(--accent-light); }
+.gait-svg-dot--insuffisant { fill: var(--bg-white); stroke-dasharray: 3 2; stroke: var(--text-muted); }
+.gait-svg-dot:focus-visible, .gait-svg-dot:hover { stroke: var(--text-primary); stroke-width: 3; }
+.gait-svg-dot.is-selected { stroke: var(--text-primary); stroke-width: 3; }
+
+.gait-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--text-secondary); font-family: var(--font-body); margin-top: 8px; }
+.gait-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.gait-mk { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); display: inline-block; }
+.gait-mk--exploitable { background: var(--accent); }
+.gait-mk--provisoire { background: var(--accent-light); }
+.gait-mk--insuffisant { background: var(--bg-white); border-style: dashed; border-color: var(--text-muted); }
+.gait-band-sw { width: 16px; height: 10px; background: var(--accent); opacity: .22; border-radius: 2px; display: inline-block; }
+
+/* tableau */
+/* width:0 + min-width:100% : le cadre ne pèse rien dans le calcul de largeur de la page (sinon le tableau, large,
+   élargit tout le contenu au-delà de la fenêtre) et prend quand même toute la largeur disponible. */
+.gait-table-wrap { overflow-x: auto; margin-top: 8px; width: 0; min-width: 100%; }
+.gait-table { width: 100%; border-collapse: collapse; font-family: var(--font-body); font-size: 13px; min-width: 760px; }
+.gait-table th, .gait-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+.gait-table thead th { font-size: 12px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+.gait-table thead th small { display: block; font-weight: 400; color: var(--text-muted); }
+.gait-table tbody th { font-weight: 600; white-space: nowrap; }
+.gait-table small { color: var(--text-muted); font-weight: 400; }
+.gait-n { font-variant-numeric: tabular-nums; }
+.gait-val { display: block; font-weight: 600; }
+.gait-val + small { display: block; }
+.gait-na { color: var(--text-muted); }
+.gait-row { cursor: pointer; }
+.gait-row:hover, .gait-row:focus-visible { background: var(--bg-hover); outline: none; }
+.gait-row.is-selected { background: var(--accent-light); }
+.gait-conf { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); white-space: nowrap; }
+.gait-conf--exploitable { background: var(--green-bg); color: var(--green-text); border-color: var(--green); }
+.gait-conf--provisoire { background: var(--orange-bg); color: var(--text-primary); border-color: var(--orange); }
+.gait-conf--insuffisant { color: var(--text-secondary); border-style: dashed; }
+
+.gait-contrib { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-light); }
+.gait-contrib h3 { font-size: 14px; margin: 0 0 6px; font-family: var(--font); }
+.gait-contrib ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; font-family: var(--font-body); }
+.gait-contrib li span { color: var(--text-secondary); }
+.gait-link { background: none; border: none; padding: 0; color: var(--accent-text); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
+.gait-link:hover { color: var(--accent); }
+
+.gait-method summary { cursor: pointer; font-weight: 600; font-family: var(--font); font-size: 15px; }
+.gait-method ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 8px; font-family: var(--font-body); font-size: 13px; line-height: 1.55; }
+.gait-foot { text-align: right; margin: 4px 2px 20px; font-size: 12px; font-family: var(--font-body); }

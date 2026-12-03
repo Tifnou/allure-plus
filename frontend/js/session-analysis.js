@@ -1628,7 +1628,10 @@ function computeGradeSegments(elevation, binSizeM = 50) {
 // via l'accelerometre (motif/cadence de mouvement) - inaccessible depuis
 // notre API OAuth (connectapi.garmin.com), donc approximation ici a partir de
 // la vitesse GPS brute (directSpeed). La cadence Garmin (directRunCadence)
-// a ete testee en premier mais ecartee : sur une sortie trail reelle de
+// a ete testee en premier mais ecartee. [Correction 03/12/2026 : ce champ ne
+// compte qu'UN pied - le bon champ, deux pieds, est directDoubleCadence
+// (cf. gait_profile.js) ; la conclusion ci-dessous reste valable pour le seuil
+// de vitesse, mais pas l'explication "valeurs peu fiables".] Sur une sortie trail reelle de
 // l'utilisateur (avg grade climb +12.9%), les valeurs renvoyees plafonnaient
 // a 113 (moyenne 56) - trop bas et trop peu variable pour une cadence de
 // course exploitable (unite/fiabilite du champ cote Garmin peu claires),

@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/routes.css?v=1787650000004" />
   <link rel="stylesheet" href="css/route_editor.css?v=1787650000014" />
   <link rel="stylesheet" href="css/nutrition.css?v=1787990000002" />
+  <link rel="stylesheet" href="css/gait.css?v=1795000000003" />
 </head>
 <body>
 <!-- ✨ SPLASH SCREEN ✨ -->
@@ -137,6 +138,12 @@
           <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
         </svg>
         Santé et performance
+      </a>
+      <a class="nav-item" data-page="gait" id="nav-gait" onclick="initGaitPage()">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17c2-1 3-5 5-5s2 4 4 4 3-8 5-8 2 6 4 6"/><line x1="3" y1="21" x2="21" y2="21"/>
+        </svg>
+        Foulée
       </a>
       <a class="nav-item" data-page="nutrition" id="nav-nutrition" onclick="initNutritionPage()">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -882,6 +889,17 @@
       </div>
     </div>
 
+    <!-- PAGE : FOULÉE (profil de foulée, cahier « Analyse de la foulée ») -->
+    <div class="page" id="page-gait">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Mon profil de foulée</h1>
+          <div class="page-subtitle">Votre cadence et votre longueur de pas, comparées à vous-même, par allure</div>
+        </div>
+      </div>
+      <div id="gait-content"><div class="table-loading">Chargement…</div></div>
+    </div>
+
     <!-- PAGE : NUTRITION -->
     <div class="page" id="page-nutrition">
       <div class="page-header">
@@ -1581,6 +1599,7 @@
   <script src="js/free_analysis_ui.js?v=1794870000000"></script>
   <script src="js/records.js?v=1794816709000"></script>
   <script src="js/health.js?v=1787710000003"></script>
+  <script src="js/gait.js?v=1795000000001"></script>
   <script src="js/vma_test.js?v=1790600000002"></script>
   <script src="js/plans.js?v=1790100000018"></script>
   <script src="js/routes.js?v=1787670000008"></script>
