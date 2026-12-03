@@ -794,3 +794,15 @@ html[data-ui="pro"] #page-stats .stats-age-card { padding: 0 22px 18px; overflow
 html[data-ui="pro"] #page-stats .stats-age-card > .card-header { background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0 -22px 14px; padding: 12px 22px; }
 html[data-ui="pro"] #page-stats .stats-age-card > .card-header .card-title { margin: 0; }
 html[data-ui="pro"] #page-stats .card + .card { margin-top: 16px; }
+
+/* Statistiques : barre de filtres + totaux alignés sur une grille régulière (pastilles en haut, totaux et anecdote dessous) */
+html[data-ui="pro"] #page-stats .stats-header-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: stretch; margin-bottom: 16px; }
+html[data-ui="pro"] #page-stats .stats-header-row > #stats-filters { grid-column: 1 / -1; }
+html[data-ui="pro"] #page-stats .stats-header-row > .stats-alltime-total, html[data-ui="pro"] #page-stats .stats-header-row > .stats-fun-facts { margin: 0; min-width: 0; align-self: stretch; }
+html[data-ui="pro"] #page-stats .stats-header-row > .stats-alltime-total[style*="display: none"] + .stats-fun-facts { grid-column: 1 / -1; }
+html[data-ui="pro"] #page-stats .stats-compare-bar { margin: 0 0 16px; }
+@media (max-width: 900px) { html[data-ui="pro"] #page-stats .stats-header-row { grid-template-columns: minmax(0, 1fr); } }
+/* Modale de comparaison : elle défile elle-même, pas la page derrière */
+html[data-ui="pro"] .stats-modal { overflow-y: auto !important; overscroll-behavior: contain; max-height: 88vh; }
+.stats-modal { overscroll-behavior: contain; }
+html:has(.stats-modal-backdrop), html:has(.confirm-modal-backdrop), html:has(.vt-modal), html:has(.globe-modal-backdrop) { overflow: hidden; }
