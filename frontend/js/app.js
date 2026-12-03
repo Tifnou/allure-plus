@@ -2954,6 +2954,9 @@ async function loadWellnessRow() {
       const valEl = el('wellness-ts-value');
       if (valEl) valEl.style.color = info.color;
       const iconEl = el('wellness-ts-icon');
+      // Couleur du statut exposée en variable CSS : l'apparence Pro teinte toute la tuile avec (skin_pro.css).
+      const tsCard = valEl && valEl.closest('.profile-ind-card');
+      if (tsCard) { tsCard.classList.add('ts-card'); tsCard.style.setProperty('--ts-color', info.color); }
       if (iconEl) {
         iconEl.style.background = info.color;
         iconEl.style.borderRadius = '50%';

@@ -184,6 +184,65 @@ html[data-ui="pro"] .session-card-header { padding: 12px 16px; }
 html[data-ui="pro"] .session-category-badge { text-transform: uppercase; letter-spacing: 0.05em; font-size: 9.5px; }
 html[data-ui="pro"] .rt-head .rt-chip { background: var(--bg); border: 1px solid var(--border); }
 
+
+/* ═════════════════════ PAGE SYNTHÈSE ═════════════════════
+   Les emojis du HTML sont remplacés par des icônes fines (masque CSS, couleur de l'indicateur) :
+   le HTML et le mode Classique restent inchangés. */
+html[data-ui="pro"] #page-dashboard .stat-card-icon,
+html[data-ui="pro"] #page-dashboard .profile-ind-icon:not(#wellness-ts-icon),
+html[data-ui="pro"] #page-dashboard .card-title-icon {
+  font-size: 0 !important; display: block; position: relative; flex: none; opacity: 1;
+  width: 28px; height: 28px; border-radius: 9px; margin-bottom: 12px;
+  background: color-mix(in srgb, var(--ic, var(--accent)) 15%, transparent);
+}
+html[data-ui="pro"] #page-dashboard .stat-card-icon::before,
+html[data-ui="pro"] #page-dashboard .profile-ind-icon:not(#wellness-ts-icon)::before,
+html[data-ui="pro"] #page-dashboard .card-title-icon::before {
+  content: ''; position: absolute; inset: 6px; background: var(--ic, var(--accent));
+  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+}
+html[data-ui="pro"] #page-dashboard .card-title-icon { width: 24px; height: 24px; border-radius: 8px; margin: 0 8px 0 0; display: inline-block; vertical-align: middle; }
+html[data-ui="pro"] #page-dashboard .card-title-icon::before { inset: 5px; }
+html[data-ui="pro"] #page-dashboard .card-title { display: flex; align-items: center; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card:nth-child(1) .stat-card-icon { --ic: #2563eb; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='19' r='2'/%3E%3Ccircle cx='18' cy='5' r='2'/%3E%3Cpath d='M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card:nth-child(2) .stat-card-icon { --ic: #7c3aed; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h4l3-8 4 16 3-8h4'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card:nth-child(3) .stat-card-icon { --ic: #16a34a; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card:nth-child(4) .stat-card-icon { --ic: #1976d2; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-wellness .profile-ind-card:nth-child(1) .profile-ind-icon { --ic: #b8860b; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17a8 8 0 1 1 16 0'/%3E%3Cpath d='M12 17l4-5'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-wellness .profile-ind-card:nth-child(2) .profile-ind-icon { --ic: #e11d48; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-wellness .profile-ind-card:nth-child(3) .profile-ind-icon { --ic: #f59e0b; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='17' height='10' rx='2'/%3E%3Cpath d='M22 11v2M6 10v4M10 10v4'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-wellness .profile-ind-card:nth-child(4) .profile-ind-icon { --ic: #0d9488; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM16 10c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5z'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-wellness .profile-ind-card:nth-child(5) .profile-ind-icon { --ic: #6366f1; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-wellness .card-title-icon { --ic: #e11d48; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-week-breakdown .card-title-icon { --ic: #2563eb; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 9 9h-9z'/%3E%3Cpath d='M15 3.5A9 9 0 0 1 20.5 9H15z'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-race-predictor .card-title-icon { --ic: #d97706; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 3 3M16 6h4v1a3 3 0 0 1-3 3M12 13v4M8 20h8'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-last-run .card-title-icon { --ic: #7c3aed; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h4l3-8 4 16 3-8h4'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-vo2max .card-title-icon { --ic: #1976d2; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-9M15 6h6v6'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-hr .card-title-icon { --ic: #e11d48; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-sports .card-title-icon { --ic: #0d9488; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5zM3 13l9 5 9-5'/%3E%3C/svg%3E"); }
+html[data-ui="pro"] #page-dashboard #section-heatmap .card-title-icon { --ic: #16a34a; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E"); }
+
+/* Tuiles d'indicateurs : filet d'encre en haut, comme la maquette */
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card { border-top: 3px solid var(--pro-ink); }
+html[data-ui="pro"] #page-dashboard .stat-label { text-transform: uppercase; letter-spacing: 0.07em; font-weight: 600; }
+html[data-ui="pro"] #page-dashboard .stat-value { font-weight: 650; }
+
+/* En-têtes de carte en bandeau */
+html[data-ui="pro"] #page-dashboard .card > .card-header {
+  background: var(--pro-head); border-bottom: 1px solid var(--border);
+  margin: -14px -16px 14px; padding: 10px 16px; border-radius: 11px 11px 0 0;
+}
+html[data-ui="pro"] #page-dashboard .card > .card-header .card-title { margin: 0; }
+html[data-ui="pro"] #page-dashboard .card-badge { border-radius: 6px; }
+
+/* Statut d'entraînement : la tuile prend la couleur du statut (--ts-color, posée par app.js) */
+html[data-ui="pro"] #page-dashboard .profile-ind-card.ts-card { background: color-mix(in srgb, var(--ts-color, #9ca3af) 18%, var(--bg-white)); border-color: color-mix(in srgb, var(--ts-color, #9ca3af) 45%, var(--border)); }
+html[data-ui="pro"] #page-dashboard #wellness-ts-icon {
+  font-size: 0 !important; width: 20px !important; height: 20px !important; margin-bottom: 14px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--ts-color, #9ca3af) 32%, transparent);
+}
+html[data-ui="pro"] #page-dashboard #wellness-ts-value { font-size: 24px !important; font-weight: 750; letter-spacing: -0.01em; }
+
 /* Sélecteur d'apparence du Profil */
 .ui-mode-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ui-opt { border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg-white); padding: 12px; text-align: left; cursor: pointer; font: inherit; color: var(--text-primary); display: grid; gap: 4px; }
