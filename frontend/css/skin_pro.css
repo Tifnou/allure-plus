@@ -914,3 +914,27 @@ html:has(#recipe-modal-backdrop) { overflow: hidden; }
 html[data-ui="pro"] #page-nutrition .nutri-guide-sec { border-radius: 10px; }
 html[data-ui="pro"] #page-nutrition .nutri-guide-sec > summary { background: var(--pro-head); border-radius: 10px; }
 html[data-ui="pro"] #page-nutrition .nutri-guide-sec[open] > summary { border-radius: 10px 10px 0 0; border-bottom: 1px solid var(--border); }
+
+/* ═════════════ ITINÉRAIRES : formulaire en sections à bandeau gris ═════════════ */
+html[data-ui="pro"] #page-routes .rt-sec {
+  padding: 0 18px 16px; overflow: clip; border-radius: var(--pro-r); box-shadow: none; background: var(--bg-white);
+}
+html[data-ui="pro"] #page-routes .rt-sec-title {
+  background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0 -18px 14px; padding: 12px 18px; min-height: 46px; box-sizing: border-box;
+}
+html[data-ui="pro"] #page-routes .rt-sec-num { border-radius: 6px; background: var(--bg-white); border: 1px solid var(--border); color: var(--text-primary); }
+html[data-ui="pro"] #page-routes .routes-select,
+html[data-ui="pro"] #page-routes .routes-text-input,
+html[data-ui="pro"] #page-routes .routes-number-input { background: var(--bg-white); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; }
+html[data-ui="pro"] #page-routes .routes-select:disabled,
+html[data-ui="pro"] #page-routes .routes-text-input:disabled,
+html[data-ui="pro"] #page-routes .routes-number-input:disabled { background: var(--pro-sunken); color: var(--text-muted); }
+html[data-ui="pro"] #page-routes .rt-band,
+html[data-ui="pro"] #page-routes .rt-seg-btn { border-radius: 8px; }
+html[data-ui="pro"] #page-routes .routes-generate-btn-wide {
+  border-radius: 10px; background: var(--accent); color: #fff; border: 1px solid var(--accent); box-shadow: none; padding: 13px 24px;
+}
+html[data-ui="pro"] #page-routes .routes-generate-btn-wide:hover:not(:disabled) { background: var(--accent-hover, var(--accent)); filter: brightness(1.08); transform: none; }
+html[data-ui="pro"] #page-routes .routes-generate-btn-wide:active:not(:disabled) { transform: none; }
+html[data-ui="pro"] #page-routes .routes-reset-corner-btn { border-radius: 8px; }
+html[data-ui="pro"] .routes-progress-modal { max-height: 90vh; }
