@@ -58,6 +58,7 @@ const {
 } = require('./garmin_client');
 const { getZoneRange, annotatePaceZones, ZONE_LABELS } = require('./zones');
 const gaitProfile = require('./gait_profile');
+const trailSegments = require('./frontend/js/trail_segments');
 const { buildVmaTestWorkout } = require('./vma_test_workout');
 const { isBrouterConfigured, isTilePresent, getTileRemoteSize, downloadTile } = require('./brouter_manager');
 const { geocode, getCommunesForPostcode, getCommunesForDepartment, searchStreet, getTownHall, getPlacesForPostcodeIntl, searchStreetIntl, generateRouteOptions, normalizeAscentBand, targetFromAscentBand, buildGpxXml, trailLevelMidKmh, TRAIL_STYLE_PARAMS, routeThroughPoints, routeThroughViaPoint, TERRAIN_PROFILES } = require('./route_generator');
@@ -142,6 +143,7 @@ const SESSION_ANALYSES_FILE   = path.join(DATA_DIR, 'session_analyses.json');
 // Resumes legers du profil de foulee par activite (jamais les echantillons) - simple cache, sa perte
 // est sans gravite (recalcul depuis Garmin), comme activities_cache.json. Scope par compte.
 const GAIT_CACHE_FILE         = path.join(DATA_DIR, 'gait_cache.json');
+const SLOPE_CACHE_FILE        = path.join(DATA_DIR, 'slope_cache.json');
 const GEAR_FILE                = path.join(DATA_DIR, 'gear.json');
 const ACTIVITY_GEAR_FILE       = path.join(DATA_DIR, 'activity_gear.json');
 const GOAL_GPX_FILE            = path.join(DATA_DIR, 'goal_gpx_profiles.json');
@@ -2511,6 +2513,55 @@ app.get('/api/gait/profile', requireSession, async (req, res) => {
       // la liste Garmin est limitee a 300 sorties : si elle ne remonte pas jusqu'au debut de la periode, on le dit
       truncated: activities.length >= 300 && oldest != null && oldest > cutoff,
       profile: gaitProfile.buildProfile(summaries),
+    });
+  } catch (err) { handleError(res, err); }
+});
+
+// ─── Courbe de pente personnelle (trail_segments.js) ─────────────────────────
+// Meme principe que le profil de foulee : un resume leger (distance/temps par tranche de pente) par sortie
+// trail, calcule en arriere-plan depuis la serie Garmin, mis en cache (data/slope_cache.json).
+const SLOPE_RULE_VERSION = 1;
+const SLOPE_JOBS = new Map();
+
+async function runSlopeJob(email, gc, todo, job) {
+  job.running = true; job.done = 0; job.total = todo.length;
+  try {
+    for (const a of todo) {
+      try {
+        const detail = await gc.get(`${gc.url.ACTIVITY}${a.activityId}/details?maxChartSize=20000&maxPolylineSize=100`);
+        const sm = trailSegments.summarizeSlope(gaitProfile.samplesFromDetails(detail));
+        const cache = readScoped(SLOPE_CACHE_FILE, email, {});
+        cache[String(a.activityId)] = Object.assign({ v: SLOPE_RULE_VERSION, id: String(a.activityId), date: a.startTimeLocal }, sm);
+        writeScoped(SLOPE_CACHE_FILE, email, cache);
+      } catch (e) { job.failedIds.add(String(a.activityId)); }
+      job.done++;
+      await new Promise(r => setTimeout(r, 250));
+    }
+  } finally { job.running = false; }
+}
+
+app.get('/api/trail/slope-curve', requireSession, async (req, res) => {
+  try {
+    const email = req.session.email;
+    const activities = (await req.session.fns.getActivities(300)) || [];
+    const cutoff = Date.now() - 730 * 86400000;
+    const eligible = activities.filter(a => (a.activityType && a.activityType.typeKey) === 'trail_running' &&
+      new Date(String(a.startTimeLocal || '').replace(' ', 'T')).getTime() >= cutoff);
+    let cache = readScoped(SLOPE_CACHE_FILE, email, {});
+    let job = SLOPE_JOBS.get(email);
+    if (!job) { job = { running: false, done: 0, total: 0, failedIds: new Set() }; SLOPE_JOBS.set(email, job); }
+    if (req.query.refresh === '1' && !job.running) { cache = {}; writeScoped(SLOPE_CACHE_FILE, email, cache); job.failedIds.clear(); }
+    const fresh = c => c && c.v === SLOPE_RULE_VERSION;
+    const todo = eligible.filter(a => !fresh(cache[String(a.activityId)]) && !job.failedIds.has(String(a.activityId)));
+    if (todo.length && !job.running) runSlopeJob(email, req.session.gc, todo, job).catch(() => {});
+    const summaries = eligible.map(a => cache[String(a.activityId)]).filter(fresh);
+    const exclude = String(req.query.exclude || '').split(',').filter(Boolean);
+    res.json({
+      status: job.running ? 'computing' : 'ready',
+      progress: { done: job.done, total: job.total },
+      eligible: eligible.length, analysed: summaries.length,
+      curve: trailSegments.buildCurve(summaries, exclude),
+      summaries: req.query.full === '1' ? summaries : undefined,
     });
   } catch (err) { handleError(res, err); }
 });
