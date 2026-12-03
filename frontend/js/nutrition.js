@@ -102,18 +102,27 @@ function populateNutritionFilters(recipes) {
   const sideSel = el('nutri-filter-side');
   if (!proteinSel || !sideSel || proteinSel.dataset.built) return;
   proteinSel.dataset.built = '1';
+  refreshNutritionFilterOptions();
+}
 
-  const proteinKeys = [...new Set(recipes.flatMap(r => r.proteinTags))]
-    .sort((a, b) => (NUTRITION_PROTEIN_LABELS[a] || a).localeCompare(NUTRITION_PROTEIN_LABELS[b] || b, 'fr'));
-  proteinKeys.forEach(k => {
-    proteinSel.innerHTML += `<option value="${k}">${NUTRITION_PROTEIN_LABELS[k] || k}</option>`;
-  });
-
-  const sideKeys = [...new Set(recipes.flatMap(r => [...r.vegetableTags, ...r.starchTags]))]
-    .sort((a, b) => (NUTRITION_SIDE_LABELS[a] || a).localeCompare(NUTRITION_SIDE_LABELS[b] || b, 'fr'));
-  sideKeys.forEach(k => {
-    sideSel.innerHTML += `<option value="${k}">${NUTRITION_SIDE_LABELS[k] || k}</option>`;
-  });
+// Chaque liste ne propose que les choix qui donnent au moins une recette avec les AUTRES filtres en cours
+function refreshNutritionFilterOptions() {
+  const proteinSel = el('nutri-filter-protein');
+  const sideSel = el('nutri-filter-side');
+  if (!proteinSel || !sideSel || !_nutritionRecipes) return;
+  const meal = el('nutri-filter-meal')?.value || '';
+  const mealOk = r => { if (!meal) return true; const rt = nutriRate(r); return !!rt && rt[meal === 'veille' ? 'veille' : 'apres'].level === 'ideal'; };
+  const hasSide = (r, k) => r.vegetableTags.includes(k) || r.starchTags.includes(k);
+  const protein = proteinSel.value, side = sideSel.value;
+  const fill = (sel, keys, labels, current) => {
+    keys.sort((a, b) => (labels[a] || a).localeCompare(labels[b] || b, 'fr'));
+    sel.innerHTML = '<option value="">Tous</option>' + keys.map(k => `<option value="${k}">${labels[k] || k}</option>`).join('');
+    sel.value = keys.includes(current) ? current : '';
+  };
+  const forProtein = _nutritionRecipes.filter(r => mealOk(r) && (!side || hasSide(r, side)));
+  const forSide = _nutritionRecipes.filter(r => mealOk(r) && (!protein || r.proteinTags.includes(protein)));
+  fill(proteinSel, [...new Set(forProtein.flatMap(r => r.proteinTags))], NUTRITION_PROTEIN_LABELS, protein);
+  fill(sideSel, [...new Set(forSide.flatMap(r => [...r.vegetableTags, ...r.starchTags]))], NUTRITION_SIDE_LABELS, side);
 }
 
 function wireNutritionFilters() {
@@ -146,6 +155,7 @@ function renderNutritionLibrary() {
   const countEl = el('nutri-library-count');
   const resetBtn = el('nutri-filter-reset');
   if (!grid || !_nutritionRecipes) return;
+  refreshNutritionFilterOptions();
   const protein = el('nutri-filter-protein')?.value || '';
   const side = el('nutri-filter-side')?.value || '';
   const meal = el('nutri-filter-meal')?.value || '';
