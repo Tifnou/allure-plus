@@ -54,6 +54,7 @@ async function initRecordsPage() {
     ]);
     _recordsData = records || {};
     _racesData = races || [];
+    await loadAgeGradeData();
     renderRecordsBandeau();
     renderRacesTable();
     checkForBetterComputedRecords();
@@ -61,6 +62,31 @@ async function initRecordsPage() {
     if (container) container.innerHTML = '<div class="table-loading">Erreur de chargement.</div>';
     if (wrap) wrap.innerHTML = '';
   }
+}
+
+// ─── Indice d'âge (age grading) des courses sur route ─────────────────
+// Données : frontend/age_grade_2025.json (tables d'Alan Lytton Jones, CC0), calcul : age_grade.js. Route seulement
+// (les tables sont des standards de course sur route), course terminée, sexe + date de naissance renseignés au Profil.
+let _ageGradeData = null;
+async function loadAgeGradeData() {
+  if (_ageGradeData) return _ageGradeData;
+  try {
+    const r = await fetch('age_grade_2025.json?v=1');
+    if (r.ok) _ageGradeData = await r.json();
+  } catch (e) { /* l'indice est facultatif : la colonne affichera « — » */ }
+  return _ageGradeData;
+}
+
+/** { pct, age } ou { reason } : pourquoi pas d'indice. */
+function raceAgeGrade(r) {
+  if (typeof AgeGrade === 'undefined' || !_ageGradeData) return { reason: 'Tables indisponibles' };
+  if (r.dnf) return { reason: 'Course non terminée' };
+  if (r.type === 'trail') return { reason: 'Réservé aux courses sur route (les tables sont des standards route)' };
+  const prof = (typeof loadProfileData === 'function') ? loadProfileData() : {};
+  if (!prof.birthDate || (prof.sex !== 'M' && prof.sex !== 'F')) return { reason: 'Renseignez votre sexe et votre date de naissance dans le Profil' };
+  const age = AgeGrade.ageAt(prof.birthDate, r.date);
+  const pct = AgeGrade.ageGrade(_ageGradeData, { sex: prof.sex, age, distKm: r.distanceKm, timeSec: r.durationSec });
+  return pct == null ? { reason: 'Distance ou âge hors des tables' } : { pct, age };
 }
 
 // ─── Bandeau des records (editable) ───────────────────────────────────
@@ -400,7 +426,7 @@ function renderRaceGroupCard(g) {
             <thead>
               <tr>
                 <th>Type</th><th>Date</th><th>Distance</th><th>Chrono</th>
-                <th>Allure</th><th>Vitesse</th><th>D+</th><th>VO₂max</th><th></th><th></th><th></th>
+                <th>Allure</th><th>Vitesse</th><th>D+</th><th>VO₂max</th><th title="Votre chrono comparé au niveau de référence pour votre âge et votre sexe (tables route 2025). Un repère de comparaison, pas une note.">Indice d’âge</th><th></th><th></th><th></th>
               </tr>
             </thead>
             <tbody>${g.list.map(renderRaceRow).join('')}</tbody>
@@ -446,6 +472,11 @@ function renderRaceRow(r) {
     }
   }
 
+  const ag = raceAgeGrade(r);
+  const agHtml = ag.pct != null
+    ? `<td class="races-mono" title="${escapeHtml('Niveau de référence à ' + ag.age + ' ans : ' + ag.pct.toFixed(1).replace('.', ',') + ' % du niveau mondial pour votre âge et votre sexe (tables route 2025).')}">${ag.pct.toFixed(1).replace('.', ',')} %</td>`
+    : `<td class="races-mono" title="${escapeHtml(ag.reason)}">—</td>`;
+
   return `
     <tr class="races-row${r._isBest ? ' race-row--best' : ''}${r.dnf ? ' races-row--dnf' : ''}">
       <td>${r.type === 'trail' ? '⛰️ Trail' : '🏃 Route'}${dnfHtml}</td>
@@ -456,6 +487,7 @@ function renderRaceRow(r) {
       <td class="races-mono">${formatSpeed(paceSecPerKm)}</td>
       <td>${r.elevationGain != null ? r.elevationGain + ' m' : '—'}</td>
       <td>${r.vo2max != null ? r.vo2max : '—'}</td>
+      ${agHtml}
       <td>${certHtml}</td>
       <td>${activityHtml}</td>
       <td class="races-actions">
