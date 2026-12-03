@@ -709,3 +709,30 @@ html[data-ui="pro"] #page-dashboard .hero-stats .stat-card--vo2 > .vo2-vma-corne
 html[data-ui="pro"] .vt-modal { overflow-y: auto !important; overscroll-behavior: contain; }
 .vt-modal { overscroll-behavior: contain; }
 html.vt-lock, html.vt-lock body { overflow: hidden; }
+
+/* ═════════════ ACTIVITÉS : tableau et calendrier ═════════════ */
+html[data-ui="pro"] #page-activities.active .card.card--fullwidth, html[data-ui="pro"] #page-activities #activities-calendar-card { overflow: clip !important; padding: 0; }
+html[data-ui="pro"] #page-activities.active .table-wrapper { overflow-x: auto !important; }
+html[data-ui="pro"] #page-activities #all-activities-table thead tr th {
+  background: var(--pro-head) !important; color: var(--text-primary) !important; border-bottom: 1px solid var(--border) !important;
+  font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.08em !important; text-transform: uppercase; padding: 13px 12px !important;
+}
+html[data-ui="pro"] #page-activities #all-activities-table tbody tr:first-child td { padding-top: 10px !important; }
+html[data-ui="pro"] #page-activities #all-activities-table td { color: var(--text-primary); border-bottom: 1px solid var(--border-light); font-variant-numeric: tabular-nums; }
+html[data-ui="pro"] #page-activities #all-activities-table td:first-child { color: var(--text-secondary); }
+html[data-ui="pro"] #page-activities #all-activities-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 7%, var(--bg-white)); }
+html[data-ui="pro"] #page-activities #all-activities-table .row-chevron { color: var(--text-muted); }
+/* Filtres : champs au même gabarit que le reste de l'interface */
+html[data-ui="pro"] #page-activities .activity-filter-select { background: var(--bg-white); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); height: 30px; }
+html[data-ui="pro"] #page-activities .activity-filter-select:focus { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 1px; }
+/* Calendrier */
+html[data-ui="pro"] #page-activities #activities-calendar-card { padding: 0 0 16px; }
+html[data-ui="pro"] #page-activities .cal-header { margin: 0 0 14px; padding: 12px 18px; background: var(--pro-head); border-bottom: 1px solid var(--border); }
+html[data-ui="pro"] #page-activities .cal-grid { padding: 0 16px; }
+html[data-ui="pro"] #page-activities .cal-month-label { font-size: 15px; letter-spacing: -0.01em; }
+html[data-ui="pro"] #page-activities .cal-nav-btn, html[data-ui="pro"] #page-activities .cal-today-btn { border-radius: 8px; }
+html[data-ui="pro"] #page-activities .cal-mode-toggle { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+html[data-ui="pro"] #page-activities .cal-mode-btn { border-radius: 6px; }
+html[data-ui="pro"] #page-activities .cal-day-cell { background: var(--bg); border: 1px solid var(--border-light); border-radius: 8px; }
+html[data-ui="pro"] #page-activities .cal-day-cell--today { background: var(--accent-light); border-color: var(--accent); }
+html[data-ui="pro"] #page-activities .cal-year-month { background: var(--bg); border: 1px solid var(--border-light); border-radius: 10px; }
