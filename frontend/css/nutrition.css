@@ -167,3 +167,31 @@
   #recipe-print-sheet .recipe-print-why strong{ display:block; margin-bottom:2px; }
   #recipe-print-sheet .recipe-print-footer{ margin-top:24px; font-size:10px; color:#999; text-align:center; font-family:Arial,sans-serif; }
 }
+
+
+/* ─── Stratégie en course ─── */
+.nutri-strategy{ background:var(--bg-white); color:var(--text-primary); padding:20px 22px; margin-bottom:24px; display:block; }
+.nutri-strategy-title{ font-family:var(--font); font-size:18px; font-weight:700; margin:0 0 4px; }
+.nutri-strategy-intro{ font-family:var(--font-body); font-size:13.5px; color:var(--text-secondary); margin:0 0 14px; }
+.nutri-strat-form{ display:flex; flex-wrap:wrap; gap:12px 18px; align-items:flex-end; margin-bottom:16px; }
+.nutri-strat-field{ display:flex; flex-direction:column; gap:4px; font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--text-secondary); }
+.nutri-strat-field .form-input{ width:110px; }
+.nutri-strat-duration-row{ display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-primary); }
+.nutri-strat-duration-row .form-input{ width:70px; }
+.nutri-strat-check{ display:flex; align-items:center; gap:8px; font-family:var(--font-body); font-size:13px; color:var(--text-primary); }
+.nutri-strat-tiles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:14px; }
+.nutri-strat-tile{ border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px; background:var(--bg-white); }
+.nutri-strat-tile-label{ font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--text-secondary); font-family:var(--font-body); }
+.nutri-strat-tile-value{ font-family:var(--font); font-size:22px; font-weight:700; margin-top:2px; }
+.nutri-strat-tile-sub{ font-size:12px; color:var(--text-secondary); font-family:var(--font-body); margin-top:2px; }
+.nutri-strat-cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+.nutri-strat-col h3{ font-family:var(--font); font-size:14px; margin:0 0 6px; }
+.nutri-strat-col ul{ margin:0; padding-left:18px; display:grid; gap:6px; font-family:var(--font-body); font-size:13px; line-height:1.5; }
+.nutri-strat-hint, .nutri-strat-empty{ font-family:var(--font-body); font-size:13px; color:var(--text-secondary); margin:6px 0; }
+.nutri-strat-sched{ margin-top:14px; font-family:var(--font-body); font-size:13px; }
+.nutri-strat-sched summary{ cursor:pointer; font-weight:600; }
+.nutri-strat-sched-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px 14px; margin-top:8px; }
+.nutri-strat-sched-grid span{ font-weight:600; margin-right:6px; }
+.nutri-strat-warn{ margin-top:12px; border:1px solid var(--orange); border-radius:var(--radius-sm); padding:8px 12px; font-family:var(--font-body); font-size:13px; }
+.nutri-strat-warn p{ margin:4px 0; }
+.nutri-strat-foot{ font-family:var(--font-body); font-size:12px; color:var(--text-secondary); margin:14px 0 0; }

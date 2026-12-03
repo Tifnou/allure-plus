@@ -38,6 +38,7 @@ async function loadNutritionRecipes() {
 }
 
 async function initNutritionPage() {
+  renderNutritionStrategy();
   const recipes = await loadNutritionRecipes();
   if (!recipes.length) return;
   startNutritionCarousel(recipes);
@@ -374,4 +375,132 @@ async function suggestMealForSession(session, sessionTypeKey) {
 
   const label = session?.displayName || session?.name || 'cette séance';
   openRecipeModal(pick, `💡 Suggestion pour le repas de la veille de « ${label} »`);
+}
+
+
+// ─── Stratégie en course (moteur pur : nutrition_strategy.js) ──────────────
+const NUTRI_STRAT_KEY = 'allure_nutri_strategy';
+let _nutriStrat = null;
+
+function nutriStratLoad() {
+  if (_nutriStrat) return _nutriStrat;
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(NUTRI_STRAT_KEY) || 'null'); } catch (e) { saved = null; }
+  const prof = (typeof loadProfileData === 'function') ? loadProfileData() : {};
+  _nutriStrat = Object.assign({ h: 3, m: 30, tempC: 15, weightKg: parseFloat(prof.weight) || '', sweat: 'normal', gut: false, distKm: '', dplusM: '' }, saved || {});
+  if (!saved) nutriStratFromGoal(true);
+  return _nutriStrat;
+}
+
+function nutriStratSave() {
+  try { localStorage.setItem(NUTRI_STRAT_KEY, JSON.stringify(_nutriStrat)); } catch (e) { /* facultatif */ }
+}
+
+/** Reprend durée / distance / D+ de l'objectif actif (même modèle que la page Objectifs). Renvoie false si aucun. */
+function nutriStratFromGoal(silent) {
+  try {
+    const goal = (typeof campusState !== 'undefined') ? campusState.goal : null;
+    if (!goal) return false;
+    const planId = goal._id || 'plan';
+    const dist = parseFloat(localStorage.getItem('suivi_objectif_dist_' + planId)) || parseFloat(goal.distanceKm) || 0;
+    const dplus = parseInt(localStorage.getItem('suivi_objectif_dplus_' + planId)) || 0;
+    if (!dist) return false;
+    const vma = (typeof getVmaFromState === 'function') ? getVmaFromState() : null;
+    if (!vma) return false;
+    const secs = estimateGoalTimeSecs(vma, getGoalRaceParams(goal, dplus, dist));
+    if (!secs) return false;
+    const total = secs + (typeof getPauseSec === 'function' ? getPauseSec(goal) : 0);
+    _nutriStrat.h = Math.floor(total / 3600);
+    _nutriStrat.m = Math.round((total % 3600) / 60);
+    _nutriStrat.distKm = dist; _nutriStrat.dplusM = dplus;
+    _nutriStrat.trail = ((goal.goalType || '').toLowerCase().includes('trail'));
+    if (!silent) { nutriStratSave(); renderNutritionStrategy(); }
+    return true;
+  } catch (e) { return false; }
+}
+
+function nutriStratSet(key, value) {
+  nutriStratLoad();
+  if (key === 'gut') _nutriStrat.gut = !!value;
+  else if (key === 'sweat') _nutriStrat.sweat = value;
+  else _nutriStrat[key] = value === '' ? '' : Number(value);
+  nutriStratSave();
+  nutriStratRenderResult();
+}
+
+function nutriStratFmtMin(min) {
+  const h = Math.floor(min / 60), m = min % 60;
+  return h ? h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : '') : m + ' min';
+}
+
+function renderNutritionStrategy() {
+  const body = document.getElementById('nutri-strategy-body');
+  if (!body || typeof NutritionStrategy === 'undefined') return;
+  const s = nutriStratLoad();
+  const num = (key, label, extra) => `<label class="nutri-strat-field"><span>${label}</span><input class="form-input" type="number" ${extra || ''} value="${s[key] === undefined ? '' : s[key]}" oninput="nutriStratSet('${key}', this.value)"></label>`;
+  body.innerHTML = `
+    <div class="nutri-strat-form">
+      <div class="nutri-strat-field nutri-strat-duration"><span>Durée prévue</span>
+        <div class="nutri-strat-duration-row">
+          <input class="form-input" type="number" min="0" max="48" value="${s.h}" aria-label="Heures" oninput="nutriStratSet('h', this.value)"> h
+          <input class="form-input" type="number" min="0" max="59" value="${s.m}" aria-label="Minutes" oninput="nutriStratSet('m', this.value)"> min
+        </div>
+      </div>
+      ${num('tempC', 'Température (°C)', 'min="-10" max="45"')}
+      ${num('weightKg', 'Poids (kg)', 'min="30" max="200" step="0.5"')}
+      <label class="nutri-strat-field"><span>Transpiration</span>
+        <select class="form-input" onchange="nutriStratSet('sweat', this.value)">
+          <option value="low"${s.sweat === 'low' ? ' selected' : ''}>Faible</option>
+          <option value="normal"${s.sweat === 'normal' ? ' selected' : ''}>Normale</option>
+          <option value="high"${s.sweat === 'high' ? ' selected' : ''}>Forte (sel visible sur les vêtements)</option>
+        </select></label>
+      <label class="nutri-strat-check"><input type="checkbox" ${s.gut ? 'checked' : ''} onchange="nutriStratSet('gut', this.checked)"> J'ai déjà entraîné mon intestin à plus de 60 g/h</label>
+      <button type="button" class="btn-secondary nutri-strat-goal" onclick="nutriStratFromGoalClick()">Reprendre mon objectif</button>
+    </div>
+    <div id="nutri-strategy-result"></div>`;
+  nutriStratRenderResult();
+}
+
+function nutriStratFromGoalClick() {
+  nutriStratLoad();
+  if (!nutriStratFromGoal(false)) {
+    if (typeof showToast === 'function') showToast('Aucun objectif avec distance et VMA connues : saisissez la durée à la main.');
+  }
+}
+
+function nutriStratRenderResult() {
+  const box = document.getElementById('nutri-strategy-result');
+  if (!box) return;
+  const s = nutriStratLoad();
+  const sec = (Number(s.h) || 0) * 3600 + (Number(s.m) || 0) * 60;
+  const p = NutritionStrategy.planRace({ durationSec: sec, distKm: Number(s.distKm) || 0, dplusM: Number(s.dplusM) || 0, tempC: Number(s.tempC), weightKg: Number(s.weightKg) || 0, sweat: s.sweat, gutTrained: s.gut, trail: s.trail });
+  if (!p) { box.innerHTML = '<p class="nutri-strat-empty">Indiquez la durée prévue pour obtenir un plan.</p>'; return; }
+  const tile = (label, value, sub) => `<div class="nutri-strat-tile"><div class="nutri-strat-tile-label">${label}</div><div class="nutri-strat-tile-value">${value}</div>${sub ? `<div class="nutri-strat-tile-sub">${sub}</div>` : ''}</div>`;
+  const fmt = n => String(n).replace('.', ',');
+  const tiles = [
+    tile('Glucides', p.carbsPerH ? p.carbsPerH + ' g/h' : '—', p.carbsPerH ? 'soit ' + p.carbsTotal + ' g sur la course' : 'pas nécessaire'),
+    tile('Eau', p.fluidPerH ? p.fluidPerH + ' ml/h' : 'à la soif', p.fluidTotalMl ? 'soit ' + fmt((p.fluidTotalMl / 1000).toFixed(1)) + ' L sur la course' : ''),
+    tile('Sodium', p.sodiumPerH ? p.sodiumPerH + ' mg/h' : '—', p.sodiumPerL ? p.sodiumPerL + ' mg par litre de boisson' : 'pas de supplément nécessaire'),
+  ].join('');
+  const w = p.needsWeight ? '<p class="nutri-strat-hint">Renseignez votre poids pour obtenir les quantités en grammes avant et après la course.</p>' : '';
+  const b = p.before, a = p.after;
+  const load = b.carbLoad
+    ? `<li><strong>${b.carbLoad.days === 2 ? 'Les 2 jours précédents' : 'La veille'}</strong> : ${b.carbLoad.gPerKg} g de glucides par kg et par jour${b.carbLoad.totalG ? ' (≈ ' + b.carbLoad.totalG + ' g)' : ''}, peu de fibres la veille au soir, rien de nouveau.</li>`
+    : '<li><strong>Les jours précédents</strong> : alimentation habituelle, riche en glucides, sans nouveauté.</li>';
+  const cols = `
+    <div class="nutri-strat-col"><h3>Avant</h3><ul>${load}
+      <li><strong>${b.breakfast.hoursBefore} h avant le départ</strong> : repas riche en glucides, pauvre en graisses et en fibres${b.breakfast.carbsG ? ' (≈ ' + b.breakfast.carbsG + ' g de glucides)' : ' (≈ 1,5 g par kg)'}.</li>
+      <li>Buvez régulièrement jusqu'au départ, une dernière gorgée dans les 15 min avant.</li></ul></div>
+    <div class="nutri-strat-col"><h3>Pendant</h3><ul>
+      ${p.carbsPerH ? `<li>Une prise toutes les <strong>${p.everyMin} min</strong> : environ <strong>${p.perIntakeCarbs} g</strong> de glucides${p.perIntakeFluid ? ' et ' + p.perIntakeFluid + ' ml' : ''}.</li>` : ''}
+      <li>Commencez à manger dans les 20 premières minutes, avant d'avoir faim.</li>
+      ${p.notes.map(n => '<li>' + n + '</li>').join('')}</ul></div>
+    <div class="nutri-strat-col"><h3>Après</h3><ul>
+      <li>Dans l'heure : ${a.carbsG ? '≈ <strong>' + a.carbsG + ' g</strong> de glucides' : '≈ 1 g de glucides par kg'} et ${a.proteinG ? '≈ <strong>' + a.proteinG + ' g</strong> de protéines' : '≈ 0,3 g de protéines par kg'}.</li>
+      <li>Réhydratez-vous progressivement (environ ${a.fluidPct} % du poids perdu).</li>
+      <li>Les recettes ci-dessous conviennent pour le repas de récupération.</li></ul></div>`;
+  const sched = p.schedule.length ? `<details class="nutri-strat-sched"><summary>Programme des prises (${p.schedule.length})</summary><div class="nutri-strat-sched-grid">${p.schedule.map(x => `<div><span>${nutriStratFmtMin(x.minute)}</span>${x.carbsG ? x.carbsG + ' g' : ''}${x.fluidMl ? ' · ' + x.fluidMl + ' ml' : ''}</div>`).join('')}</div></details>` : '';
+  const warn = p.warnings.length ? `<div class="nutri-strat-warn">${p.warnings.map(x => '<p>' + x + '</p>').join('')}</div>` : '';
+  box.innerHTML = `<div class="nutri-strat-tiles">${tiles}</div>${w}<div class="nutri-strat-cols">${cols}</div>${sched}${warn}
+    <p class="nutri-strat-foot">Repères généraux à tester à l'entraînement, pas un avis médical : en cas de pathologie (diabète, rein, cœur) ou de traitement, demandez conseil à un professionnel de santé.</p>`;
 }
