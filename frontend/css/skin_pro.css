@@ -952,3 +952,27 @@ html[data-ui="pro"] #page-route-editor .re-tool-group { flex-wrap: wrap; min-wid
 html[data-ui="pro"] #page-route-editor .re-layout, html[data-ui="pro"] #page-route-editor .re-main { min-width: 0; }
 html[data-ui="pro"] #page-route-editor .re-tools { max-width: 100%; }
 html[data-ui="pro"] #page-route-editor { overflow-x: clip; }
+
+/* ═════════════ ADMIN : panneaux à bandeau gris, menu, bandeau d'état ═════════════ */
+html[data-ui="pro"] #page-admin .admin-panel { padding: 0; overflow: clip; border-radius: var(--pro-r); box-shadow: none; }
+html[data-ui="pro"] #page-admin .admin-panel-head { background: var(--pro-head); border-bottom: 1px solid var(--border); padding: 12px 16px; min-height: 55px; box-sizing: border-box; }
+html[data-ui="pro"] #page-admin .admin-section-icon { background: var(--bg-white); border: 1px solid var(--border); border-radius: 8px; }
+html[data-ui="pro"] #page-admin .admin-nav { border-radius: var(--pro-r); box-shadow: none; }
+html[data-ui="pro"] #page-admin .admin-status-strip { border-radius: var(--pro-r); box-shadow: none; background: var(--bg-white); }
+html[data-ui="pro"] #page-admin .admin-nav-item.active { background: var(--accent-light); color: var(--accent-text); }
+html[data-ui="pro"] #page-admin .admin-empty { border-radius: var(--pro-r); box-shadow: none; }
+html[data-ui="pro"] #page-admin .btn-admin-action { border-radius: 8px; box-shadow: none; }
+html[data-ui="pro"] #page-admin table { border-collapse: collapse; }
+html[data-ui="pro"] #page-admin th { background: var(--pro-head); }
+
+/* ═════════════ SUPPORT (admin) + centre de support : cartes, tickets, filtres ═════════════ */
+html[data-ui="pro"] #page-support-admin .support-admin-layout > .card { border-radius: var(--pro-r); box-shadow: none; overflow: clip; }
+html[data-ui="pro"] #page-support-admin .stats-pill { border-radius: 8px; box-shadow: none; }
+html[data-ui="pro"] .support-ticket-item { border-radius: 10px; box-shadow: none; }
+html[data-ui="pro"] .support-ticket-item--active { box-shadow: 0 0 0 1px var(--accent); }
+html[data-ui="pro"] .support-status { border-radius: 6px; }
+html[data-ui="pro"] .support-modal-tabs { background: var(--pro-head); border-bottom: 1px solid var(--border); }
+html[data-ui="pro"] .support-modal { max-height: 90vh; }
+html[data-ui="pro"] .support-comment { border-radius: 10px; box-shadow: none; }
+html[data-ui="pro"] .support-modal input, html[data-ui="pro"] .support-modal textarea, html[data-ui="pro"] .support-modal select,
+html[data-ui="pro"] #page-support-admin input, html[data-ui="pro"] #page-support-admin textarea, html[data-ui="pro"] #page-support-admin select { border-radius: 8px; }
