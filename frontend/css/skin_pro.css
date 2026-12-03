@@ -11,7 +11,7 @@
 
 /* ─── Jetons : clair ─── */
 html[data-ui="pro"] {
-  --bg: #dde2e9; --bg-white: #ffffff; --bg-hover: #e8ecf1;
+  --bg: #818b9b; --bg-white: #ffffff; --bg-hover: #e8ecf1;
   --border: #c6cdd8; --border-light: #e1e5ec;
   --accent: #2563eb; --accent-light: #e6eefe; --accent-text: #1d4ed8;
   --text-primary: #101828; --text-secondary: #667085; --text-muted: #667085;
@@ -24,7 +24,7 @@ html[data-ui="pro"] {
 }
 /* ─── Jetons : sombre ─── */
 html[data-ui="pro"][data-theme="dark"] {
-  --bg: #0f141c; --bg-white: #1a2332; --bg-hover: #25314a;
+  --bg: #818b9b; --bg-white: #1a2332; --bg-hover: #25314a;
   --border: #34445c; --border-light: #25314a;
   --accent: #6b97ff; --accent-light: #1a2a4d; --accent-text: #9db9ff;
   --text-primary: #e9eef6; --text-secondary: #8f9bad; --text-muted: #8f9bad;
@@ -38,8 +38,8 @@ html[data-ui="pro"] body { background: var(--bg); font-family: var(--font-body);
 html[data-ui="pro"]:not([data-ui-photos]) body::before { display: none; }
 html[data-ui="pro"]:not([data-ui-photos]) #bg-slideshow { display: none !important; }
 /* Option « Photos de fond » (Profil > Apparence) : le diaporama reste visible sous un voile gris */
-html[data-ui="pro"][data-ui-photos] body::before { background: rgba(221, 226, 233, 0.62); }
-html[data-ui="pro"][data-ui-photos][data-theme="dark"] body::before { background: rgba(15, 20, 28, 0.72); }
+html[data-ui="pro"][data-ui-photos] body::before { background: rgba(221, 226, 233, 0.22); }
+html[data-ui="pro"][data-ui-photos][data-theme="dark"] body::before { background: rgba(15, 20, 28, 0.34); }
 
 /* ─── Barre latérale ─── */
 html[data-ui="pro"] .sidebar,
