@@ -1261,8 +1261,8 @@ async function checkUserDirectory(email, displayName) {
     // ticketAccess, ferme par defaut - une panne du relais ne doit jamais
     // accorder un droit qui n'a pas ete explicitement valide par l'admin.
     // skinM8Access (skin Gentle Mates M8) : meme logique, ferme par defaut -
-    // sauf pour le compte admin, qui l'a toujours (pour pouvoir l'essayer).
-    return { ticketAccess: data.ticketAccess !== false, xlsxExportAccess: !!data.xlsxExportAccess, skinM8Access: !!data.skinM8Access || isAdmin };
+    // y compris pour le compte admin (il se l'accorde dans le tableau Utilisateurs).
+    return { ticketAccess: data.ticketAccess !== false, xlsxExportAccess: !!data.xlsxExportAccess, skinM8Access: !!data.skinM8Access };
   } catch (e) {
     if (e.blocked) throw e;
     console.warn('[users] Verification du repertoire impossible (fail-open) :', e.message);
@@ -1303,7 +1303,7 @@ async function syncActiveSessionsFromDirectory() {
         if (s.email && s.email.toLowerCase() === email) {
           s.ticketAccess = data.ticketAccess !== false;
           s.xlsxExportAccess = !!data.xlsxExportAccess;
-          s.skinM8Access = !!data.skinM8Access || email === (ADMIN_EMAIL || '').toLowerCase();
+          s.skinM8Access = !!data.skinM8Access;
         }
       }
     } catch (e) { /* silencieux, retente au prochain cycle */ }

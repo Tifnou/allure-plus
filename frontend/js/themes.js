@@ -13,6 +13,7 @@
 (function () {
   const LS_CACHE = 'allure_season_cache';
   const LS_PREVIEW = 'allure_season_preview';
+  const LS_OFF = 'allure_season_off'; // '1' = l'utilisateur ne veut pas de thème de saison (clé durable, suit le compte)
   const REFRESH_MS = 3 * 60 * 60 * 1000;
 
   const HAT_SANTA = '<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M5 31C8 9 30 1 45 14c-9-2-17 3-19 17z" fill="#DC2626"/><rect x="1" y="28" width="31" height="9" rx="4.5" fill="#fff"/><circle cx="44.5" cy="14" r="5" fill="#fff"/></svg>';
@@ -63,7 +64,26 @@
     if (typeof isSkinActive === 'function' && isSkinActive()) return null;
     const p = getPreview();
     if (p) return p;
-    return (resolveSeason(_cfg) || {}).id || null;
+    if (seasonUserOff()) return null; // choix du Profil : « pas de thème de saison »
+    return scheduledSeasonId();
+  }
+  function scheduledSeasonId() { return (resolveSeason(_cfg) || {}).id || null; }
+  function seasonUserOff() { try { return localStorage.getItem(LS_OFF) === '1'; } catch (e) { return false; } }
+  window.setSeasonOff = function (off) {
+    try { if (off) localStorage.setItem(LS_OFF, '1'); else localStorage.removeItem(LS_OFF); } catch (e) { /* silencieux */ }
+    applySeason();
+  };
+  // Carte du Profil : visible seulement quand un thème est prévu (ou déjà coupé par l'utilisateur).
+  function renderSeasonPref() {
+    const box = document.getElementById('season-pref-card');
+    if (!box) return;
+    const id = scheduledSeasonId();
+    box.hidden = !id;
+    if (!id) return;
+    const cb = document.getElementById('season-pref-check');
+    if (cb) cb.checked = !seasonUserOff();
+    const lab = document.getElementById('season-pref-name');
+    if (lab) lab.textContent = SEASONS[id].emoji + ' ' + SEASONS[id].label;
   }
 
   function clearDecor() {
@@ -144,6 +164,7 @@
     else root.dataset.theme = window.__activeSeasonBase || localStorage.getItem('allure_theme') || 'light';
     if (id && document.body) buildDecor(id); else clearDecor();
     lockToggle(id);
+    renderSeasonPref();
     document.dispatchEvent(new CustomEvent('season-changed', { detail: { id } }));
     if (typeof updateSeasonMeta === 'function') updateSeasonMeta();
   }
