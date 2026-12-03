@@ -85,7 +85,8 @@
     close();
     backdrop = document.createElement('div');
     backdrop.className = 'pro-panel-backdrop';
-    document.body.appendChild(backdrop);
+    // Dans la page (même contexte d'empilement que la carte), sinon le voile passe par-dessus et la modale est grisée
+    (document.getElementById("page-profile") || document.body).appendChild(backdrop);
     if (typeof attachBackdropClose === 'function') attachBackdropClose(backdrop, close);
     else backdrop.addEventListener('click', close);
     card.classList.add('pro-panel-open');

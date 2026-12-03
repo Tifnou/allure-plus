@@ -659,3 +659,5 @@ html[data-ui="pro"] #page-profile .vt-open.vt-open--todo { animation: vt-pulse 2
 html[data-ui="pro"][data-ui-photos] #bg-slideshow .bg-layer.active { opacity: 0.95; }
 html[data-ui="pro"][data-ui-photos] body::before { background: rgba(221, 226, 233, 0.08); }
 html[data-ui="pro"][data-ui-photos][data-theme="dark"] body::before { background: rgba(15, 20, 28, 0.22); }
+.pro-panel-row { display: flex; gap: 8px; }
+.pro-panel-row .pro-panel-link { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; }
