@@ -661,3 +661,7 @@ html[data-ui="pro"][data-ui-photos] body::before { background: rgba(221, 226, 23
 html[data-ui="pro"][data-ui-photos][data-theme="dark"] body::before { background: rgba(15, 20, 28, 0.22); }
 .pro-panel-row { display: flex; gap: 8px; }
 .pro-panel-row .pro-panel-link { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; }
+/* Profil : l'encart « Objectif poids » s'étire jusqu'au bas de « Mes informations » (plus de trou entre les deux) */
+#page-profile #profile-weight-goal { align-self: stretch; }
+#page-profile #profile-weight-goal[style*="display: block"], #page-profile #profile-weight-goal:not([style*="display: none"]) { display: flex; flex-direction: column; }
+#page-profile #profile-weight-goal > * { flex: 1; }
