@@ -169,14 +169,14 @@ function setVmaTestTab(tab) {
 function renderVmaTestProtocol() {
   return `
     <p class="vt-hint">Sur une piste (ou route plate), en forme, sans vent fort. Prévois environ 1 h 20 au total.</p>
-    <ol class="vt-steps">
-      <li><strong>Échauffement — 15 min</strong><br>EF tranquille, puis gammes (talons-fesses, montées de genou, pointes de pieds…) en prenant le temps de te replacer entre chaque.</li>
-      <li><strong>Mise en place sur la piste</strong><br>Prends ton temps pour être prêt(e) au départ.</li>
-      <li><strong>Effort n°1 — 3 min à fond</strong><br>Arrête-toi au repère de piste le plus proche des 3 min et note la distance et le temps réel.</li>
-      <li><strong>Récupération — 30 min</strong><br>5 min de marche · 10 min de jogging lent · 5 min de marche · 5 min de jogging lent · 5 min de marche.</li>
-      <li><strong>Mise en place sur la piste</strong><br>Reviens à la ligne de départ, bien en place.</li>
-      <li><strong>Effort n°2 — 9 min à fond</strong><br>Allure régulière, ne pars pas trop vite. Note la distance et le temps réel au repère le plus proche des 9 min.</li>
-      <li><strong>Retour au calme — 10 à 15 min</strong><br>Jogging lent.</li>
+    <ol class="vt-steps vt-timeline">
+      <li class="vt-st vt-st--warm"><span class="vt-dur">15 min</span><div><strong>Échauffement</strong><br>EF tranquille, puis gammes (talons-fesses, montées de genou, pointes de pieds…) en prenant le temps de te replacer entre chaque.</div></li>
+      <li class="vt-st vt-st--set"><span class="vt-dur">Au lap</span><div><strong>Mise en place sur la piste</strong><br>Prends ton temps pour être prêt(e) au départ.</div></li>
+      <li class="vt-st vt-st--effort"><span class="vt-dur">3 min</span><div><strong>Effort n°1 — à fond</strong><br>Arrête-toi au repère de piste le plus proche des 3 min et note la distance et le temps réel.</div></li>
+      <li class="vt-st vt-st--rec"><span class="vt-dur">30 min</span><div><strong>Récupération</strong><br>5 min de marche · 10 min de jogging lent · 5 min de marche · 5 min de jogging lent · 5 min de marche.</div></li>
+      <li class="vt-st vt-st--set"><span class="vt-dur">Au lap</span><div><strong>Mise en place sur la piste</strong><br>Reviens à la ligne de départ, bien en place.</div></li>
+      <li class="vt-st vt-st--effort"><span class="vt-dur">9 min</span><div><strong>Effort n°2 — à fond</strong><br>Allure régulière, ne pars pas trop vite. Note la distance et le temps réel au repère le plus proche des 9 min.</div></li>
+      <li class="vt-st vt-st--cool"><span class="vt-dur">10–15 min</span><div><strong>Retour au calme</strong><br>Jogging lent.</div></li>
     </ol>
     <p class="vt-hint">Ensuite, onglet « Mon résultat » : saisis tes deux distances. Allure+ calcule ta VMA (moyenne des vitesses des deux efforts), la compare à la sienne et te montre l'écart.</p>
     <div class="vt-actions">

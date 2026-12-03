@@ -689,3 +689,18 @@ html[data-ui="pro"] #page-dashboard .hero-stats .stat-card > :not(.stat-card-ico
 html[data-ui="pro"] #page-dashboard .hero-stats .stat-card > .stat-value { margin-top: 14px; }
 html[data-ui="pro"] #page-dashboard .hero-stats .stat-card--vo2 > .vo2-bar-wrap { margin-top: 14px; }
 html[data-ui="pro"] #page-dashboard .hero-stats .stat-card--vo2 > .vo2-vma-corner { margin: 0; grid-column: auto; }
+
+/* Test VMA : protocole en frise colorée (efforts en rouge, récup en vert, repères neutres) */
+.vt-timeline { list-style: none; margin: 14px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.vt-timeline .vt-st { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); border-left: 4px solid var(--vt-c); background: color-mix(in srgb, var(--vt-c) 9%, var(--bg-white)); font-size: 13px; line-height: 1.45; color: var(--text-primary); }
+.vt-timeline .vt-dur { display: inline-flex; justify-content: center; padding: 3px 0; border-radius: 999px; background: var(--vt-c); color: #fff; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vt-timeline .vt-st strong { font-size: 14px; }
+.vt-st--warm { --vt-c: #d97706; }
+.vt-st--set { --vt-c: #64748b; }
+.vt-st--effort { --vt-c: #dc2626; }
+.vt-st--effort strong { color: #dc2626; }
+.vt-st--rec { --vt-c: #16a34a; }
+.vt-st--cool { --vt-c: #2563eb; }
+.vt-modal .vt-tabs .vt-tab.is-active { font-weight: 700; }
+.vt-modal .vt-btn--primary { font-weight: 700; box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 35%, transparent); }
+@media (max-width: 520px) { .vt-timeline .vt-st { grid-template-columns: 1fr; gap: 6px; } .vt-timeline .vt-dur { justify-self: start; padding: 3px 12px; } }
