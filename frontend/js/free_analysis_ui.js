@@ -4,6 +4,44 @@
 // Chargé après free_analysis.js, session-analysis.js (computeMovementSplit, loadAnalysisActivityElevation).
 // ============================================================================
 let _freeDeepToken = 0;
+let _fdModel = null;
+
+/** Survol du profil : curseur vertical + infobulle (km, altitude, allure ajustée, FC). */
+function freeDeepInitProfileHover(root) {
+  const m = _fdModel; if (!m || !root) return;
+  const wrap = root.querySelector('.fd-profile-wrap'); if (!wrap) return;
+  const svg = wrap.querySelector('svg'), tip = wrap.querySelector('.fd-tip'), cur = svg.querySelector('.fd-cursor');
+  const line = cur.querySelector('line');
+  const n = m.series.length;
+  const show = (clientX) => {
+    const r = svg.getBoundingClientRect(); if (!r.width) return;
+    const vx = (clientX - r.left) / r.width * m.W;
+    const f = Math.min(1, Math.max(0, (vx - m.PL) / (m.W - m.PL - m.PR)));
+    const target = f * m.maxD;
+    let lo = 0, hi = n - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (m.series[mid].distKm < target) lo = mid + 1; else hi = mid; }
+    const i = lo, px = m.x(i);
+    cur.style.display = '';
+    line.setAttribute('x1', px); line.setAttribute('x2', px);
+    const dot = (cls, key, arr) => { const c = cur.querySelector(cls); if (arr[i] != null && m.yFns[key]) { c.style.display = ''; c.setAttribute('cx', px); c.setAttribute('cy', m.yFns[key](arr[i])); } else c.style.display = 'none'; };
+    dot('.fd-cur-gap', 'gap', m.gap); dot('.fd-cur-hr', 'hr', m.hr); dot('.fd-cur-alt', 'alt', m.alt);
+    const rows = [`<div class="fd-tip-km">${m.series[i].distKm.toFixed(2).replace('.', ',')} km</div>`];
+    if (m.alt[i] != null) rows.push(`<div><i style="background:#6b7280"></i>Altitude <b>${Math.round(m.alt[i])} m</b></div>`);
+    if (m.gap[i] != null && typeof formatPace === 'function') rows.push(`<div><i style="background:#3b82f6"></i>Allure ajustée <b>${formatPace(Math.round(1000 / m.gap[i]))}</b></div>`);
+    if (m.hr[i] != null) rows.push(`<div><i style="background:#ef4444"></i>FC <b>${Math.round(m.hr[i])} bpm</b></div>`);
+    tip.innerHTML = rows.join(''); tip.hidden = false;
+    const wr = wrap.getBoundingClientRect(), pxScreen = r.left - wr.left + px / m.W * r.width;
+    const tw = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(pxScreen + 14, 4), wr.width - tw - 4) + 'px';
+    if (pxScreen + 14 + tw > wr.width - 4) tip.style.left = Math.max(4, pxScreen - tw - 14) + 'px';
+    tip.style.top = '8px';
+  };
+  const hide = () => { cur.style.display = 'none'; tip.hidden = true; };
+  svg.addEventListener('mousemove', e => show(e.clientX));
+  svg.addEventListener('mouseleave', hide);
+  svg.addEventListener('touchmove', e => { if (e.touches[0]) show(e.touches[0].clientX); }, { passive: true });
+  svg.addEventListener('touchend', hide);
+}
 
 function freeDeepHide() {
   _freeDeepToken++;
@@ -26,11 +64,13 @@ function freeDeepProfileSvg(series) {
   const alt = sm('alt'), hr = sm('hr'), gap = sm('gapMps').map(v => (v > 0.8 ? v : null));
   const maxD = series[n - 1].distKm || 1;
   const x = i => PL + (series[i].distKm / maxD) * (W - PL - PR);
-  const line = (arr, color, sw) => {
+  const yFns = {};
+  const line = (arr, color, sw, key) => {
     const vs = arr.filter(v => v != null);
     if (vs.length < 5) return '';
     const mn = Math.min(...vs); let mx = Math.max(...vs); if (mx - mn < 1e-6) mx = mn + 1;
     const y = v => PT + (1 - (v - mn) / (mx - mn)) * (H - PT - PB);
+    if (key) yFns[key] = y;
     let d = '', pen = false;
     arr.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); pen = true; });
     return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linejoin="round"/>`;
@@ -40,13 +80,29 @@ function freeDeepProfileSvg(series) {
   if (altVs.length > 5) {
     const mn = Math.min(...altVs), mx = Math.max(...altVs), span = Math.max(mx - mn, 10);
     const y = v => H - PB - ((v - mn) / span) * (H - PT - PB) * 0.55;
+    yFns.alt = y;
     let d = `M${x(0).toFixed(1)} ${H - PB}`;
     alt.forEach((v, i) => { if (v != null) d += `L${x(i).toFixed(1)} ${y(v).toFixed(1)}`; });
     d += `L${x(n - 1).toFixed(1)} ${H - PB}Z`;
     area = `<path d="${d}" fill="#9ca3af" opacity=".25"/>`;
   }
   const ticks = [0, .25, .5, .75, 1].map(f => `<text x="${(PL + f * (W - PL - PR)).toFixed(0)}" y="${H - 4}" font-size="10" fill="currentColor" opacity=".6" text-anchor="${f === 0 ? 'start' : f === 1 ? 'end' : 'middle'}">${(maxD * f).toFixed(1).replace('.', ',')} km</text>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" class="fd-profile" role="img" aria-label="Profil de la sortie : altitude, allure ajustée et fréquence cardiaque">${area}${line(gap, '#3b82f6', 1.6)}${line(hr, '#ef4444', 1.4)}${ticks}</svg>
+  const gapLine = line(gap, '#3b82f6', 1.6, 'gap'), hrLine = line(hr, '#ef4444', 1.4, 'hr');
+  // Points remarquables : altitude max, FC max, allure la plus rapide
+  const argMax = arr => { let bi = -1, bv = -Infinity; arr.forEach((v, i) => { if (v != null && v > bv) { bv = v; bi = i; } }); return bi; };
+  const fmtPace = v => (typeof formatPace === 'function' ? formatPace(Math.round(1000 / v)) : '') ;
+  const marks = [];
+  const addMark = (key, arr, color, label) => { const i = argMax(arr); if (i >= 0 && yFns[key]) marks.push({ i, key, color, label: label(arr[i]), x: x(i), y: yFns[key](arr[i]) }); };
+  addMark('alt', alt, '#6b7280', v => `▲ ${Math.round(v)} m`);
+  addMark('hr', hr, '#ef4444', v => `♥ ${Math.round(v)} bpm`);
+  addMark('gap', gap, '#3b82f6', v => `⚡ ${fmtPace(v)}`);
+  const markSvg = marks.map(m => {
+    const anchor = m.x < 90 ? 'start' : m.x > W - 90 ? 'end' : 'middle';
+    const ty = m.y < PT + 16 ? m.y + 17 : m.y - 8;
+    return `<circle cx="${m.x.toFixed(1)}" cy="${m.y.toFixed(1)}" r="4.2" fill="${m.color}" stroke="#fff" stroke-width="1.6"/><text x="${m.x.toFixed(1)}" y="${ty.toFixed(1)}" font-size="10.5" font-weight="700" fill="${m.color}" text-anchor="${anchor}" stroke="var(--bg-white,#fff)" stroke-width="3" paint-order="stroke">${m.label}</text>`;
+  }).join('');
+  _fdModel = { series, alt, hr, gap, W, H, PL, PR, PT, PB, maxD, yFns, x };
+  return `<div class="fd-profile-wrap"><svg viewBox="0 0 ${W} ${H}" class="fd-profile" role="img" aria-label="Profil de la sortie : altitude, allure ajustée et fréquence cardiaque">${area}${gapLine}${hrLine}${ticks}${markSvg}<g class="fd-cursor" style="display:none"><line y1="${PT}" y2="${H - PB}" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 3"/><circle class="fd-cur-gap" r="4" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/><circle class="fd-cur-hr" r="4" fill="#ef4444" stroke="#fff" stroke-width="1.5"/><circle class="fd-cur-alt" r="3.5" fill="#6b7280" stroke="#fff" stroke-width="1.5"/></g></svg><div class="fd-tip" hidden></div></div>
     <div class="fd-legend"><span><i style="background:#9ca3af"></i>Altitude</span><span><i style="background:#3b82f6"></i>Allure ajustée au dénivelé (plus haut = plus rapide)</span><span><i style="background:#ef4444"></i>FC</span></div>`;
 }
 
@@ -147,6 +203,7 @@ function renderFreeDeepAnalysis(activity, laps) {
 
     if (!sections.length) return;
     body.innerHTML = sections.join('');
+    freeDeepInitProfileHover(body);
     card.style.display = '';
   };
 
