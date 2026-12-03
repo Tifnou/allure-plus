@@ -16,7 +16,7 @@
   <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/';</script>
   <script src="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Cesium.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="css/style.css?v=1794870000005" />
+  <link rel="stylesheet" href="css/style.css?v=1794870000006" />
   <link rel="stylesheet" href="css/seasons.css?v=1790700000002" />
   <link rel="stylesheet" href="css/season_halloween.css?v=1790800000015" />
   <link rel="stylesheet" href="css/season_noel.css?v=1790700000001" />
@@ -887,6 +887,11 @@
       <div class="stats-years-list card card--fullwidth" id="stats-years-list">
         <div class="table-loading">Chargement…</div>
       </div>
+
+      <div class="card card--fullwidth stats-age-card" id="stats-age-grade">
+        <div class="card-header"><h2 class="card-title"><span class="card-title-icon">&#x1F4C8;</span> Indice d'âge de mes courses</h2><span class="stats-age-sub">% du niveau de référence pour votre âge et votre sexe (route)</span></div>
+        <div id="stats-age-grade-body"><div class="table-loading">Chargement…</div></div>
+      </div>
     </div>
 
     <!-- PAGE : FOULÉE (profil de foulée, cahier « Analyse de la foulée ») -->
@@ -1596,7 +1601,7 @@
   </button>
 
   <script src="js/race_predictor.js?v=1794860000000"></script>
-  <script src="js/app.js?v=1794870000005"></script>
+  <script src="js/app.js?v=1794870000006"></script>
   <script src="js/season_scenes.js?v=1790000000004"></script>
   <script src="js/season_halloween.js?v=1790800000005"></script>
   <script src="js/season_noel.js?v=1790600000015"></script>
@@ -1613,12 +1618,13 @@
   <script src="js/session-analysis.js?v=1794842181000"></script>
   <script src="js/nutrition_strategy.js?v=1795000000001"></script>
   <script src="js/nutrition.js?v=1787990000006"></script>
-  <script src="js/stats.js?v=1787231562110"></script>
+  <script src="js/stats.js?v=1787231562111"></script>
   <script src="js/race_predictor_app.js?v=1794860000000"></script>
   <script src="js/free_analysis.js?v=1794870000000"></script>
   <script src="js/free_analysis_ui.js?v=1794870000000"></script>
   <script src="js/age_grade.js?v=1795000000001"></script>
   <script src="js/records.js?v=1794816709001"></script>
+  <script src="js/age_grade_ui.js?v=1795000000001"></script>
   <script src="js/health.js?v=1787710000003"></script>
   <script src="js/gait.js?v=1795000000002"></script>
   <script src="js/vma_test.js?v=1790600000002"></script>

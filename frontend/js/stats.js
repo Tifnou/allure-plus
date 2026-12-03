@@ -248,6 +248,7 @@ async function renderStatsPage() {
   try { await ensureYearLoaded(new Date().getFullYear()); } catch (e) {}
   await renderStatsYearsList();
   renderStatsAlltimeTotal();
+  if (typeof renderStatsAgeGrade === 'function') renderStatsAgeGrade();
 }
 
 // Total toutes années confondues (pas juste la somme des lignes visibles -

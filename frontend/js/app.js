@@ -923,6 +923,7 @@ async function renderRacePredictor(vo2max, sex) {
   // Moteur hybride (VO2max + courses récentes + meilleurs efforts) : chrono, fourchette, confiance.
   if (typeof predictRoadNow === 'function') {
     await ensureRacesLoaded();
+    if (typeof loadAgeGradeData === 'function') await loadAgeGradeData();
     const dists0 = [{ label: '5 km', km: 5 }, { label: '10 km', km: 10 }, { label: 'Semi', km: 21.0975 }, { label: 'Marathon', km: 42.195 }];
     const items = dists0.map(d => ({ d, p: predictRoadNow(d.km, 0, { vo2max, sex }) }));
     if (items.every(x => x.p)) {
@@ -932,6 +933,7 @@ async function renderRacePredictor(vo2max, sex) {
       <div class="dash-predictor-time">${fmtRaceTime(p.sec)}</div>
       <div class="dash-predictor-label">${d.label}</div>
       <div class="dash-predictor-range">${fmtRaceTime(p.lowSec)} – ${fmtRaceTime(p.highSec)}</div>
+      ${(() => { const ag = typeof predictedAgeGrade === 'function' ? predictedAgeGrade(d.km, p.sec) : null; return ag != null ? `<div class="dash-predictor-age" title="Indice d\u2019âge de ce chrono prévu : % du niveau de référence pour votre âge et votre sexe (tables route 2025). Un repère de comparaison.">Indice d\u2019âge ${ag.toFixed(1).replace('.', ',')} %</div>` : ''; })()}
     </div>`;
       }).join('');
       return;
