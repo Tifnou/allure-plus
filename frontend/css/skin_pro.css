@@ -756,7 +756,11 @@ html[data-ui="pro"] #page-activities .act-header-left .act-header-stats-col { al
 html[data-ui="pro"] #page-activities .activity-filter-select:focus, html[data-ui="pro"] #page-activities .activity-filter-select:focus-visible { outline: none !important; box-shadow: none !important; border-color: var(--pro-ink); }
 html[data-ui="pro"] #page-activities select.activity-filter-select:not(:has(option[value=""]:checked)) { background-color: var(--pro-ink); color: var(--pro-on-ink); border-color: var(--pro-ink); font-weight: 600; }
 html[data-ui="pro"] #page-activities select.activity-filter-select option { background: var(--bg-white); color: var(--text-primary); }
-html[data-ui="pro"] #page-activities input.activity-filter-select:not(:placeholder-shown) { background: var(--pro-ink); color: var(--pro-on-ink); border-color: var(--pro-ink); }
+html[data-ui="pro"] #page-activities input.activity-filter-select { color: var(--text-primary); }
+html[data-ui="pro"] #page-activities input.activity-filter-select:not(:placeholder-shown) { background: var(--bg-white); color: var(--text-primary); border-color: var(--pro-ink); }
+/* Disposition stable : pastilles sur une ligne, listes + recherche en dessous, avec ou sans résultat */
+html[data-ui="pro"] #page-activities .act-header-center { display: flex !important; flex-direction: column !important; align-items: flex-start !important; flex-wrap: nowrap !important; }
+html[data-ui="pro"] #page-activities .act-header-center .act-time-centered { flex-wrap: wrap; }
 
 /* Détail d'une activité : titre + description comme les autres pages, bouton Retour à droite avant la date */
 html[data-ui="pro"] #page-activity-detail > .page-header .page-title.pro-only-sub { display: block; }
