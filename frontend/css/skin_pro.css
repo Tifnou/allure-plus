@@ -24,13 +24,13 @@ html[data-ui="pro"] {
 }
 /* ─── Jetons : sombre ─── */
 html[data-ui="pro"][data-theme="dark"] {
-  --bg: #05080d; --bg-white: #151d29; --bg-hover: #202b3b;
-  --border: #2b394d; --border-light: #202b3b;
+  --bg: #0f141c; --bg-white: #1a2332; --bg-hover: #25314a;
+  --border: #34445c; --border-light: #25314a;
   --accent: #6b97ff; --accent-light: #1a2a4d; --accent-text: #9db9ff;
   --text-primary: #e9eef6; --text-secondary: #8f9bad; --text-muted: #8f9bad;
-  --nav-text: #c3cddc; --card-bg: #151d29;
+  --nav-text: #c3cddc; --card-bg: #1a2332;
   --shadow-md: 0 2px 12px rgba(0, 0, 0, 0.45);
-  --pro-head: #1b2434; --pro-sunken: #0f1620; --pro-ink: #e9eef6; --pro-on-ink: #05080d;
+  --pro-head: #212d41; --pro-sunken: #141c29; --pro-ink: #e9eef6; --pro-on-ink: #0f141c;
 }
 
 /* ─── Fond : plus de photo ni de voile ─── */
@@ -39,7 +39,7 @@ html[data-ui="pro"]:not([data-ui-photos]) body::before { display: none; }
 html[data-ui="pro"]:not([data-ui-photos]) #bg-slideshow { display: none !important; }
 /* Option « Photos de fond » (Profil > Apparence) : le diaporama reste visible sous un voile gris */
 html[data-ui="pro"][data-ui-photos] body::before { background: rgba(221, 226, 233, 0.62); }
-html[data-ui="pro"][data-ui-photos][data-theme="dark"] body::before { background: rgba(5, 8, 13, 0.74); }
+html[data-ui="pro"][data-ui-photos][data-theme="dark"] body::before { background: rgba(15, 20, 28, 0.72); }
 
 /* ─── Barre latérale ─── */
 html[data-ui="pro"] .sidebar,
