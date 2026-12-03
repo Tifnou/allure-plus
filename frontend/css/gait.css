@@ -2,7 +2,9 @@
    opaque et lisible sur la photo de fond comme dans les thèmes de saison. */
 
 /* le tableau large défile dans son cadre au lieu d'élargir toute la page (un enfant flex/grid ne rétrécit pas sous son contenu sans min-width:0) */
-#page-gait, #gait-content, .gait-card { min-width: 0; max-width: 100%; box-sizing: border-box; }
+#page-gait, #gait-content, .gait-card { min-width: 0; box-sizing: border-box; }
+/* pas de max-width sur #page-gait : l'id l'emporterait sur .page (1100 px / 1500 px en Pro) et la page déborderait sur l'avatar */
+#gait-content, .gait-card { max-width: 100%; }
 
 .gait-controls { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 4px 0 16px; align-items: center; }
 .gait-control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
