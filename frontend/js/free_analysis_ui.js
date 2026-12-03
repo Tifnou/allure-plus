@@ -77,8 +77,12 @@ function renderFreeDeepAnalysis(activity, laps) {
     }
   } catch (e) { /* pas d'objectif */ }
 
+  const reveal = () => { if (token === _freeDeepToken && typeof window.__freeDeepReveal === 'function') window.__freeDeepReveal(); };
   const run = series => {
     if (token !== _freeDeepToken) return; // une autre activité a été ouverte entre-temps
+    try { runInner(series); } finally { reveal(); }
+  };
+  const runInner = series => {
     const f = FreeAnalysis.analyze({ activity, laps, series, allActivities: all, nowMs: Date.now(), hrMax, goalKm, goalDplus, RP: (typeof RacePredictor !== 'undefined' ? RacePredictor : null) });
     const sections = [];
     if (f.bilan) sections.push(`<div class="fd-bilan">${f.bilan}</div>`);

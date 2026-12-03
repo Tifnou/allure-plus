@@ -2363,7 +2363,6 @@ async function loadActivityAnalysis(activity) {
   const lapsFilterEl = el('activity-laps-filter');
   if (!panel || !activity?.id) return;
   panel.style.display = '';
-  if (analysisCard) analysisCard.style.display = '';
   if (lapsFilterEl) lapsFilterEl.innerHTML = '';
   if (typeof freeDeepHide === 'function') freeDeepHide();
 
@@ -2388,6 +2387,18 @@ async function loadActivityAnalysis(activity) {
   // Tant que le vélo n'a pas sa propre analyse (§ non demandée pour l'instant),
   // ces activités se limitent aux statistiques basiques.
   const isRunActivity = activityTypeLower.includes('run') || isTrail;
+  // Sortie libre de course : l'« Analyse » simple n'apparaît qu'en même temps que l'« Analyse approfondie »
+  // (sinon elle s'affichait seule 1-2 s, puis la carte approfondie surgissait dessous et décalait la page).
+  const holdBasic = !!analysisCard && isRunActivity && !linkedRecord && typeof renderFreeDeepAnalysis === 'function';
+  const revealBasic = () => { if (analysisCard) analysisCard.style.display = ''; };
+  if (holdBasic) {
+    analysisCard.style.display = 'none';
+    window.__freeDeepReveal = revealBasic;
+    setTimeout(revealBasic, 8000); // filet de sécurité
+  } else {
+    window.__freeDeepReveal = null;
+    revealBasic();
+  }
   const _zoneProfile = loadProfileData();
   const vma = calcVMA(_latestVO2Max, _zoneProfile.sex || 'M');
 
@@ -2446,8 +2457,8 @@ async function loadActivityAnalysis(activity) {
 
     // Analyse approfondie : uniquement pour une sortie de course LIBRE (non liée à une séance ou à une routine)
     if (validLaps.length > 0 && !linkedRecord && typeof renderFreeDeepAnalysis === 'function') {
-      try { renderFreeDeepAnalysis(activity, validLaps); } catch (e) { console.warn('deep analysis', e); }
-    }
+      try { renderFreeDeepAnalysis(activity, validLaps); } catch (e) { console.warn('deep analysis', e); revealBasic(); }
+    } else revealBasic();
 
     if (validLaps.length > 0) {
       const circuits = isKmCircuits(validLaps);
