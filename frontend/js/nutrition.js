@@ -396,7 +396,22 @@ function nutriStratLoad() {
       if (typeof parseTargetTime === 'function' && parseTargetTime(g.targetTime) > 0 && nutriStratFromGoal(true)) nutriStratSave();
     } catch (e) { /* facultatif */ }
   }
+  // température déjà saisie dans les Conditions de course du plan actif
+  try {
+    const gid = (typeof campusState !== 'undefined' && campusState.goal && (campusState.goal._id || 'plan')) || null;
+    const rc = gid ? JSON.parse(localStorage.getItem('allure_race_conditions_' + gid) || 'null') : null;
+    if (rc && rc.tempC !== '' && rc.tempC != null && !_nutriStrat.tempManual) { _nutriStrat.tempC = Number(rc.tempC); _nutriStrat.tempFromConditions = true; }
+  } catch (e) { /* facultatif */ }
   return _nutriStrat;
+}
+
+/** La température des Conditions de course (Objectifs) pilote celle de la stratégie, sauf si elle a été tapée ici à la main. */
+function nutriStratSyncTemp(tempC) {
+  nutriStratLoad();
+  if (_nutriStrat.tempManual || !isFinite(tempC) || _nutriStrat.tempC === tempC) return;
+  _nutriStrat.tempC = tempC; _nutriStrat.tempFromConditions = true;
+  try { localStorage.setItem(NUTRI_STRAT_KEY, JSON.stringify(_nutriStrat)); } catch (e) { /* facultatif */ }
+  if (document.getElementById('nutri-strategy-body') && document.getElementById('nutri-strategy-body').children.length) renderNutritionStrategy();
 }
 
 function nutriStratSave() {
@@ -441,6 +456,7 @@ function nutriStratSet(key, value) {
   if (key === 'gut') _nutriStrat.gut = !!value;
   else if (key === 'sweat') _nutriStrat.sweat = value;
   else _nutriStrat[key] = value === '' ? '' : Number(value);
+  if (key === 'tempC') { _nutriStrat.tempManual = true; _nutriStrat.tempFromConditions = false; const t = document.getElementById('nutri-strat-source'); if (t) t.textContent = ''; }
   if (key === 'h' || key === 'm') { _nutriStrat.durSource = null; const n = document.getElementById('nutri-strat-source'); if (n) n.textContent = ''; }
   nutriStratSave();
   nutriStratRenderResult();
@@ -475,7 +491,7 @@ function renderNutritionStrategy() {
       <label class="nutri-strat-check"><input type="checkbox" ${s.gut ? 'checked' : ''} onchange="nutriStratSet('gut', this.checked)"> J'ai déjà entraîné mon intestin à plus de 60 g/h</label>
       <button type="button" class="rc-btn nutri-strat-goal" onclick="nutriStratFromGoalClick()">Utiliser mon objectif</button>
     </div>
-    <div id="nutri-strat-source" class="nutri-strat-hint">${s.durSource === 'cible' ? 'Durée reprise de votre temps cible.' : s.durSource === 'estimation' ? 'Durée reprise de l’estimation de votre chrono (aucun temps cible saisi).' : ''}</div>
+    <div id="nutri-strat-source" class="nutri-strat-hint">${s.tempFromConditions ? 'Température reprise de vos Conditions de course. ' : ''}${s.durSource === 'cible' ? 'Durée reprise de votre temps cible.' : s.durSource === 'estimation' ? 'Durée reprise de l’estimation de votre chrono (aucun temps cible saisi).' : ''}</div>
     <div id="nutri-strategy-result"></div>`;
   nutriStratRenderResult();
   // repli / dépli mémorisé (confort d'affichage, par navigateur)

@@ -13,32 +13,56 @@ function rcLoad() {
   if (_rcState && _rcStateGoal === g.goalId) return _rcState;
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(rcKey(g.goalId)) || 'null'); } catch (e) { saved = null; }
-  _rcState = Object.assign({ place: '', hour: 9, tempC: '', dewC: '', sun: 'partial', altitudeM: '', heatAcclimated: false, altAcclimated: false, source: null }, saved || {});
+  _rcState = Object.assign({ place: '', date: '', hour: 9, tempC: '', dewC: '', sun: 'partial', altitudeM: '', heatAcclimated: false, altAcclimated: false, source: null }, saved || {});
   _rcStateGoal = g.goalId;
   return _rcState;
+}
+
+function rcPushTemp() {
+  const s = _rcState;
+  if (s && s.tempC !== '' && typeof nutriStratSyncTemp === 'function') nutriStratSyncTemp(Number(s.tempC));
 }
 
 function rcSave() {
   const g = window._goalsCond;
   if (!g || !_rcState) return;
   try { localStorage.setItem(rcKey(g.goalId), JSON.stringify(_rcState)); } catch (e) { /* facultatif */ }
+  rcPushTemp();
 }
 
 function rcSet(key, value) {
   const s = rcLoad(); if (!s) return;
   if (key === 'heatAcclimated' || key === 'altAcclimated') s[key] = !!value;
-  else if (key === 'place' || key === 'sun') s[key] = value;
+  else if (key === 'place' || key === 'sun' || key === 'date') s[key] = value;
   else s[key] = value === '' ? '' : Number(value);
-  if (key !== 'place') s.source = (key === 'tempC' || key === 'dewC' || key === 'sun') ? null : s.source;
+  if (key === 'date') { const h = document.getElementById('rc-date-hint'); if (h) h.textContent = rcDateHint(); s.source = null; }
+  else if (key !== 'place') s.source = (key === 'tempC' || key === 'dewC' || key === 'sun') ? null : s.source;
   rcSave();
   rcRenderResult();
 }
 
-function rcDateStr() {
+function rcPlanDateStr() {
   const d = window._goalsCond && window._goalsCond.raceDate;
   if (!d) return null;
   const ts = typeof d === 'number' ? d : new Date(d).getTime();
   return isNaN(ts) ? null : new Date(ts).toISOString().slice(0, 10);
+}
+
+/** Date utilisée pour la météo : celle saisie dans le bloc, sinon la date de la course du plan. */
+function rcDateStr() {
+  const s = rcLoad();
+  return (s && s.date) || rcPlanDateStr();
+}
+
+/** Texte d'aide sous le champ date : d'où vient la date et quel type de météo en découle. */
+function rcDateHint() {
+  const d = rcDateStr();
+  if (!d) return 'Aucune date de course connue : saisissez-la pour obtenir la météo, ou entrez la température à la main.';
+  const days = Math.round((new Date(d + 'T12:00:00').getTime() - Date.now()) / 86400000);
+  const origin = (rcLoad().date ? 'Date saisie' : 'Date de votre plan');
+  if (days < -1) return origin + ' : course passée, la météo sera celle des années précédentes.';
+  if (days > 14) return origin + ' : dans ' + days + ' jours, trop loin pour une prévision. Le bouton utilisera les conditions de la même date l’an dernier (indicatif).';
+  return origin + ' : dans ' + days + ' jour' + (days > 1 ? 's' : '') + ', vraie prévision météo.';
 }
 
 async function rcFetchWeather() {
@@ -73,6 +97,7 @@ function renderRaceConditions() {
   body.innerHTML = `
     <div class="rc-form">
       ${inp('place', 'Lieu de la course', 'type="text" maxlength="100" placeholder="ex. Chamonix"', 'rc-field--wide')}
+      <label class="rc-field"><span>Date de la course</span><input class="form-input" type="date" value="${rcDateStr() || ''}" onchange="rcSet('date', this.value)"></label>
       ${inp('hour', 'Heure de départ', 'type="number" min="0" max="23"')}
       <button type="button" class="rc-btn" onclick="rcFetchWeather()">Prévision météo</button>
     </div>
@@ -89,6 +114,7 @@ function renderRaceConditions() {
       <label class="rc-check"><input type="checkbox" ${s.heatAcclimated ? 'checked' : ''} onchange="rcSet('heatAcclimated', this.checked)"> Je suis acclimaté à la chaleur</label>
       <label class="rc-check"><input type="checkbox" ${s.altAcclimated ? 'checked' : ''} onchange="rcSet('altAcclimated', this.checked)"> Je vis ou m\u2019entraîne en altitude</label>
     </div>
+    <div id="rc-date-hint" class="rc-note">${rcDateHint()}</div>
     <div id="rc-msg" class="rc-note"></div>
     <div id="rc-result"></div>`;
   rcRenderResult();
