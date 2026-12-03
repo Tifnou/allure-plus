@@ -855,3 +855,23 @@ html[data-ui="pro"] #page-health .health-advice-card > .health-advice-header { b
 html[data-ui="pro"] #page-health .health-current-card { justify-content: flex-start; }
 html[data-ui="pro"] #page-health .health-current-card > .health-current-label { align-self: stretch; }
 html[data-ui="pro"] #page-health .health-current-card > :not(.health-current-label) { margin-top: auto; margin-bottom: auto; }
+
+/* Synthèse : tuiles plus compactes. La tuile VO₂max (la plus haute) fixe la hauteur de la rangée :
+   on la range sur 4 lignes (jauge / valeur + libellé + VMA / pastilles) pour supprimer les vides des 3 autres. */
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; padding-bottom: 12px; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 > .stat-label { grid-column: 2 / -1; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 > .vo2-bar-wrap { grid-column: 1 / -1; grid-row: 2; margin-top: 12px; min-width: 0; width: auto; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 > .profile-vo2-value { grid-column: 1; grid-row: 3 / 5; margin: 8px 0 0 16px; font-size: 30px; line-height: 1; align-self: center; text-align: left; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 > .profile-vo2-unit { grid-column: 2; grid-row: 3; margin: 8px 0 0; align-self: end; text-align: left; line-height: 1.2; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 > .profile-vo2-label { grid-column: 2; grid-row: 4; margin: 0; align-self: start; text-align: left; line-height: 1.2; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 > .vo2-vma-corner { position: static; grid-column: 3; grid-row: 3 / 5; margin: 8px 16px 0 0; align-self: center; text-align: right; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 > .dash-vo2-footer { grid-column: 1 / -1; grid-row: 5; margin-top: 10px; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 > .stat-label { grid-column: 1 / -1; margin-left: 48px; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 > .vo2-vma-corner { grid-column: 3; grid-row: 5; margin: 10px 16px 0 0; align-self: center; flex-direction: row; align-items: baseline; gap: 5px; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 > .dash-vo2-footer { grid-column: 1 / 3; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 > .vo2-vma-corner { height: auto; width: auto; padding: 0; justify-content: flex-end; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 .vo2-vma-line { margin-top: 0; }
+/* Tuiles simples : chiffre plus grand, posé au milieu de la zone blanche */
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card:not(.stat-card--vo2) > .stat-value { margin-top: 30px; font-size: 38px; line-height: 1.05; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card:not(.stat-card--vo2) > .stat-sub { margin-top: 8px; font-size: 13px; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card:not(.stat-card--vo2) > .stat-tag { margin-top: 12px; }
