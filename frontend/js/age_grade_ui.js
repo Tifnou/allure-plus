@@ -29,6 +29,33 @@ const AGE_GRADE_GROUPS = [
 
 let _statsAgeChart = null;
 
+// Repères usuels de lecture d'un indice d'âge (classes d'âge-grade de la littérature master/USATF-WMA) :
+// ce ne sont pas des seuils officiels de la table, juste des paliers pour se situer.
+const AGE_GRADE_LEVELS = [
+  { min: 80, label: 'Niveau national', tint: 'rgba(124,58,237,0.10)' },
+  { min: 70, label: 'Niveau régional', tint: 'rgba(37,99,235,0.09)' },
+  { min: 60, label: 'Bon niveau de club', tint: 'rgba(22,163,74,0.09)' },
+  { min: 50, label: 'Coureur régulier', tint: 'rgba(245,158,11,0.08)' },
+  { min: 0, label: 'Course plaisir / reprise', tint: 'rgba(100,116,139,0.07)' },
+];
+function ageGradeLevelOf(pct) { return AGE_GRADE_LEVELS.find(l => pct >= l.min) || AGE_GRADE_LEVELS[AGE_GRADE_LEVELS.length - 1]; }
+const ageGradeBandsPlugin = {
+  id: 'ageGradeBands',
+  beforeDatasetsDraw(chart) {
+    const { ctx, chartArea: a, scales: { y } } = chart; if (!a || !y) return;
+    ctx.save();
+    AGE_GRADE_LEVELS.forEach((l, i) => {
+      const top = i === 0 ? y.max : AGE_GRADE_LEVELS[i - 1].min, bottom = Math.max(l.min, y.min);
+      if (top <= y.min || bottom >= y.max) return;
+      const yTop = y.getPixelForValue(Math.min(top, y.max)), yBot = y.getPixelForValue(bottom);
+      ctx.fillStyle = l.tint; ctx.fillRect(a.left, yTop, a.right - a.left, yBot - yTop);
+      ctx.fillStyle = 'rgba(100,116,139,0.85)'; ctx.font = '600 10.5px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+      ctx.fillText(l.label, a.right - 6, yTop + 4);
+    });
+    ctx.restore();
+  },
+};
+
 async function renderStatsAgeGrade() {
   const box = document.getElementById('stats-age-grade-body');
   if (!box || typeof loadAgeGradeData !== 'function') return;
@@ -60,7 +87,15 @@ async function renderStatsAgeGrade() {
     borderColor: g.color, backgroundColor: g.color, showLine: true, tension: 0.2, pointRadius: 4, pointHoverRadius: 6, borderWidth: 2,
   })).filter(d => d.data.length);
   const best = pts.reduce((a, b) => (b.y > a.y ? b : a));
-  box.innerHTML = `<div class="stats-age-wrap"><canvas id="stats-age-canvas"></canvas></div>
+  const yearAgo = Date.now() - 365 * 86400000;
+  const recent = pts.filter(p => p.x >= yearAgo).map(p => p.y).sort((a, b) => a - b);
+  const med = recent.length ? recent[Math.floor(recent.length / 2)] : null;
+  const explain = `<div class="stats-age-explain">
+      <p><strong>C'est quoi ?</strong> L'indice d'âge compare ton chrono à celui du <em>meilleur niveau mondial pour ton âge et ton sexe</em> sur la même distance. <strong>100 %</strong> = le record du monde de ta catégorie. Il permet de comparer des courses de distances et d'années différentes, même si tu as vieilli entre-temps : un chrono plus lent à 45 ans peut valoir autant qu'un plus rapide à 35 ans.</p>
+      <div class="stats-age-levels">${AGE_GRADE_LEVELS.map(l => `<span class="stats-age-level" style="background:${l.tint.replace(/0\.\d+\)/, '0.22)')}"><b>${l.min ? l.min + ' %+' : '< 50 %'}</b> ${l.label}</span>`).join('')}</div>
+      ${med != null ? `<p class="stats-age-me">Sur les 12 derniers mois, ton indice médian est de <strong>${String(Math.round(med * 10) / 10).replace('.', ',')} %</strong> : <strong>${ageGradeLevelOf(med).label.toLowerCase()}</strong>. Une hausse d'un point d'un trimestre à l'autre est déjà une vraie progression.</p>` : ''}
+    </div>`;
+  box.innerHTML = explain + `<div class="stats-age-wrap"><canvas id="stats-age-canvas"></canvas></div>
     <p class="stats-age-note">${pts.length} courses sur route. Meilleur indice : <strong>${String(best.y).replace('.', ',')} %</strong> (${escapeHtml(best.name || 'course')}, ${new Date(best.x).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })}). Un repère pour comparer des courses d\u2019âges et de distances différents, pas une note.</p>`;
   const canvas = document.getElementById('stats-age-canvas');
   if (!canvas || typeof Chart === 'undefined') return;
@@ -68,6 +103,7 @@ async function renderStatsAgeGrade() {
   const base = (typeof chartOptions === 'function') ? chartOptions() : { plugins: {}, scales: { x: {}, y: {} } };
   _statsAgeChart = new Chart(canvas.getContext('2d'), {
     type: 'scatter',
+    plugins: [ageGradeBandsPlugin],
     data: { datasets },
     options: {
       ...base, responsive: true, maintainAspectRatio: false,

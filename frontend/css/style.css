@@ -6021,3 +6021,12 @@ body { background: var(--bg) !important; }
 /* Équivalence allure -> vitesse (km/h) */
 .kmh { color: var(--text-muted); font-size: .86em; font-weight: 500; white-space: nowrap; }
 .activity-stat-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; font-variant-numeric: tabular-nums; }
+
+/* Indice d'âge : explication et repères de lecture */
+.stats-age-explain { font-size: 13px; line-height: 1.55; color: var(--text-secondary); margin: 0 0 14px; }
+.stats-age-explain p { margin: 0 0 8px; }
+.stats-age-explain strong { color: var(--text-primary); }
+.stats-age-levels { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.stats-age-level { font-size: 12px; padding: 4px 10px; border-radius: 999px; color: var(--text-primary); border: 1px solid var(--border-light); }
+.stats-age-level b { font-weight: 700; margin-right: 4px; }
+.stats-age-me { color: var(--text-primary); }
