@@ -156,6 +156,32 @@
     out.fatigue = signs;
     return out;
   }
+  /** Technique de foulée d'après la série seconde par seconde (cadence deux pieds, longueur de pas, contact, oscillation).
+   *  Ne garde que la vraie course (cadence >= 125 et vitesse >= 1,6 m/s). Même format de sortie que computeTechnique. */
+  function computeTechniqueFromSeries(series) {
+    if (!Array.isArray(series) || series.length < 20) return null;
+    const run = series.filter(p => p.cad != null && p.cad >= 125 && (p.speedMps == null || p.speedMps >= 1.6));
+    if (run.length < 20) return null;
+    const avg = (arr, k) => { const v = arr.map(p => p[k]).filter(x => x != null); return v.length >= 10 ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+    const n = run.length, t = Math.floor(n / 3), head = run.slice(0, t), tail = run.slice(n - t);
+    const out = {};
+    const pair = (k, d) => { const a = avg(head, k), b = avg(tail, k); return a != null && b != null ? { first: +a.toFixed(d), last: +b.toFixed(d), delta: +(b - a).toFixed(d) } : null; };
+    const cad = avg(run, 'cad');
+    if (cad != null) { const pr = pair('cad', 0) || { first: Math.round(cad), last: Math.round(cad), delta: 0 }; out.cadence = { avg: Math.round(cad), first: Math.round(pr.first), last: Math.round(pr.last), delta: Math.round(pr.delta) }; }
+    const st = avg(run, 'stride');
+    if (st != null) { const pr = pair('stride', 0); out.stride = { avgCm: Math.round(st), first: pr ? Math.round(pr.first) : null, last: pr ? Math.round(pr.last) : null }; }
+    const gct = avg(run, 'gct');
+    if (gct != null) { const pr = pair('gct', 0) || { first: Math.round(gct), last: Math.round(gct), delta: 0 }; out.gct = { avg: Math.round(gct), first: Math.round(pr.first), last: Math.round(pr.last), delta: Math.round(pr.delta) }; }
+    const vo = avg(run, 'vo'); if (vo != null) out.vo = { avgCm: r1(vo) };
+    const vr = avg(run, 'vr'); if (vr != null) out.vr = { avg: r1(vr) };
+    if (!Object.keys(out).length) return null;
+    const signs = [];
+    if (out.cadence && out.cadence.delta <= -3) signs.push(`cadence en baisse de ${-out.cadence.delta} pas/min`);
+    if (out.stride && out.stride.first != null && out.stride.last - out.stride.first <= -6) signs.push(`foulée raccourcie de ${out.stride.first - out.stride.last} cm`);
+    if (out.gct && out.gct.delta >= 8) signs.push(`contact au sol allongé de ${out.gct.delta} ms`);
+    out.fatigue = signs;
+    return out;
+  }
   function computePower(laps) {
     const ls = kmLaps(laps).filter(l => l.averagePower > 0);
     if (ls.length < 3) return null;
@@ -247,7 +273,7 @@
       eff: compareEfficiency(activity, allActivities, nowMs || Date.now()),
       drift: intervals ? { ok: false, why: 'sortie fractionnée' } : computeCardiacDrift(series),
       reg: intervals ? null : computeRegularity(laps),
-      tech: computeTechnique(laps),
+      tech: computeTechniqueFromSeries(series) || computeTechnique(laps),
       power: computePower(laps),
       week: weekContext(activity, allActivities, nowMs || Date.now()),
       race: equivalentRace(activity, hrMax, goalKm, RP, goalDplus),
@@ -256,7 +282,7 @@
     return f;
   }
 
-  const api = { CFG, analyze, computeCardiacDrift, compareEfficiency, summaryEfficiency, computeRegularity, computeTechnique, computePower, computeStops, intensityClass, looksLikeIntervals, weekContext, equivalentRace, buildBilan, usablePoints };
+  const api = { CFG, analyze, computeCardiacDrift, compareEfficiency, summaryEfficiency, computeRegularity, computeTechnique, computeTechniqueFromSeries, computePower, computeStops, intensityClass, looksLikeIntervals, weekContext, equivalentRace, buildBilan, usablePoints };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.FreeAnalysis = api;
 })(typeof window !== 'undefined' ? window : globalThis);

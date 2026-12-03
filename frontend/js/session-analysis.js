@@ -2221,7 +2221,7 @@ function buildAnalysisModalHtml(record) {
   }
   if (record.paceAnalysis.length) {
     const p = record.paceAnalysis[0];
-    rows.push({ label: 'Allure', planned: `${fmtPace(p.targetPaceMin)} – ${fmtPace(p.targetPaceMax)}/km`, actual: p.actualPaceSecKm ? fmtPace(p.actualPaceSecKm) + '/km' : '—', ok: p.deviationSecKm == null || Math.abs(p.deviationSecKm) <= 10, muted: isTrail });
+    rows.push({ label: 'Allure', planned: `${fmtPace(p.targetPaceMin)} – ${fmtPace(p.targetPaceMax)}/km <span class="kmh">· ${formatSpeedKmhRange(p.targetPaceMin, p.targetPaceMax)}</span>`, actual: p.actualPaceSecKm ? fmtPace(p.actualPaceSecKm) + '/km <span class="kmh">· ' + formatSpeedKmh(p.actualPaceSecKm) + '</span>' : '—', ok: p.deviationSecKm == null || Math.abs(p.deviationSecKm) <= 10, muted: isTrail });
   }
   if (record.hr) {
     const band = record.hr.approxTargetBand;
@@ -2251,7 +2251,7 @@ function buildAnalysisModalHtml(record) {
   const gapRowHtml = (isTrail && climb?.gapAvgSecKm != null && climb.flatPaceRange) ? `
     <div class="analysis-summary-row">
       <span class="analysis-summary-label">Effort (GAP)</span>
-      <span class="analysis-summary-values"><span class="analysis-summary-planned">${fmtPace(climb.flatPaceRange.paceMin)} – ${fmtPace(climb.flatPaceRange.paceMax)}/km</span> → <span class="analysis-summary-actual">${fmtPace(climb.gapAvgSecKm)}/km</span></span>
+      <span class="analysis-summary-values"><span class="analysis-summary-planned">${fmtPace(climb.flatPaceRange.paceMin)} – ${fmtPace(climb.flatPaceRange.paceMax)}/km</span> → <span class="analysis-summary-actual">${fmtPace(climb.gapAvgSecKm)}/km <span class="kmh">· ${formatSpeedKmh(climb.gapAvgSecKm)}</span></span></span>
       <span class="analysis-summary-icon">${_rowIcon(climb.gapVerdict == null || climb.gapVerdict === 'conforme')}</span>
     </div>` : '';
 
@@ -2357,7 +2357,7 @@ function buildAnalysisModalHtml(record) {
           ${leadCells(r)}
           <td>Moy. ${isRec ? 'Récup' : String(r.label).split(' — ')[0]} <span class="analysis-summary-planned">${fmtStepMin(r.actualSec)}</span></td>
           <td>${(!isRec && r.targetPaceMinSecKm && r.targetPaceMaxSecKm) ? (fmtPace(r.targetPaceMinSecKm) + '–' + fmtPace(r.targetPaceMaxSecKm)) : (isRec && r.plannedSec ? fmtStepMin(r.plannedSec) : '—')}</td>
-          <td${rangeTip}>${(!isRec && r.actualPaceSecKm) ? fmtPace(r.actualPaceSecKm) : (isRec ? fmtStepMin(r.actualSec) : '—')}</td>
+          <td${rangeTip}>${(!isRec && r.actualPaceSecKm) ? fmtPace(r.actualPaceSecKm) + '<div class="kmh">' + formatSpeedKmh(r.actualPaceSecKm) + '</div>' : (isRec ? fmtStepMin(r.actualSec) : '—')}</td>
           <td>${isRec ? '—' : repClassificationLabel(r.classification)}</td>
           ${stepsHaveHR ? `<td${r.targetHRMin != null && !isRec ? ` title="Cible FC ~${r.targetHRMin}-${r.targetHRMax} bpm"` : ''}>${r.actualHR != null ? (isRec ? r.actualHR + ' bpm' : r.actualHR + ' · ' + repHRClassificationLabel(r.hrClassification)) : '—'}</td>` : ''}
         </tr>`;
@@ -2376,7 +2376,7 @@ function buildAnalysisModalHtml(record) {
           ${leadCells(r)}
           <td>${String(r.label).split(' — ')[0]}${dur ? ` <span class="analysis-summary-planned">${dur}</span>` : ''}</td>
           <td>${(r.targetPaceMinSecKm && r.targetPaceMaxSecKm) ? (fmtPace(r.targetPaceMinSecKm) + '–' + fmtPace(r.targetPaceMaxSecKm)) : '—'}</td>
-          <td>${r.actualPaceSecKm ? fmtPace(r.actualPaceSecKm) : '—'}</td>
+          <td>${r.actualPaceSecKm ? fmtPace(r.actualPaceSecKm) + '<div class="kmh">' + formatSpeedKmh(r.actualPaceSecKm) + '</div>' : '—'}</td>
           <td>${r.missing ? 'non réalisée' : repClassificationLabel(r.classification)}</td>
           ${stepsHaveHR ? `<td${r.targetHRMin != null ? ` title="Cible FC ~${r.targetHRMin}-${r.targetHRMax} bpm"` : ''}>${r.actualHR != null ? r.actualHR + ' · ' + repHRClassificationLabel(r.hrClassification) : '—'}</td>` : ''}
         </tr>`;
@@ -2397,12 +2397,13 @@ function buildAnalysisModalHtml(record) {
         <tr${r.unit != null ? ` class="rep-unit-${r.unit % 2 ? "a" : "b"}"` : ""}>
           <td>${r.index}</td>
           <td>${(r.targetPaceMinSecKm && r.targetPaceMaxSecKm) ? (fmtPace(r.targetPaceMinSecKm) + '–' + fmtPace(r.targetPaceMaxSecKm)) : '—'}</td>
-          <td>${r.actualPaceSecKm ? fmtPace(r.actualPaceSecKm) : '—'}</td>
+          <td>${r.actualPaceSecKm ? fmtPace(r.actualPaceSecKm) + '<div class="kmh">' + formatSpeedKmh(r.actualPaceSecKm) + '</div>' : '—'}</td>
           <td>${repClassificationLabel(r.classification)}</td>
           ${repsHaveHR ? `<td>${r.actualHR != null ? r.actualHR + ' bpm — ' + repHRClassificationLabel(r.hrClassification) + (repsHRPerRow && r.targetHRMin != null ? ` <span class="analysis-summary-planned">(~${r.targetHRMin}-${r.targetHRMax})</span>` : '') : '—'}</td>` : ''}
         </tr>`).join('')}</tbody>
     </table>` : '';
 
+  const strideHostHtml = '<div id="analysis-stride-host"></div>';
   const positivesHtml = record.positives.length ? `
     <div class="analysis-section-title">Points positifs</div>
     <ul class="analysis-list analysis-list--positive">${record.positives.map(p => `<li>✓ ${p}</li>`).join('')}</ul>` : '';
@@ -2450,10 +2451,10 @@ function buildAnalysisModalHtml(record) {
     </div>
     <div class="analysis-section-title">Allure/vitesse</div>
     <div class="analysis-climb-grid">
-      <div class="analysis-climb-stat"><span class="analysis-climb-stat-label">Allure moyenne</span><span class="analysis-climb-stat-value">${fmtPace(ms.avgPaceElapsedSecKm)}/km</span></div>
-      <div class="analysis-climb-stat"><span class="analysis-climb-stat-label">Allure moy. en déplacement</span><span class="analysis-climb-stat-value">${fmtPace(ms.avgPaceMovingSecKm)}/km</span></div>
-      ${ms.bestPaceSecKm != null ? `<div class="analysis-climb-stat"><span class="analysis-climb-stat-label">Meilleure allure</span><span class="analysis-climb-stat-value">${fmtPace(ms.bestPaceSecKm)}/km</span></div>` : ''}
-      ${climb.gapAvgSecKm != null ? `<div class="analysis-climb-stat"><span class="analysis-climb-stat-label">Allure moy. ajustée à la pente</span><span class="analysis-climb-stat-value">${fmtPace(climb.gapAvgSecKm)}/km</span></div>` : ''}
+      <div class="analysis-climb-stat"><span class="analysis-climb-stat-label">Allure moyenne</span><span class="analysis-climb-stat-value">${fmtPace(ms.avgPaceElapsedSecKm)}/km <span class="kmh">· ${formatSpeedKmh(ms.avgPaceElapsedSecKm)}</span></span></div>
+      <div class="analysis-climb-stat"><span class="analysis-climb-stat-label">Allure moy. en déplacement</span><span class="analysis-climb-stat-value">${fmtPace(ms.avgPaceMovingSecKm)}/km <span class="kmh">· ${formatSpeedKmh(ms.avgPaceMovingSecKm)}</span></span></div>
+      ${ms.bestPaceSecKm != null ? `<div class="analysis-climb-stat"><span class="analysis-climb-stat-label">Meilleure allure</span><span class="analysis-climb-stat-value">${fmtPace(ms.bestPaceSecKm)}/km <span class="kmh">· ${formatSpeedKmh(ms.bestPaceSecKm)}</span></span></div>` : ''}
+      ${climb.gapAvgSecKm != null ? `<div class="analysis-climb-stat"><span class="analysis-climb-stat-label">Allure moy. ajustée à la pente</span><span class="analysis-climb-stat-value">${fmtPace(climb.gapAvgSecKm)}/km <span class="kmh">· ${formatSpeedKmh(climb.gapAvgSecKm)}</span></span></div>` : ''}
     </div>
     <div class="analysis-climb-note">Allure de course${ms.runPaceSecKm != null ? ` ${fmtPace(ms.runPaceSecKm)}/km` : ' —'} · allure de marche${ms.walkPaceSecKm != null ? ` ${fmtPace(ms.walkPaceSecKm)}/km` : ' —'} — détection approximative à partir de la vitesse GPS (Garmin utilise en interne l'accéléromètre, plus précis).</div>` : '';
 
@@ -2539,6 +2540,7 @@ function buildAnalysisModalHtml(record) {
     ${stepNoticeHtml}
     ${timelineHtml}
     ${repsTableHtml}
+    ${strideHostHtml}
     ${positivesHtml}
     ${improvementsHtml}
     ${record.coherenceNarrative ? `<div class="analysis-coherence-note">${record.coherenceNarrative}</div>` : ''}
@@ -2661,11 +2663,12 @@ function openAnalysisModal(record) {
   const needsProfile = record.sessionTypeKey === 'TRAIL' && record.trail?.plannedDPlusM;
   const needsClimbFocus = record.sessionTypeKey === 'TRAIL' && (climbList.length + descentList.length) > 0;
   const needsKmBars = !!modal.querySelector('#analysis-km-bars');
-  if (needsProfile || needsClimbFocus || needsKmBars) {
+  if (needsProfile || needsClimbFocus || needsKmBars || true) {
     loadAnalysisActivityElevation(record.activityId).then(elevation => {
       if (!elevation || !modal.isConnected) return;
       if (needsProfile) renderAnalysisElevationChart(elevation, record.activitySnapshot?.elevationGain);
       renderKmBars(elevation, record);
+      renderStrideSection(elevation);
       if (needsClimbFocus) initClimbFocusPanel(elevation, climbList, descentList);
     });
   }
@@ -2957,6 +2960,23 @@ function computeKmSplits(elevation, refAscentM) {
 }
 
 let _kmTip = null;
+/** Section « Foulée » de l'analyse détaillée : cadence, longueur de pas, contact au sol… d'après la trace Garmin. */
+function renderStrideSection(series) {
+  const host = document.getElementById('analysis-stride-host');
+  if (!host || typeof FreeAnalysis === 'undefined' || !FreeAnalysis.computeTechniqueFromSeries) return;
+  const t = FreeAnalysis.computeTechniqueFromSeries(series);
+  if (!t) return;
+  const num = v => String(v).replace('.', ',');
+  const stat = (label, value, sub) => `<div class="analysis-climb-stat"><span class="analysis-climb-stat-label">${label}</span><span class="analysis-climb-stat-value">${value}${sub ? ` <span class="kmh">${sub}</span>` : ''}</span></div>`;
+  const stats = [];
+  if (t.cadence) stats.push(stat('Cadence', `${t.cadence.avg} pas/min`, `· ${t.cadence.first} → ${t.cadence.last} (début → fin)`));
+  if (t.stride) stats.push(stat('Longueur de foulée', `${num((t.stride.avgCm / 100).toFixed(2))} m`, t.stride.first != null ? `· ${num((t.stride.first / 100).toFixed(2))} → ${num((t.stride.last / 100).toFixed(2))} m` : ''));
+  if (t.gct) stats.push(stat('Contact au sol', `${t.gct.avg} ms`, `· ${t.gct.first} → ${t.gct.last} ms`));
+  if (t.vo) stats.push(stat('Oscillation verticale', `${num(t.vo.avgCm)} cm`, t.vr ? `· ratio ${num(t.vr.avg)} %` : ''));
+  const fat = t.fatigue && t.fatigue.length ? `Signes de fatigue technique en fin de sortie : ${t.fatigue.join(' ; ')}.` : 'Foulée stable du début à la fin de la sortie.';
+  host.innerHTML = `<div class="analysis-section-title">Foulée</div><div class="analysis-climb-stats">${stats.join('')}</div><div class="analysis-climb-note">${fat} Calculé sur les passages réellement courus (hors marche et arrêts).</div>`;
+}
+
 function renderKmBars(elevation, record) {
   const host = document.getElementById('analysis-km-bars');
   if (!host || !elevation) return;

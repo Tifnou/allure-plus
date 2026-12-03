@@ -3798,6 +3798,11 @@ app.get('/api/activity/:id/gps', requireSession, async (req, res) => {
       const idxSpeed   = keys.indexOf('directSpeed');
       const idxMoving  = keys.indexOf('sumMovingDuration');
       const idxElapsed = keys.indexOf('sumElapsedDuration');
+      // Foulée (v2.16) : cadence DEUX pieds, longueur d'un pas (cm), contact au sol (ms), oscillation (cm), ratio vertical (%), puissance.
+      // 0 = « pas de mesure » côté Garmin -> null.
+      const idxCad = keys.indexOf('directDoubleCadence'), idxStride = keys.indexOf('directStrideLength'), idxGct = keys.indexOf('directGroundContactTime');
+      const idxVo = keys.indexOf('directVerticalOscillation'), idxVr = keys.indexOf('directVerticalRatio'), idxPow = keys.indexOf('directPower');
+      const pos = (r, i) => { if (i === -1) return null; const v = r.metrics[i]; return v != null && v > 0 ? v : null; };
       if (idxElev !== -1 && idxDist !== -1) {
         const rows = detail.activityDetailMetrics;
         const elevStep = Math.max(1, Math.floor(rows.length / MAX_PTS));
@@ -3812,6 +3817,7 @@ app.get('/api/activity/:id/gps', requireSession, async (req, res) => {
             speedMps: idxSpeed !== -1 ? r.metrics[idxSpeed] : null,
             movingSec: idxMoving !== -1 ? r.metrics[idxMoving] : null,
             elapsedSec: idxElapsed !== -1 ? r.metrics[idxElapsed] : null,
+            cad: pos(r, idxCad), stride: pos(r, idxStride), gct: pos(r, idxGct), vo: pos(r, idxVo), vr: pos(r, idxVr), power: pos(r, idxPow),
           }))
           .filter(p => p.alt != null);
       }

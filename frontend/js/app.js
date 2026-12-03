@@ -206,6 +206,17 @@ function formatPace(secPerKm) {
   return `${m}:${String(s).padStart(2,'0')}/km`;
 }
 
+// Équivalence allure -> vitesse (km/h) : « 5:41/km » = « 10,6 km/h »
+function formatSpeedKmh(secPerKm) {
+  if (!secPerKm || secPerKm <= 0) return '';
+  return (3600 / secPerKm).toFixed(1).replace('.', ',') + ' km/h';
+}
+function formatSpeedKmhRange(paceMin, paceMax) {
+  if (!paceMin || !paceMax) return '';
+  const lo = (3600 / Math.max(paceMin, paceMax)).toFixed(1).replace('.', ','), hi = (3600 / Math.min(paceMin, paceMax)).toFixed(1).replace('.', ',');
+  return lo + '–' + hi + ' km/h';
+}
+
 function formatDate(dateStr) {
   if (!dateStr) return '—';
   return new Date(dateStr).toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
@@ -1756,7 +1767,7 @@ function showActivityDetail(activity, backTo = 'activities') {
       <div class="activity-stats-grid" style="margin-top:8px">
         <div class="activity-stat"><div class="activity-stat-value">${dist}</div><div class="activity-stat-label">Distance</div></div>
         <div class="activity-stat"><div class="activity-stat-value">${dur}</div><div class="activity-stat-label">Duree</div></div>
-        <div class="activity-stat"><div class="activity-stat-value">${pace}</div><div class="activity-stat-label">Allure moy.</div></div>
+        <div class="activity-stat"><div class="activity-stat-value">${pace}</div><div class="activity-stat-label">Allure moy.</div><div class="activity-stat-sub">${formatSpeedKmh(activity.avgPaceSecPerKm)}</div></div>
         <div class="activity-stat"><div class="activity-stat-value">${avgHR}</div><div class="activity-stat-label">FC moyenne</div></div>
         <div class="activity-stat"><div class="activity-stat-value">${maxHR}</div><div class="activity-stat-label">FC max</div></div>
         <div class="activity-stat"><div class="activity-stat-value">${elev}</div><div class="activity-stat-label">Denivele +</div></div>
@@ -2405,7 +2416,7 @@ async function loadActivityAnalysis(activity) {
   // ─── Analyse basique (fallback sans laps, ou activités non course à pied) ────────────────────
   function buildBasicAnalysis(act) {
     const insights = [];
-    if (act.avgPaceSecPerKm > 0) insights.push(`Allure moyenne : <strong>${formatPace(act.avgPaceSecPerKm)}</strong>`);
+    if (act.avgPaceSecPerKm > 0) insights.push(`Allure moyenne : <strong>${formatPace(act.avgPaceSecPerKm)}</strong> (${formatSpeedKmh(act.avgPaceSecPerKm)})`);
     if (act.avgHR)      insights.push(`FC moyenne : <strong>${Math.round(act.avgHR)} bpm</strong>`);
     if (act.maxHR)      insights.push(`FC max : <strong>${Math.round(act.maxHR)} bpm</strong>`);
     if (act.distanceKm) insights.push(`Distance : <strong>${act.distanceKm.toFixed(2)} km</strong>`);
@@ -2509,7 +2520,7 @@ async function loadActivityAnalysis(activity) {
           if (vma && activity.avgPaceSecPerKm) {
             const zoneKey = matchZoneFromPaceTrailAware(activity.avgPaceSecPerKm, vma, isTrail);
             const zoneLabel = (zoneKey && typeof ALLURE_PLUS_ZONES !== 'undefined') ? ALLURE_PLUS_ZONES[zoneKey]?.label : null;
-            if (zoneLabel) insights.push(`Allure moyenne : <strong>${formatPace(Math.round(activity.avgPaceSecPerKm))}</strong> — zone <strong>${zoneLabel}</strong>`);
+            if (zoneLabel) insights.push(`Allure moyenne : <strong>${formatPace(Math.round(activity.avgPaceSecPerKm))}</strong> (${formatSpeedKmh(activity.avgPaceSecPerKm)}) — zone <strong>${zoneLabel}</strong>`);
           }
 
           // Terrain vallonne : Garmin fournit une allure ajustee au denivele (avgGradeAdjustedSpeed)

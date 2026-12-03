@@ -116,7 +116,7 @@ function renderFreeDeepAnalysis(activity, laps) {
   freeDeepHide();
   const token = _freeDeepToken;
   const fmtD = s => formatDuration(Math.round(s));
-  const fmtP = s => formatPace(Math.round(s));
+  const fmtP = s => formatPace(Math.round(s)) + (typeof formatSpeedKmh === 'function' && s > 0 ? ` (${formatSpeedKmh(s)})` : '');
   const num = v => String(v).replace('.', ',');
   const fmtKm = v => num(Math.round(v * 10) / 10);
 
@@ -189,7 +189,7 @@ function renderFreeDeepAnalysis(activity, laps) {
     if (f.tech) {
       const t = f.tech;
       if (t.cadence) rows2.push(freeDeepRow('Cadence', `<strong>${t.cadence.avg}</strong> pas/min`, `${t.cadence.first} au début → ${t.cadence.last} en fin (${t.cadence.delta > 0 ? '+' : ''}${t.cadence.delta}).`));
-      if (t.stride) rows2.push(freeDeepRow('Longueur de foulée', `<strong>${num(Math.round(t.stride.avgCm) / 100)} m</strong>`, ''));
+      if (t.stride) rows2.push(freeDeepRow('Longueur de foulée', `<strong>${num(Math.round(t.stride.avgCm) / 100)} m</strong>`, t.stride.first != null ? `${num(t.stride.first / 100)} m au début → ${num(t.stride.last / 100)} m en fin. Vitesse = cadence × longueur de foulée.` : 'Vitesse = cadence × longueur de foulée.'));
       if (t.gct) rows2.push(freeDeepRow('Contact au sol', `<strong>${t.gct.avg}</strong> ms`, `${t.gct.first} → ${t.gct.last} ms entre début et fin (${t.gct.delta > 0 ? '+' : ''}${t.gct.delta}).`));
       if (t.vo || t.vr) rows2.push(freeDeepRow('Oscillation verticale', `${t.vo ? `<strong>${num(t.vo.avgCm)}</strong> cm` : ''}${t.vo && t.vr ? ' · ' : ''}${t.vr ? `ratio <strong>${num(t.vr.avg)}</strong> %` : ''}`, 'Plus c\'est bas, moins tu gaspilles d\'énergie à rebondir.'));
       rows2.push(freeDeepRow('Fatigue technique', t.fatigue.length ? t.fatigue.join(' ; ') : 'aucun signe', t.fatigue.length ? 'Comparaison du premier et du dernier tiers de la sortie.' : 'Cadence et contact au sol stables du début à la fin.'));
