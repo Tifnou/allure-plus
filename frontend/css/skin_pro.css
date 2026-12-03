@@ -736,3 +736,13 @@ html[data-ui="pro"] #page-activities .cal-mode-btn { border-radius: 6px; }
 html[data-ui="pro"] #page-activities .cal-day-cell { background: var(--bg); border: 1px solid var(--border-light); border-radius: 8px; }
 html[data-ui="pro"] #page-activities .cal-day-cell--today { background: var(--accent-light); border-color: var(--accent); }
 html[data-ui="pro"] #page-activities .cal-year-month { background: var(--bg); border: 1px solid var(--border-light); border-radius: 10px; }
+
+/* Activités : pas de pastille d'année à gauche ; globe + bascule Liste/Calendrier sous la date, sans chevaucher les totaux */
+html[data-ui="pro"] #page-activities .act-header-left .act-year-badge { display: none !important; }
+html[data-ui="pro"] #page-activities .act-header-center { grid-column: 1 / 3; }
+html[data-ui="pro"] #page-activities .act-header-right { grid-row: 1 / 5; align-self: center; gap: 6px; }
+html[data-ui="pro"] #page-activities .act-header-right .act-view-row { position: static !important; bottom: auto; right: auto; }
+html[data-ui="pro"] #page-activities .act-header-right { flex-direction: column !important; align-items: flex-end !important; gap: 6px; }
+html[data-ui="pro"] #page-activities .act-header-right .page-header-date { order: 0 !important; margin: 0 !important; }
+html[data-ui="pro"] #page-activities .act-header-right .act-view-row { order: 1; }
+html[data-ui="pro"] #page-activities .act-header-right .page-header-date { align-self: flex-end !important; }
