@@ -367,7 +367,8 @@ function openVmaTestModal() {
       <div id="vt-modal-body" class="vt-modal-body"></div>
     </div>`;
   document.body.appendChild(bd);
-  const close = () => bd.remove();
+  document.documentElement.classList.add('vt-lock');
+  const close = () => { bd.remove(); document.documentElement.classList.remove('vt-lock'); };
   bd.querySelector('#vt-close').onclick = close;
   attachBackdropClose(bd, close);
   renderVmaTestCard();

@@ -704,3 +704,8 @@ html[data-ui="pro"] #page-dashboard .hero-stats .stat-card--vo2 > .vo2-vma-corne
 .vt-modal .vt-tabs .vt-tab.is-active { font-weight: 700; }
 .vt-modal .vt-btn--primary { font-weight: 700; box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 35%, transparent); }
 @media (max-width: 520px) { .vt-timeline .vt-st { grid-template-columns: 1fr; gap: 6px; } .vt-timeline .vt-dur { justify-self: start; padding: 3px 12px; } }
+
+/* Test VMA : la modale défile elle-même (le overflow:hidden des modales Pro l'en empêchait) */
+html[data-ui="pro"] .vt-modal { overflow-y: auto !important; overscroll-behavior: contain; }
+.vt-modal { overscroll-behavior: contain; }
+html.vt-lock, html.vt-lock body { overflow: hidden; }
