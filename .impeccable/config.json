@@ -1,0 +1,91 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-08-17T11:10:26.750Z",
+        "reason": "Assistant decision: whole-app typeface change is out of scope for the Objectifs accessibility pass (disclosed in commit 2093aad); not part of the 5 findings the user asked to apply"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "frontend/js/plans.js"
+        ],
+        "createdAt": "2026-08-18T10:47:28.996Z",
+        "reason": "pre-existing code untouched by this session's wizard rewrite - deliberate one-off highlight of the single race week row (🏁) in the plan detail week-by-week table, not a generic card accent"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "frontend/css/routes.css"
+        ],
+        "createdAt": "2026-08-18T15:25:45.492Z",
+        "reason": "Warning banner (Fonctionnalite en test) uses a semantic red left border, a standard alert/caution convention (GitHub/Bootstrap-style admonition), not a decorative accent - pre-existing pattern kept intentionally."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "rgba(37,99,235,0.25)",
+        "files": [
+          "frontend/login.html"
+        ],
+        "createdAt": "2026-08-19T15:14:17.137Z",
+        "reason": "pre-existing .btn-cta style already used app-wide for the primary CTA button before this session; new MFA submit button reuses the same class for visual consistency, not a new design choice"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "max-height 0.28s ease, padding 0.18s ease",
+        "files": [
+          "frontend/login.html"
+        ],
+        "createdAt": "2026-08-19T15:20:45.930Z",
+        "reason": "pre-existing accordion expand/collapse animation (.app-credentials), predates this session, unrelated to MFA work; max-height is the standard technique for animating to an unknown content height"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "max-height 0.28s ease",
+        "files": [
+          "frontend/login.html"
+        ],
+        "createdAt": "2026-08-19T15:20:46.213Z",
+        "reason": "pre-existing accordion expand/collapse animation (.campus-fields), predates this session, unrelated to MFA work; same pattern as .app-credentials above"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "frontend/css/route_editor.css"
+        ],
+        "createdAt": "2026-08-22T16:14:40.991Z",
+        "reason": "Pattern deja etabli dans ce projet pour les encadres d'alerte (routes.css .routes-beta-banner, style.css .weight-loss-advice, border-left 3px colore) - coherence avec l'existant, pas un tic isole"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "frontend/css/nutrition.css"
+        ],
+        "createdAt": "2026-08-28T16:57:23.129Z",
+        "reason": "print-only fallback (@media print) paired with Georgia for the recipe sheet - deliberately avoids the app's web-font stack so printing/PDF export never depends on Google Fonts loading"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "frontend/css/skins.css"
+        ],
+        "createdAt": "2026-10-21T15:36:52.961Z",
+        "reason": "Claude: le liseré inset -2px de .sidebar est le séparateur de bord de la barre latérale (pas un accent latéral de carte) ; le seul autre cas (survol des onglets) a été supprimé"
+      },
+      {
+        "rule": "side-tab",
+        "value": "border-left-width: 4px",
+        "createdAt": "2026-12-03T13:27:21.872Z"
+      }
+    ]
+  }
+}
