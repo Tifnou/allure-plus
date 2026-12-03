@@ -6030,3 +6030,6 @@ body { background: var(--bg) !important; }
 .stats-age-level { font-size: 12px; padding: 4px 10px; border-radius: 999px; color: var(--text-primary); border: 1px solid var(--border-light); }
 .stats-age-level b { font-weight: 700; margin-right: 4px; }
 .stats-age-me { color: var(--text-primary); }
+
+.stats-compare-clear { border: 1px solid var(--border); background: var(--bg-white); color: var(--text-secondary); border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+.stats-compare-clear:hover { color: var(--red, #dc2626); border-color: var(--red, #dc2626); }

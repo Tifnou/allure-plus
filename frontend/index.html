@@ -16,7 +16,7 @@
   <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/';</script>
   <script src="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Cesium.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="css/style.css?v=1794870000013" />
+  <link rel="stylesheet" href="css/style.css?v=1794870000014" />
   <link rel="stylesheet" href="css/seasons.css?v=1790700000002" />
   <link rel="stylesheet" href="css/season_halloween.css?v=1790800000015" />
   <link rel="stylesheet" href="css/season_noel.css?v=1790700000001" />
@@ -920,7 +920,8 @@
       <div class="stats-compare-bar" id="stats-compare-bar" style="display:none">
         <span class="stats-compare-bar-label">Comparer :</span>
         <div class="stats-compare-bar-chips" id="stats-compare-bar-chips"></div>
-        <button class="btn-sheets" id="stats-compare-btn" style="margin-left:auto" disabled>Comparer</button>
+        <button type="button" class="stats-compare-clear" id="stats-compare-clear" style="margin-left:auto" title="Retirer toutes les années sélectionnées">Tout effacer</button>
+        <button class="btn-sheets" id="stats-compare-btn" disabled>Comparer</button>
       </div>
 
       <div class="stats-years-list card card--fullwidth" id="stats-years-list">
@@ -1657,7 +1658,7 @@
   <script src="js/session-analysis.js?v=1794842181002"></script>
   <script src="js/nutrition_strategy.js?v=1795000000001"></script>
   <script src="js/nutrition.js?v=1787990000006"></script>
-  <script src="js/stats.js?v=1787231562111"></script>
+  <script src="js/stats.js?v=1787231562112"></script>
   <script src="js/race_predictor_app.js?v=1794860000000"></script>
   <script src="js/free_analysis.js?v=1794870000001"></script>
   <script src="js/free_analysis_ui.js?v=1794870000004"></script>

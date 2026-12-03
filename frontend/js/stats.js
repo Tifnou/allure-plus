@@ -244,6 +244,13 @@ async function renderStatsPage() {
     });
     const compareBtn = el('stats-compare-btn');
     if (compareBtn) compareBtn.addEventListener('click', () => openStatsCompareModal());
+    const clearBtn = el('stats-compare-clear');
+    if (clearBtn) clearBtn.addEventListener('click', async () => {
+      _statsCompareYears.clear();
+      renderStatsCompareBar();
+      await renderStatsYearsList();
+      if (isStatsModalOpen()) renderStatsCompareModalContent();
+    });
   }
   try { await ensureYearLoaded(new Date().getFullYear()); } catch (e) {}
   await renderStatsYearsList();
