@@ -85,6 +85,11 @@
         "rule": "side-tab",
         "value": "border-left-width: 4px",
         "createdAt": "2026-12-03T13:27:21.872Z"
+      },
+      {
+        "rule": "side-tab",
+        "value": "* frontend/css/skin_pro.css",
+        "createdAt": "2026-12-03T13:48:06.344Z"
       }
     ]
   }
