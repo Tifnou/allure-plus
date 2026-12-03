@@ -836,3 +836,11 @@ html[data-ui="pro"] #page-goals .goals-conditions-card .goals-conditions-summary
 html[data-ui="pro"] #page-goals .goals-conditions-card details:not([open]) .goals-conditions-summary { border-bottom: 0; }
 html[data-ui="pro"] #page-goals .goals-conditions-card #goals-conditions-body { padding: 14px 0 18px; }
 html[data-ui="pro"] #page-goals .card > .card-header, html[data-ui="pro"] #page-goals .goals-conditions-card .goals-conditions-summary { min-height: 48px; box-sizing: border-box; }
+
+/* ═══ Plans d'entraînement (apparence Pro) ═══ */
+html[data-ui="pro"] #page-plans .plans-pick-card { border-radius: var(--pro-r); padding: 0 22px 18px; overflow: clip; box-shadow: none; }
+html[data-ui="pro"] #page-plans .plans-pick-title { background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0 -22px 16px; padding: 12px 22px; min-height: 48px; box-sizing: border-box; }
+html[data-ui="pro"] #page-plans .plans-stepper { border-radius: var(--pro-r); box-shadow: none; }
+html[data-ui="pro"] #page-plans .plan-result-card { border-radius: var(--pro-r); padding: 0 22px 18px; overflow: clip; box-shadow: none; }
+html[data-ui="pro"] #page-plans .plan-result-card > .plan-card-header { background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0 -22px 14px; padding: 12px 22px; box-sizing: border-box; }
+html[data-ui="pro"] #page-plans .plan-detail-header { border-radius: var(--pro-r); box-shadow: none; }
