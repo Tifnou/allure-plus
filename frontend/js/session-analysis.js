@@ -2967,14 +2967,13 @@ function renderStrideSection(series) {
   const t = FreeAnalysis.computeTechniqueFromSeries(series);
   if (!t) return;
   const num = v => String(v).replace('.', ',');
-  const stat = (label, value, sub) => `<div class="analysis-climb-stat"><span class="analysis-climb-stat-label">${label}</span><span class="analysis-climb-stat-value">${value}${sub ? ` <span class="kmh">${sub}</span>` : ''}</span></div>`;
-  const stats = [];
-  if (t.cadence) stats.push(stat('Cadence', `${t.cadence.avg} pas/min`, `· ${t.cadence.first} → ${t.cadence.last} (début → fin)`));
-  if (t.stride) stats.push(stat('Longueur de foulée', `${num((t.stride.avgCm / 100).toFixed(2))} m`, t.stride.first != null ? `· ${num((t.stride.first / 100).toFixed(2))} → ${num((t.stride.last / 100).toFixed(2))} m` : ''));
-  if (t.gct) stats.push(stat('Contact au sol', `${t.gct.avg} ms`, `· ${t.gct.first} → ${t.gct.last} ms`));
-  if (t.vo) stats.push(stat('Oscillation verticale', `${num(t.vo.avgCm)} cm`, t.vr ? `· ratio ${num(t.vr.avg)} %` : ''));
-  const fat = t.fatigue && t.fatigue.length ? `Signes de fatigue technique en fin de sortie : ${t.fatigue.join(' ; ')}.` : 'Foulée stable du début à la fin de la sortie.';
-  host.innerHTML = `<div class="analysis-section-title">Foulée</div><div class="analysis-climb-stats">${stats.join('')}</div><div class="analysis-climb-note">${fat} Calculé sur les passages réellement courus (hors marche et arrêts).</div>`;
+  const parts = [];
+  if (t.cadence) parts.push(`cadence <strong>${t.cadence.avg}</strong> pas/min (${t.cadence.first} → ${t.cadence.last})`);
+  if (t.stride) parts.push(`foulée <strong>${num((t.stride.avgCm / 100).toFixed(2))} m</strong>${t.stride.first != null ? ` (${num((t.stride.first / 100).toFixed(2))} → ${num((t.stride.last / 100).toFixed(2))})` : ''}`);
+  if (t.gct) parts.push(`contact au sol <strong>${t.gct.avg} ms</strong>`);
+  if (t.vo) parts.push(`oscillation <strong>${num(t.vo.avgCm)} cm</strong>${t.vr ? ` · ratio ${num(t.vr.avg)} %` : ''}`);
+  const fat = t.fatigue && t.fatigue.length ? ` Signes de fatigue en fin de sortie : ${t.fatigue.join(' ; ')}.` : ' Foulée stable du début à la fin.';
+  host.innerHTML = `<div class="analysis-climb-note analysis-stride-line"><strong>Foulée</strong> — ${parts.join(' · ')}.${fat}</div>`;
 }
 
 function renderKmBars(elevation, record) {
