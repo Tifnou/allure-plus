@@ -938,3 +938,17 @@ html[data-ui="pro"] #page-routes .routes-generate-btn-wide:hover:not(:disabled) 
 html[data-ui="pro"] #page-routes .routes-generate-btn-wide:active:not(:disabled) { transform: none; }
 html[data-ui="pro"] #page-routes .routes-reset-corner-btn { border-radius: 8px; }
 html[data-ui="pro"] .routes-progress-modal { max-height: 90vh; }
+
+/* ═════════════ ÉDITEUR PARCOURS : onglets en bandeau gris, tracés et cartes alignés ═════════════ */
+html[data-ui="pro"] #page-route-editor .re-tabs { background: var(--pro-head); border-bottom: 1px solid var(--border); }
+html[data-ui="pro"] #page-route-editor .re-tab.active { background: var(--bg-white); }
+html[data-ui="pro"] #page-route-editor .re-side { border-radius: var(--pro-r); overflow: clip; box-shadow: none; }
+html[data-ui="pro"] #page-route-editor .re-docbar,
+html[data-ui="pro"] #page-route-editor .re-tools,
+html[data-ui="pro"] #page-route-editor .re-start-card { box-shadow: none; }
+html[data-ui="pro"] #page-route-editor .re-tool-btn,
+html[data-ui="pro"] #page-route-editor .re-icon-btn { border-radius: 8px; }
+html[data-ui="pro"] #page-route-editor .re-tool-group { flex-wrap: wrap; min-width: 0; }
+html[data-ui="pro"] #page-route-editor .re-layout, html[data-ui="pro"] #page-route-editor .re-main { min-width: 0; }
+html[data-ui="pro"] #page-route-editor .re-tools { max-width: 100%; }
+html[data-ui="pro"] #page-route-editor { overflow-x: clip; }
