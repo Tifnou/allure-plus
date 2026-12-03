@@ -1,0 +1,175 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   APPARENCE « PRO » — sobre, structurée (maquette D validée le 03/12/2026)
+   Activation : js/ui_mode.js pose html[data-ui="pro"] (clé durable allure_ui).
+   Principe : on ne touche NI au HTML NI aux scripts ; on redéfinit les jetons
+   de couleur et on aplatit les surfaces (plus de photo de fond, plus de verre
+   dépoli, angles nets, bordures fines). Les couleurs MÉTIER restent intactes
+   (zones d'allure, catégories de séance, statuts fait/passée, barème VO2max...).
+   Un skin M8 activé prime : ui_mode.js n'applique pas Pro dans ce cas.
+   Les thèmes de saison sont écartés en Pro (themes.js).
+═══════════════════════════════════════════════════════════════════════ */
+
+/* ─── Jetons : clair ─── */
+html[data-ui="pro"] {
+  --bg: #eef1f5; --bg-white: #ffffff; --bg-hover: #e6eaf0;
+  --border: #d5dbe3; --border-light: #e6eaf0;
+  --accent: #2563eb; --accent-light: #e6eefe; --accent-text: #1d4ed8;
+  --text-primary: #101828; --text-secondary: #667085; --text-muted: #667085;
+  --nav-text: #344054; --card-bg: #ffffff;
+  --font: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 12px;
+  --shadow-sm: none; --shadow-md: 0 2px 10px rgba(16, 24, 40, 0.08);
+  --pro-head: #f7f9fb; --pro-ink: #101828; --pro-on-ink: #ffffff;
+}
+/* ─── Jetons : sombre ─── */
+html[data-ui="pro"][data-theme="dark"] {
+  --bg: #0a0e14; --bg-white: #121923; --bg-hover: #1c2634;
+  --border: #243041; --border-light: #1c2634;
+  --accent: #6b97ff; --accent-light: #1a2a4d; --accent-text: #9db9ff;
+  --text-primary: #e9eef6; --text-secondary: #8f9bad; --text-muted: #8f9bad;
+  --nav-text: #c3cddc; --card-bg: #121923;
+  --shadow-md: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --pro-head: #161f2b; --pro-ink: #e9eef6; --pro-on-ink: #0a0e14;
+}
+
+/* ─── Fond : plus de photo ni de voile ─── */
+html[data-ui="pro"] body { background: var(--bg); font-family: var(--font-body); }
+html[data-ui="pro"] body::before { display: none; }
+html[data-ui="pro"] #bg-slideshow { display: none !important; }
+
+/* ─── Barre latérale ─── */
+html[data-ui="pro"] .sidebar,
+html[data-ui="pro"][data-theme="dark"] .sidebar {
+  background: var(--bg-white);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  border-right: 1px solid var(--border);
+}
+html[data-ui="pro"] .sidebar-brand { border-bottom: 1px solid var(--border); }
+html[data-ui="pro"] .brand-name { letter-spacing: -0.01em; }
+html[data-ui="pro"] .nav-divider,
+html[data-ui="pro"][data-theme="dark"] .nav-divider { background: var(--border); margin: 6px 8px; }
+html[data-ui="pro"] .nav-item { border-radius: 8px; padding: 8px 10px; color: var(--nav-text); font-weight: 450; }
+html[data-ui="pro"] .nav-item:hover { background: var(--bg-hover); }
+html[data-ui="pro"] .nav-item.active { background: var(--pro-ink); color: var(--pro-on-ink); font-weight: 550; }
+html[data-ui="pro"] .nav-item.active .nav-icon { stroke: var(--pro-on-ink); }
+
+/* ─── En-tête de page : barre plate ─── */
+html[data-ui="pro"] .page-header,
+html[data-ui="pro"][data-theme="dark"] .page-header,
+html[data-ui="pro"] .health-sticky-header,
+html[data-ui="pro"][data-theme="dark"] .health-sticky-header {
+  background: var(--bg-white);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  border: 1px solid var(--border); border-radius: 12px; box-shadow: none;
+  padding: 12px 20px;
+}
+html[data-ui="pro"] .health-sticky-header .page-header,
+html[data-ui="pro"][data-theme="dark"] .health-sticky-header .page-header { background: none !important; border: none; padding: 0; }
+html[data-ui="pro"] .page-title { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+
+/* ─── Cartes ─── */
+html[data-ui="pro"] .card,
+html[data-ui="pro"] .stat-card {
+  background: var(--bg-white); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: none; animation: none;
+}
+html[data-ui="pro"] .card:hover,
+html[data-ui="pro"] .stat-card:hover { box-shadow: none; border-color: var(--border); }
+html[data-ui="pro"] .card-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; font-weight: 650; }
+
+/* ─── Boutons de rangée d'actions ─── */
+html[data-ui="pro"] .btn-plan-action {
+  border: 1px solid var(--border); border-radius: 8px; background: var(--bg-white); color: var(--text-primary); font-weight: 550;
+}
+html[data-ui="pro"] .btn-plan-action:hover { background: var(--bg-hover); border-color: var(--border); color: var(--text-primary); }
+
+/* ═══════════════════════ PAGE ENTRAÎNEMENTS ═══════════════════════ */
+
+/* Carte d'en-tête du plan */
+html[data-ui="pro"] .training-plan-header:not(.rt-head) { padding: 0; overflow: hidden; }
+html[data-ui="pro"] .plan-header-top { padding: 14px 18px 0; margin-bottom: 10px; }
+html[data-ui="pro"] .training-plan-header.rt-head .plan-header-top { padding: 0; }
+html[data-ui="pro"] .plan-title { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+html[data-ui="pro"] .plan-type-badge {
+  border: none; border-radius: 6px; background: var(--accent-light); color: var(--accent-text); letter-spacing: 0.06em;
+}
+html[data-ui="pro"] .plan-countdown-badge { border-radius: 6px; }
+html[data-ui="pro"] .plan-progress-info,
+html[data-ui="pro"] .training-plan-header .goals-progress-weeklabels,
+html[data-ui="pro"] .training-plan-header .goals-progress-track { margin-left: 18px; margin-right: 18px; }
+html[data-ui="pro"] .training-plan-header .goals-progress-track { margin-bottom: 18px; width: auto; }
+html[data-ui="pro"] .goals-progress-track { height: 8px; border-radius: 99px; background: var(--bg-hover); }
+html[data-ui="pro"] .goals-progress-fill { border-radius: 99px; background: var(--accent); }
+html[data-ui="pro"] .goals-progress-tick { background: var(--bg-white); width: 2px; }
+html[data-ui="pro"] .goals-progress-weeklabel--done { color: var(--accent-text); }
+
+/* Onglets de semaine */
+html[data-ui="pro"] .week-tab { border: 1px solid var(--border); border-radius: 8px; background: var(--bg-white); }
+html[data-ui="pro"] .week-tab:hover { background: var(--bg-hover); border-color: var(--border); }
+html[data-ui="pro"] .week-tab--active,
+html[data-ui="pro"] .week-tab--active:hover { background: var(--pro-ink); border-color: var(--pro-ink); color: var(--pro-on-ink); }
+html[data-ui="pro"] .week-tab--active .week-tab-num,
+html[data-ui="pro"] .week-tab--active .week-tab-theme { color: var(--pro-on-ink); }
+
+/* Bandeau de semaine */
+html[data-ui="pro"] .session-week-header { background: var(--bg-white); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+html[data-ui="pro"] .session-week-title { font-size: 14px; font-weight: 650; }
+html[data-ui="pro"] .session-week-current-badge { border-radius: 6px; }
+
+/* Cartes de séance : la bande de couleur de catégorie à gauche est conservée (info métier) */
+html[data-ui="pro"] .session-card {
+  background: var(--bg-white); border: 1px solid var(--border); border-left-width: 4px; border-radius: 12px; box-shadow: none;
+}
+html[data-ui="pro"] .session-card:hover { box-shadow: none; border-color: var(--text-muted); border-left-color: inherit; }
+html[data-ui="pro"] .session-card--open { box-shadow: 0 0 0 1px var(--border); }
+html[data-ui="pro"] .session-num { border-radius: 8px; background: var(--bg); font-weight: 650; }
+html[data-ui="pro"] .session-card-name { font-weight: 600; }
+html[data-ui="pro"] .session-category-badge,
+html[data-ui="pro"] .session-sport-tag,
+html[data-ui="pro"] .session-status-badge,
+html[data-ui="pro"] .session-key-badge { border-radius: 6px; }
+html[data-ui="pro"] .session-elev { border-radius: 6px; }
+
+/* Détail d'une séance */
+html[data-ui="pro"] .session-detail-panel { background: var(--bg); border-top: 1px solid var(--border); }
+html[data-ui="pro"] .session-detail-section-title { letter-spacing: 0.07em; }
+html[data-ui="pro"] .session-coach-advice { border-radius: 10px; }
+html[data-ui="pro"] .pace-zone-row { border-radius: 8px; }
+
+/* Boutons du détail (couleurs métier fait/passée conservées) */
+html[data-ui="pro"] .btn-mark-done,
+html[data-ui="pro"] .btn-mark-skip,
+html[data-ui="pro"] .btn-close-session,
+html[data-ui="pro"] .btn-export-garmin--detail,
+html[data-ui="pro"] .btn-generate-route,
+html[data-ui="pro"] .btn-force-goal-pace { border-radius: 8px; }
+html[data-ui="pro"] .btn-close-session { background: var(--bg-white); border: 1px solid var(--border); color: var(--text-primary); }
+html[data-ui="pro"] .btn-close-session:hover { background: var(--bg-hover); }
+
+/* Écran de démarrage (connexion / catalogue / import / séances libres) */
+html[data-ui="pro"] .campus-connect-card { padding: 22px 24px; }
+html[data-ui="pro"] .campus-input,
+html[data-ui="pro"] .rt-race-fields input,
+html[data-ui="pro"] .rt-race-fields select { border-radius: 8px; border: 1px solid var(--border); background: var(--bg-white); color: var(--text-primary); }
+html[data-ui="pro"] .campus-login-btn { background: var(--pro-ink); color: var(--pro-on-ink); border: 1px solid var(--pro-ink); border-radius: 8px; font-weight: 600; }
+html[data-ui="pro"] .campus-login-btn:hover { opacity: 0.9; }
+html[data-ui="pro"] .campus-import-btn { border-radius: 8px; }
+html[data-ui="pro"] .campus-option-label { text-transform: uppercase; letter-spacing: 0.07em; font-size: 11px; font-weight: 650; }
+html[data-ui="pro"] .routes-toggle { background: var(--bg-hover); border-radius: 10px; padding: 3px; gap: 2px; border: none; }
+html[data-ui="pro"] .routes-toggle-btn { border-radius: 8px; border: none; background: transparent; }
+html[data-ui="pro"] .routes-toggle-btn.active { background: var(--bg-white); color: var(--text-primary); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+
+/* Routine hors plan : en-tête, pastilles, cartes d'attente */
+html[data-ui="pro"] .rt-chip { border-radius: 6px; }
+html[data-ui="pro"] .rt-pending,
+html[data-ui="pro"] .rt-checkin { border-radius: 12px; }
+
+/* Sélecteur d'apparence du Profil */
+.ui-mode-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ui-opt { border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg-white); padding: 12px; text-align: left; cursor: pointer; font: inherit; color: var(--text-primary); display: grid; gap: 4px; }
+.ui-opt span { font-size: 12px; color: var(--text-muted); }
+.ui-opt.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-light); }
+.ui-opt i { display: block; height: 44px; border-radius: 8px; margin-bottom: 6px; }
+.ui-opt-classic i { background: linear-gradient(135deg, #cfe0f7, #f6e3d0); }
+.ui-opt-pro i { background: linear-gradient(90deg, #101828 0 22%, #e6eaf0 22%); }

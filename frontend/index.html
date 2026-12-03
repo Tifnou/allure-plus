@@ -22,7 +22,9 @@
   <link rel="stylesheet" href="css/season_noel.css?v=1790700000001" />
   <link rel="stylesheet" href="css/season_valentin.css?v=1790700000007" />
   <link rel="stylesheet" href="css/skins.css?v=1790200000011" />
+  <link rel="stylesheet" href="css/skin_pro.css?v=1790300000001" />
   <script src="js/skins.js?v=1790200000012"></script>
+  <script src="js/ui_mode.js?v=1790300000001"></script>
   <link rel="stylesheet" href="css/plans.css?v=1787132767395" />
   <link rel="stylesheet" href="css/routes.css?v=1787650000004" />
   <link rel="stylesheet" href="css/route_editor.css?v=1787650000014" />
@@ -361,6 +363,17 @@
                 <div id="profile-run-category" class="profile-run-cat" style="display:none"></div>
               </div>
             </section>
+          </div>
+
+          <!-- Apparence : Classique ou Pro (ui_mode.js) -->
+          <div class="card" id="ui-mode-card">
+            <div class="card-header"><h2 class="card-title"><span class="card-title-icon">&#x1F3A8;</span> Apparence</h2></div>
+            <div class="ui-mode-opts">
+              <button type="button" class="ui-opt ui-opt-classic" data-mode="classic" onclick="setUiMode('classic')"><i></i><strong>Classique</strong><span>L’apparence habituelle d’Allure+</span></button>
+              <button type="button" class="ui-opt ui-opt-pro" data-mode="pro" onclick="setUiMode('pro')"><i></i><strong>Pro</strong><span>Sobre et structurée, sans photo de fond</span></button>
+            </div>
+            <p class="season-pref-note" id="ui-mode-note" hidden>Le skin Gentle Mates · M8 est actif : il passe avant l’apparence Pro.</p>
+            <p class="season-pref-note">Le choix clair / sombre se fait avec l’interrupteur en bas de la barre latérale. En apparence Pro, les thèmes de saison ne s’affichent pas.</p>
           </div>
 
           <!-- Thème de saison : désactivable par l'utilisateur (themes.js) -->
@@ -1611,12 +1624,12 @@
   </button>
 
   <script src="js/race_predictor.js?v=1794860000000"></script>
-  <script src="js/app.js?v=1794870000007"></script>
+  <script src="js/app.js?v=1794870000008"></script>
   <script src="js/season_scenes.js?v=1790000000004"></script>
   <script src="js/season_halloween.js?v=1790800000005"></script>
   <script src="js/season_noel.js?v=1790600000015"></script>
   <script src="js/season_valentin.js?v=1790700000003"></script>
-  <script src="js/themes.js?v=1790700000003"></script>
+  <script src="js/themes.js?v=1790700000004"></script>
   <script src="js/gear.js?v=1786459105634"></script>
   <script src="js/campus.js?v=1794860000003"></script>
   <script src="js/race_conditions.js?v=1795000000001"></script>

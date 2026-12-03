@@ -62,6 +62,8 @@
     // Un skin activé (skins.js) écarte les saisons ; seul l'aperçu admin passe devant.
     // Le skin (M8) prime sur TOUT, aperçu admin compris : sinon ses éléments se mélangeaient à ceux du thème.
     if (typeof isSkinActive === 'function' && isSkinActive()) return null;
+    // L'apparence Pro (ui_mode.js) est sobre : pas de décor de saison.
+    if (typeof isProUi === 'function' && isProUi()) return null;
     const p = getPreview();
     if (p) return p;
     if (seasonUserOff()) return null; // choix du Profil : « pas de thème de saison »
