@@ -774,3 +774,23 @@ html[data-ui="pro"] #page-activity-detail > .page-header { position: relative; }
 html[data-ui="pro"] #page-activity-detail > .page-header .btn-back { position: absolute; top: 50%; right: calc(var(--bar-px) + 160px); margin: 0; transform: translateY(-50%); order: 0; }
 html[data-ui="pro"] #page-activity-detail > .page-header .page-title, html[data-ui="pro"] #page-activity-detail > .page-header .page-subtitle { padding-right: 360px; }
 @media (max-width: 900px) { html[data-ui="pro"] #page-activity-detail > .page-header .btn-back { position: static; transform: none; grid-column: 1 / -1; justify-self: start; margin: 0 0 10px; } html[data-ui="pro"] #page-activity-detail > .page-header .page-title, html[data-ui="pro"] #page-activity-detail > .page-header .page-subtitle { padding-right: 0; } }
+
+/* ═════════════ STATISTIQUES ═════════════ */
+html[data-ui="pro"] #page-stats .stats-header-row { gap: 12px; margin-bottom: 12px; }
+html[data-ui="pro"] #page-stats .stats-alltime-total, html[data-ui="pro"] #page-stats .stats-fun-facts {
+  background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--pro-r); box-shadow: none;
+}
+html[data-ui="pro"] #page-stats .stats-fun-facts-title { text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; font-weight: 700; }
+/* Liste des années : bandeau d'en-tête gris, lignes sobres */
+html[data-ui="pro"] #page-stats .stats-years-list { overflow: clip; border-radius: var(--pro-r); }
+html[data-ui="pro"] #page-stats .stats-years-header { background: var(--pro-head); border-bottom: 1px solid var(--border); padding: 13px 18px; }
+html[data-ui="pro"] #page-stats .stats-years-header div { font-size: 11px; letter-spacing: 0.08em; color: var(--text-primary); }
+html[data-ui="pro"] #page-stats .stats-year-row { border-bottom: 1px solid var(--border-light); }
+html[data-ui="pro"] #page-stats .stats-year-row-header:hover { background: color-mix(in srgb, var(--accent) 6%, var(--bg-white)); }
+html[data-ui="pro"] #page-stats .stats-year-row--expanded { background: color-mix(in srgb, var(--accent) 5%, var(--bg-white)); }
+html[data-ui="pro"] #page-stats .stats-compare-bar { border-radius: var(--pro-r); }
+/* Carte « Indice d'âge » : titre en bandeau gris */
+html[data-ui="pro"] #page-stats .stats-age-card { padding: 0 22px 18px; overflow: clip; }
+html[data-ui="pro"] #page-stats .stats-age-card > .card-header { background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0 -22px 14px; padding: 12px 22px; }
+html[data-ui="pro"] #page-stats .stats-age-card > .card-header .card-title { margin: 0; }
+html[data-ui="pro"] #page-stats .card + .card { margin-top: 16px; }
