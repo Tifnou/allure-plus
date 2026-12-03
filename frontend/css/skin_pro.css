@@ -875,3 +875,11 @@ html[data-ui="pro"] #page-dashboard .hero-stats .stat-card.stat-card--vo2 .vo2-v
 html[data-ui="pro"] #page-dashboard .hero-stats .stat-card:not(.stat-card--vo2) > .stat-value { margin-top: 30px; font-size: 38px; line-height: 1.05; }
 html[data-ui="pro"] #page-dashboard .hero-stats .stat-card:not(.stat-card--vo2) > .stat-sub { margin-top: 8px; font-size: 13px; }
 html[data-ui="pro"] #page-dashboard .hero-stats .stat-card:not(.stat-card--vo2) > .stat-tag { margin-top: 12px; }
+
+/* Synthèse > Bien-être : chiffres plus lisibles dans les cases */
+html[data-ui="pro"] #page-dashboard #section-wellness .profile-ind-value { font-size: 32px !important; line-height: 1.05; font-weight: 750; letter-spacing: -0.015em; }
+html[data-ui="pro"] #page-dashboard #section-wellness #wellness-ts-value { font-size: 30px !important; }
+html[data-ui="pro"] #page-dashboard #section-wellness .profile-ind-unit { font-size: 13px; }
+html[data-ui="pro"] #page-dashboard #section-wellness .profile-ind-label { font-size: 12.5px; margin-top: 6px; }
+html[data-ui="pro"] #page-dashboard #section-wellness .profile-ind-sub { font-size: 12px; margin-top: 2px; }
+html[data-ui="pro"] #page-dashboard #section-wellness .profile-ind-card { padding: 16px 18px; }
