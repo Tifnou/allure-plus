@@ -844,3 +844,14 @@ html[data-ui="pro"] #page-plans .plans-stepper { border-radius: var(--pro-r); bo
 html[data-ui="pro"] #page-plans .plan-result-card { border-radius: var(--pro-r); padding: 0 22px 18px; overflow: clip; box-shadow: none; }
 html[data-ui="pro"] #page-plans .plan-result-card > .plan-card-header { background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0 -22px 14px; padding: 12px 22px; box-sizing: border-box; }
 html[data-ui="pro"] #page-plans .plan-detail-header { border-radius: var(--pro-r); box-shadow: none; }
+
+/* ═══ Santé et performance (apparence Pro) : bandeaux gris des cartes ═══ */
+html[data-ui="pro"] #page-health .health-current-card { padding: 0 14px 10px; overflow: clip; }
+html[data-ui="pro"] #page-health .health-current-card > .health-current-label { background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0 -14px 10px; padding: 0 14px; height: 38px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+html[data-ui="pro"] #page-health .health-history-card { padding: 0 16px 10px; overflow: clip; }
+html[data-ui="pro"] #page-health .health-history-card > .health-history-header { background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0 -16px 10px; padding: 0 16px; height: 38px; display: flex; align-items: center; box-sizing: border-box; }
+html[data-ui="pro"] #page-health .health-advice-card { padding: 0 18px 16px; overflow: clip; }
+html[data-ui="pro"] #page-health .health-advice-card > .health-advice-header { background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0 -18px 14px; padding: 12px 18px; }
+html[data-ui="pro"] #page-health .health-current-card { justify-content: flex-start; }
+html[data-ui="pro"] #page-health .health-current-card > .health-current-label { align-self: stretch; }
+html[data-ui="pro"] #page-health .health-current-card > :not(.health-current-label) { margin-top: auto; margin-bottom: auto; }
