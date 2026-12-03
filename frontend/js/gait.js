@@ -194,6 +194,7 @@ function gaitRender() {
         <h2 class="gait-h2">${GAIT_METRICS[_gait.metric].label} selon l’allure</h2>
         ${metricPills}
       </div>
+      <p class="gait-note gait-read"><strong>Comment lire ce graphique :</strong> en bas, votre allure (les allures lentes à gauche, les rapides à droite) ; en hauteur, votre valeur habituelle de « ${GAIT_METRICS[_gait.metric].label.toLowerCase()} » à cette allure. Chaque point est la valeur typique de vos sorties à cette allure, la barre verticale et la bande bleue montrent l’écart habituel d’une sortie à l’autre. Si la courbe monte vers la droite, cette mesure augmente quand vous accélérez ; si elle reste plate, elle ne change pas avec l’allure. Un point rond plein est fiable, un point en pointillés repose sur trop peu de sorties.</p>
       ${chart}
       <div class="gait-legend" aria-label="Légende">
         <span><i class="gait-mk gait-mk--exploitable"></i>Exploitable (≥ 10 séances, ≥ 30 min)</span>
