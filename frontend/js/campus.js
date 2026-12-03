@@ -3163,7 +3163,14 @@ function renderEstimations(goal, weeks, dplusM, distKmOverride) {
   if (vo2El) { vo2El.textContent = vo2max; vo2El.style.color = vo2Color; vo2El.style.fontWeight = '700'; }
   setRangeText(el('goals-time-current'), secsNow);
   // Conditions de course (chaleur/altitude) : bloc séparé, n'altère JAMAIS l'estimation ci-dessus
-  window._goalsCond = { movingSec: secsNow, pauseSec, goalId: goal._id || 'plan', raceDate: goal.competitionDate || null };
+  // base de calcul : le temps CIBLE saisi (chrono à l'arrivée, pauses déduites) s'il existe, sinon l'estimation du modèle
+  let condBase = secsNow, condBasis = 'estimation';
+  try {
+    const tSaved = JSON.parse(localStorage.getItem('suivi_personal_goals') || '{}');
+    const tSecs = parseTargetTime(tSaved.targetTime);
+    if (tSecs > 0) { condBase = Math.max(tSecs - pauseSec, 60); condBasis = 'cible'; }
+  } catch (e) { /* repli : estimation */ }
+  window._goalsCond = { movingSec: condBase, basis: condBasis, pauseSec, goalId: goal._id || 'plan', raceDate: goal.competitionDate || null };
   if (typeof renderRaceConditions === 'function') renderRaceConditions();
   // Fourchette + confiance + facteurs de l'estimation actuelle (route) : jamais un chiffre sans contexte
   const noteEl = el('goals-time-current-note');

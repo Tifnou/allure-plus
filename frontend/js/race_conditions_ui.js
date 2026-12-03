@@ -121,7 +121,7 @@ function rcRenderResult() {
     ? `<p class="rc-note">${s.source.kind === 'forecast' ? 'Prévision' : 'Conditions du ' + s.source.usedDate + ' (même date, année passée : indicatif, la météo du jour J peut différer)'} pour ${s.source.label}. Données Open-Meteo.</p>` : '';
   box.innerHTML = `<div class="rc-result">
     <div>Effet estimé : <strong>${effect}</strong></div>
-    ${r.totalPct > 0.05 ? `<div>Chrono ≈ <strong>${t(r.adjustedSec)}</strong> <span class="rc-note">(entre ${t(r.lowSec)} et ${t(r.highSec)} ; ${t(g.movingSec)} sans ces conditions${g.pauseSec ? ', pauses comprises' : ''})</span></div>
+    ${r.totalPct > 0.05 ? `<div>Chrono ≈ <strong>${t(r.adjustedSec)}</strong> <span class="rc-note">(entre ${t(r.lowSec)} et ${t(r.highSec)} ; ${t(g.movingSec)} sans ces conditions${g.pauseSec ? ', pauses comprises' : ''} : calculé sur ${g.basis === 'cible' ? 'votre temps cible' : 'l’estimation de votre chrono'})</span></div>
     <div class="rc-note">Si vous partez à la cible d\u2019allure habituelle, attendez-vous à ${r.totalPct >= 3 ? 'ralentir plutôt que forcer : ' : ''}environ +${Math.round(r.deltaSec / 60)} min.</div>` : ''}
   </div>${src}
   <p class="rc-note">Modèle indicatif (chaleur + humidité + soleil, altitude au-dessus de 500 m) : un repère pour ajuster vos attentes, non calibré sur vos courses.</p>`;

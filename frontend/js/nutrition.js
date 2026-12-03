@@ -389,6 +389,13 @@ function nutriStratLoad() {
   const prof = (typeof loadProfileData === 'function') ? loadProfileData() : {};
   _nutriStrat = Object.assign({ h: 3, m: 30, tempC: 15, weightKg: parseFloat(prof.weight) || '', sweat: 'normal', gut: false, distKm: '', dplusM: '' }, saved || {});
   if (!saved) nutriStratFromGoal(true);
+  // une durée reprise automatiquement (estimation) cède la place au temps cible dès qu'il existe ; une durée tapée à la main est conservée
+  else if (saved.durSource === 'estimation' || saved.durSource === undefined) {
+    try {
+      const g = JSON.parse(localStorage.getItem('suivi_personal_goals') || '{}');
+      if (typeof parseTargetTime === 'function' && parseTargetTime(g.targetTime) > 0 && nutriStratFromGoal(true)) nutriStratSave();
+    } catch (e) { /* facultatif */ }
+  }
   return _nutriStrat;
 }
 
@@ -396,24 +403,34 @@ function nutriStratSave() {
   try { localStorage.setItem(NUTRI_STRAT_KEY, JSON.stringify(_nutriStrat)); } catch (e) { /* facultatif */ }
 }
 
-/** Reprend durée / distance / D+ de l'objectif actif (même modèle que la page Objectifs). Renvoie false si aucun. */
+/** Reprend la durée, la distance et le D+ de l'objectif actif. La durée est TON TEMPS CIBLE s'il est saisi (c'est lui que
+ *  tu prépares), sinon l'estimation du modèle (même calcul que la page Objectifs, pauses comprises). Renvoie false si rien. */
 function nutriStratFromGoal(silent) {
   try {
     const goal = (typeof campusState !== 'undefined') ? campusState.goal : null;
     if (!goal) return false;
     const planId = goal._id || 'plan';
-    const dist = parseFloat(localStorage.getItem('suivi_objectif_dist_' + planId)) || parseFloat(goal.distanceKm) || 0;
+    const dist = parseFloat(localStorage.getItem('suivi_objectif_dist_' + planId)) || (typeof getDistFromGoal === 'function' ? getDistFromGoal(goal) : 0) || 0;
     const dplus = parseInt(localStorage.getItem('suivi_objectif_dplus_' + planId)) || 0;
-    if (!dist) return false;
-    const vma = (typeof getVmaFromState === 'function') ? getVmaFromState() : null;
-    if (!vma) return false;
-    const secs = estimateGoalTimeSecs(vma, getGoalRaceParams(goal, dplus, dist));
-    if (!secs) return false;
-    const total = secs + (typeof getPauseSec === 'function' ? getPauseSec(goal) : 0);
+    let total = null, source = null;
+    // 1) temps cible saisi (chrono à l'arrivée, pauses comprises)
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('suivi_personal_goals') || '{}'); } catch (e) { saved = {}; }
+    const target = (typeof parseTargetTime === 'function') ? parseTargetTime(saved.targetTime) : null;
+    if (target > 0) { total = target; source = 'cible'; }
+    // 2) sinon estimation du modèle
+    if (!total && dist) {
+      const vma = (typeof getVmaFromState === 'function') ? getVmaFromState() : null;
+      const secs = vma ? estimateGoalTimeSecs(vma, getGoalRaceParams(goal, dplus, dist)) : null;
+      if (secs) { total = secs + (typeof getPauseSec === 'function' ? getPauseSec(goal) : 0); source = 'estimation'; }
+    }
+    if (!total) return false;
     _nutriStrat.h = Math.floor(total / 3600);
     _nutriStrat.m = Math.round((total % 3600) / 60);
-    _nutriStrat.distKm = dist; _nutriStrat.dplusM = dplus;
+    if (_nutriStrat.m === 60) { _nutriStrat.h += 1; _nutriStrat.m = 0; }
+    _nutriStrat.distKm = dist || ''; _nutriStrat.dplusM = dplus || '';
     _nutriStrat.trail = ((goal.goalType || '').toLowerCase().includes('trail'));
+    _nutriStrat.durSource = source;
     if (!silent) { nutriStratSave(); renderNutritionStrategy(); }
     return true;
   } catch (e) { return false; }
@@ -424,6 +441,7 @@ function nutriStratSet(key, value) {
   if (key === 'gut') _nutriStrat.gut = !!value;
   else if (key === 'sweat') _nutriStrat.sweat = value;
   else _nutriStrat[key] = value === '' ? '' : Number(value);
+  if (key === 'h' || key === 'm') { _nutriStrat.durSource = null; const n = document.getElementById('nutri-strat-source'); if (n) n.textContent = ''; }
   nutriStratSave();
   nutriStratRenderResult();
 }
@@ -455,8 +473,9 @@ function renderNutritionStrategy() {
           <option value="high"${s.sweat === 'high' ? ' selected' : ''}>Forte (sel visible sur les vêtements)</option>
         </select></label>
       <label class="nutri-strat-check"><input type="checkbox" ${s.gut ? 'checked' : ''} onchange="nutriStratSet('gut', this.checked)"> J'ai déjà entraîné mon intestin à plus de 60 g/h</label>
-      <button type="button" class="rc-btn nutri-strat-goal" onclick="nutriStratFromGoalClick()">Reprendre mon objectif</button>
+      <button type="button" class="rc-btn nutri-strat-goal" onclick="nutriStratFromGoalClick()">Utiliser mon objectif</button>
     </div>
+    <div id="nutri-strat-source" class="nutri-strat-hint">${s.durSource === 'cible' ? 'Durée reprise de votre temps cible.' : s.durSource === 'estimation' ? 'Durée reprise de l’estimation de votre chrono (aucun temps cible saisi).' : ''}</div>
     <div id="nutri-strategy-result"></div>`;
   nutriStratRenderResult();
   // repli / dépli mémorisé (confort d'affichage, par navigateur)
