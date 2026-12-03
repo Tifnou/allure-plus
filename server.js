@@ -1648,6 +1648,45 @@ app.post('/api/support/admin/tickets/:number/status', requireAdmin, async (req, 
 // Génération d'itinéraires (BRouter)
 // ─────────────────────────────────────────────
 
+// Météo du jour de course (page Objectifs > Conditions de course). Open-Meteo (gratuit, sans clé) : on n'envoie
+// QUE le nom de lieu saisi par l'utilisateur et la date — aucune donnée personnelle. Au-delà de la fenêtre de
+// prévision (~15 jours), on prend les conditions de la même date l'an dernier (archive) : indicatif, signalé comme tel.
+app.get('/api/weather/race', requireSession, async (req, res) => {
+  try {
+    const place = String(req.query.place || '').trim().slice(0, 100);
+    const date = String(req.query.date || '');
+    const hour = Math.min(23, Math.max(0, parseInt(req.query.hour, 10) || 9));
+    if (!place) return res.status(400).json({ error: 'Lieu manquant' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ error: 'Date invalide' });
+    const getJson = async (url) => {
+      const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      if (!r.ok) throw new Error('Service météo indisponible (' + r.status + ')');
+      return r.json();
+    };
+    const g = await getJson('https://geocoding-api.open-meteo.com/v1/search?count=1&language=fr&name=' + encodeURIComponent(place));
+    const loc = g.results && g.results[0];
+    if (!loc) return res.status(404).json({ error: 'Lieu introuvable' });
+    const daysAhead = Math.round((new Date(date + 'T12:00:00Z') - Date.now()) / 86400000);
+    let source = 'forecast', useDate = date, base = 'https://api.open-meteo.com/v1/forecast';
+    if (daysAhead > 14 || daysAhead < -1) {
+      // prévision impossible : même jour de l'année précédente (ou la dernière occurrence passée)
+      source = 'archive'; base = 'https://archive-api.open-meteo.com/v1/archive';
+      const d = new Date(date + 'T12:00:00Z');
+      d.setUTCFullYear(d.getUTCFullYear() - 1);
+      while (d.getTime() > Date.now() - 5 * 86400000) d.setUTCFullYear(d.getUTCFullYear() - 1);
+      useDate = d.toISOString().slice(0, 10);
+    }
+    const w = await getJson(`${base}?latitude=${loc.latitude}&longitude=${loc.longitude}&hourly=temperature_2m,dew_point_2m,cloud_cover&start_date=${useDate}&end_date=${useDate}&timezone=auto`);
+    const h = w.hourly || {};
+    const at = (arr) => (Array.isArray(arr) && arr[hour] != null ? arr[hour] : null);
+    res.json({
+      place: { name: loc.name, region: loc.admin1 || '', country: loc.country || '', elevationM: loc.elevation != null ? Math.round(loc.elevation) : null },
+      source, usedDate: useDate, hour,
+      tempC: at(h.temperature_2m), dewC: at(h.dew_point_2m), cloudPct: at(h.cloud_cover),
+    });
+  } catch (err) { handleError(res, err); }
+});
+
 app.get('/api/routes/geocode', requireSession, async (req, res) => {
   try {
     const address = (req.query.address || '').trim();

@@ -5972,3 +5972,16 @@ body { background: var(--bg) !important; }
 .rpt-zone-hint, .pace-row-race { font-size: 11px; color: var(--text-secondary); cursor: help; }
 .rpt-zone-hint { margin-top: 2px; }
 .rpt-race-note, .paces-race-note { font-size: 12px; color: var(--text-secondary); margin: 10px 2px 0; line-height: 1.5; }
+
+/* Conditions de course (Objectifs) */
+.goals-conditions-card { background: var(--bg-white); color: var(--text-primary); }
+.goals-conditions-summary { cursor: pointer; font-family: var(--font); font-weight: 700; font-size: 16px; }
+.goals-conditions-sub { font-weight: 400; font-size: 13px; color: var(--text-secondary); margin-left: 10px; font-family: var(--font-body); }
+.rc-form { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin: 14px 0; }
+.rc-field { display: flex; flex-direction: column; gap: 4px; font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.rc-field .form-input { width: 120px; }
+.rc-field--wide .form-input { width: 190px; }
+.rc-check { display: flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 13px; color: var(--text-primary); }
+.rc-result { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-family: var(--font-body); font-size: 14px; line-height: 1.55; }
+.rc-result strong { font-family: var(--font); }
+.rc-note { font-size: 12px; color: var(--text-secondary); margin: 8px 0 0; font-family: var(--font-body); }

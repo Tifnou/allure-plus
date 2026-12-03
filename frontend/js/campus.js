@@ -3162,6 +3162,9 @@ function renderEstimations(goal, weeks, dplusM, distKmOverride) {
   const vo2El = el('goals-vo2-current');
   if (vo2El) { vo2El.textContent = vo2max; vo2El.style.color = vo2Color; vo2El.style.fontWeight = '700'; }
   setRangeText(el('goals-time-current'), secsNow);
+  // Conditions de course (chaleur/altitude) : bloc séparé, n'altère JAMAIS l'estimation ci-dessus
+  window._goalsCond = { movingSec: secsNow, pauseSec, goalId: goal._id || 'plan', raceDate: goal.competitionDate || null };
+  if (typeof renderRaceConditions === 'function') renderRaceConditions();
   // Fourchette + confiance + facteurs de l'estimation actuelle (route) : jamais un chiffre sans contexte
   const noteEl = el('goals-time-current-note');
   if (noteEl) {
