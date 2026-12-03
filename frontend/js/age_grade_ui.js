@@ -71,6 +71,7 @@ async function renderStatsAgeGrade() {
     data: { datasets },
     options: {
       ...base, responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'nearest', intersect: true },
       plugins: { ...base.plugins, legend: { display: true, position: 'bottom' },
         tooltip: { callbacks: {
           title: items => { const p = items[0].raw; return (p.name || 'Course') + ' — ' + new Date(p.x).toLocaleDateString('fr-FR'); },
