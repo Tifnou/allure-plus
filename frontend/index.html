@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="css/season_noel.css?v=1790700000001" />
   <link rel="stylesheet" href="css/season_valentin.css?v=1790700000007" />
   <link rel="stylesheet" href="css/skins.css?v=1790200000011" />
-  <link rel="stylesheet" href="css/skin_pro.css?v=1790300000008" />
+  <link rel="stylesheet" href="css/skin_pro.css?v=1790300000009" />
   <script src="js/skins.js?v=1790200000012"></script>
   <script src="js/ui_mode.js?v=1790300000002"></script>
   <link rel="stylesheet" href="css/plans.css?v=1787132767395" />
@@ -283,7 +283,7 @@
         <!-- Formulaire saisie -->
         <div class="profile-form-col">
           <section class="card profile-form-card">
-            <div class="card-header"><h2 class="card-title"><span class="card-title-icon">&#x1F464;</span> Mes informations</h2></div>
+            <div class="card-header"><h2 class="card-title"><span class="card-title-icon" data-ic="user">&#x1F464;</span> Mes informations</h2></div>
             <form id="profile-form" class="profile-form">
               <div class="form-row">
                 <label class="form-label">Sexe</label>
@@ -339,7 +339,7 @@
 
           <!-- VMA + FC -->
           <section class="card">
-            <div class="card-header"><h2 class="card-title"><span class="card-title-icon">&#x1F4CA;</span> Indicateurs de performance</h2><button class="vt-open" onclick="openVmaTestModal()" title="Mesurer ma VMA avec le test 3'+9'">&#x23F1;&#xFE0F; Test VMA</button></div>
+            <div class="card-header"><h2 class="card-title"><span class="card-title-icon" data-ic="gauge">&#x1F4CA;</span> Indicateurs de performance</h2><button class="vt-open" onclick="openVmaTestModal()" title="Mesurer ma VMA avec le test 3'+9'">&#x23F1;&#xFE0F; Test VMA</button></div>
             <div class="profile-indicators" id="profile-indicators">
               <div class="profile-indicator-empty">Renseignez vos données pour voir les calculs</div>
             </div>
@@ -348,13 +348,13 @@
           <!-- IMC + poids idéal, et VO2max dans 2 cadres distincts -->
           <div class="profile-imc-vo2-row">
             <section class="card">
-              <div class="card-header"><h2 class="card-title"><span class="card-title-icon">&#x1F3CB;&#xFE0F;</span> Composition corporelle</h2></div>
+              <div class="card-header"><h2 class="card-title"><span class="card-title-icon" data-ic="scale">&#x1F3CB;&#xFE0F;</span> Composition corporelle</h2></div>
               <div id="profile-bmi-section">
                 <div class="profile-indicator-empty">Renseignez vos données pour voir les calculs</div>
               </div>
             </section>
             <section class="card">
-              <div class="card-header"><h2 class="card-title"><span class="card-title-icon">&#x1FAC1;</span> VO2max</h2></div>
+              <div class="card-header"><h2 class="card-title"><span class="card-title-icon" data-ic="wind">&#x1FAC1;</span> VO2max</h2></div>
               <div class="profile-vo2-compact">
                 <div class="vo2-bar-wrap" id="profile-vo2-bar-wrap"></div>
                 <div class="profile-vo2-value" id="profile-vo2-value"></div>
@@ -367,7 +367,7 @@
 
           <!-- Apparence : Classique ou Pro (ui_mode.js) -->
           <div class="card" id="ui-mode-card">
-            <div class="card-header"><h2 class="card-title"><span class="card-title-icon">&#x1F3A8;</span> Apparence</h2></div>
+            <div class="card-header"><h2 class="card-title"><span class="card-title-icon" data-ic="layers">&#x1F3A8;</span> Apparence</h2></div>
             <div class="ui-mode-opts">
               <button type="button" class="ui-opt ui-opt-classic" data-mode="classic" onclick="setUiMode('classic')"><i></i><strong>Classique</strong><span>L’apparence habituelle d’Allure+</span></button>
               <button type="button" class="ui-opt ui-opt-pro" data-mode="pro" onclick="setUiMode('pro')"><i></i><strong>Pro</strong><span>Sobre et structurée, sans photo de fond</span></button>
@@ -379,7 +379,7 @@
 
           <!-- Thème de saison : désactivable par l'utilisateur (themes.js) -->
           <div class="card" id="season-pref-card" hidden>
-            <div class="card-header"><h2 class="card-title"><span class="card-title-icon">&#x1F384;</span> Thème de saison</h2></div>
+            <div class="card-header"><h2 class="card-title"><span class="card-title-icon" data-ic="snow">&#x1F384;</span> Thème de saison</h2></div>
             <label class="season-pref-row">
               <input type="checkbox" id="season-pref-check" checked onchange="setSeasonOff(!this.checked)">
               <span>Afficher le thème de saison en cours : <strong id="season-pref-name"></strong></span>
@@ -389,7 +389,7 @@
 
           <!-- Applications connectées -->
           <div class="card profile-apps-card">
-            <div class="card-header"><h2 class="card-title"><span class="card-title-icon">&#x1F517;</span> Applications connectées</h2></div>
+            <div class="card-header"><h2 class="card-title"><span class="card-title-icon" data-ic="link">&#x1F517;</span> Applications connectées</h2></div>
             <div class="profile-apps-list">
               <div class="profile-app-row" id="app-garmin-row">
                 <div class="profile-app-icon">&#x1F4F1;</div>
@@ -427,7 +427,7 @@
 
         <section class="card">
           <div class="card-header">
-            <h2 class="card-title"><span class="card-title-icon">&#x2764;&#xFE0F;</span> Zones d'entraînement FC</h2>
+            <h2 class="card-title"><span class="card-title-icon" data-ic="heart">&#x2764;&#xFE0F;</span> Zones d'entraînement FC</h2>
             <span class="card-badge" id="profile-zones-method">Méthode Karvonen</span>
           </div>
           <div id="profile-hr-zones">
@@ -437,7 +437,7 @@
 
         <section class="card">
           <div class="card-header">
-            <h2 class="card-title"><span class="card-title-icon">&#127939;</span> Allures de course</h2>
+            <h2 class="card-title"><span class="card-title-icon" data-ic="sliders">&#127939;</span> Allures de course</h2>
             <span class="card-badge" id="profile-paces-method">Calcul VMA</span>
           </div>
           <div id="profile-race-paces">
@@ -447,7 +447,7 @@
 
         <section class="card">
           <div class="card-header">
-            <h2 class="card-title"><span class="card-title-icon">&#x1F45F;</span> Équipement (chaussures)</h2>
+            <h2 class="card-title"><span class="card-title-icon" data-ic="shoe">&#x1F45F;</span> Équipement (chaussures)</h2>
             <button type="button" class="btn-races-toolbar" onclick="openGearModal()">+ Ajouter une paire</button>
           </div>
           <div id="gear-list">
