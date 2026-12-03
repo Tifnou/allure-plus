@@ -41,6 +41,7 @@ async function initNutritionPage() {
   renderNutritionStrategy();
   const recipes = await loadNutritionRecipes();
   if (!recipes.length) return;
+  nutriStratRenderResult(); // le guide propose des recettes : on le complète une fois la bibliothèque chargée
   startNutritionCarousel(recipes);
   populateNutritionFilters(recipes);
   wireNutritionFilters();
@@ -118,7 +119,9 @@ function populateNutritionFilters(recipes) {
 function wireNutritionFilters() {
   const proteinSel = el('nutri-filter-protein');
   const sideSel = el('nutri-filter-side');
+  const mealSel = el('nutri-filter-meal');
   const resetBtn = el('nutri-filter-reset');
+  if (mealSel && !mealSel.dataset.wired) { mealSel.dataset.wired = '1'; mealSel.onchange = renderNutritionLibrary; }
   if (proteinSel && !proteinSel.dataset.wired) {
     proteinSel.dataset.wired = '1';
     proteinSel.onchange = renderNutritionLibrary;
@@ -132,6 +135,7 @@ function wireNutritionFilters() {
     resetBtn.onclick = () => {
       proteinSel.value = '';
       sideSel.value = '';
+      if (mealSel) mealSel.value = '';
       renderNutritionLibrary();
     };
   }
@@ -144,14 +148,16 @@ function renderNutritionLibrary() {
   if (!grid || !_nutritionRecipes) return;
   const protein = el('nutri-filter-protein')?.value || '';
   const side = el('nutri-filter-side')?.value || '';
+  const meal = el('nutri-filter-meal')?.value || '';
 
   const filtered = _nutritionRecipes.filter(r => {
+    if (meal) { const rt = nutriRate(r); if (!rt || rt[meal === 'veille' ? 'veille' : 'apres'].level !== 'ideal') return false; }
     if (protein && !r.proteinTags.includes(protein)) return false;
     if (side && !r.vegetableTags.includes(side) && !r.starchTags.includes(side)) return false;
     return true;
   });
 
-  if (resetBtn) resetBtn.style.display = (protein || side) ? '' : 'none';
+  if (resetBtn) resetBtn.style.display = (protein || side || meal) ? '' : 'none';
   if (countEl) countEl.textContent = `${filtered.length} recette${filtered.length > 1 ? 's' : ''}`;
 
   if (!filtered.length) {
@@ -159,13 +165,17 @@ function renderNutritionLibrary() {
     return;
   }
 
-  grid.innerHTML = filtered.map(r => `
+  grid.innerHTML = filtered.map(r => {
+    const rt = nutriRate(r);
+    const badge = rt ? `<span class="nutri-meal nutri-meal--${rt.veille.level}" title="${escapeHtml(rt.veille.reasons.join(' · '))}">${NUTRI_LEVEL_LABEL[rt.veille.level]}</span>` : '';
+    return `
     <button type="button" class="nutri-card" data-id="${r.id}">
       ${r.image
         ? `<img class="nutri-card-thumb" src="${r.image}" alt="${escapeHtml(r.name)}" loading="lazy">`
         : `<div class="nutri-card-thumb nutri-card-thumb--placeholder">${(r.emojis && r.emojis[0]) || '🍽️'}</div>`}
       <div class="nutri-card-body">
         <div class="nutri-card-name">${escapeHtml(r.name)}</div>
+        ${badge}
         <div class="nutri-card-tags">
           ${r.proteinTags.slice(0, 1).map(k => `<span class="nutri-tag nutri-tag--protein">${NUTRITION_PROTEIN_LABELS[k] || k}</span>`).join('')}
           ${r.vegetableTags.slice(0, 1).map(k => `<span class="nutri-tag nutri-tag--side">${NUTRITION_SIDE_LABELS[k] || k}</span>`).join('')}
@@ -173,7 +183,7 @@ function renderNutritionLibrary() {
         </div>
       </div>
     </button>
-  `).join('');
+  `; }).join('');
 
   grid.querySelectorAll('.nutri-card').forEach(btn => {
     btn.onclick = () => {
@@ -199,6 +209,19 @@ function nutritionWhySections(why) {
   return sections;
 }
 
+/** Encadré « cette recette la veille / après une course » (d'après la durée de la course en préparation). */
+function nutriVerdictHtml(recipe) {
+  const rt = nutriRate(recipe);
+  if (!rt) return '';
+  const hrs = (_nutriLast && _nutriLast.ctx.hours) ? ' de ' + nutriStratFmtMin(Math.round(_nutriLast.ctx.hours * 60)) : '';
+  const li2 = a => a.map(x => `<li>${escapeHtml(x)}</li>`).join('');
+  return `<div class="nutri-verdict nutri-verdict--${rt.veille.level}">
+    <div><strong>${NUTRI_LEVEL_LABEL[rt.veille.level]}</strong> <span class="ng-muted">(course${hrs})</span></div>
+    <ul>${li2(rt.veille.reasons)}</ul>
+    <div class="nutri-verdict-after"><strong>Après une course :</strong> ${escapeHtml(rt.apres.reasons.join(' '))}</div>
+  </div>`;
+}
+
 function openRecipeModal(recipe, banner) {
   const existing = document.getElementById('recipe-modal-backdrop');
   if (existing) existing.remove();
@@ -215,6 +238,7 @@ function openRecipeModal(recipe, banner) {
         : `<div class="recipe-modal-hero recipe-modal-hero--placeholder">${(recipe.emojis && recipe.emojis[0]) || '🍽️'}</div>`}
       <div class="recipe-modal-body">
         ${banner ? `<div class="recipe-modal-banner">${escapeHtml(banner)}</div>` : ''}
+        ${nutriVerdictHtml(recipe)}
         <div class="recipe-modal-emojis">${(recipe.emojis || []).join(' ')}</div>
         <h2 class="recipe-modal-name">${escapeHtml(recipe.name)}</h2>
         <div class="recipe-modal-portions">Pour ${recipe.portions || 2} personnes</div>
@@ -378,6 +402,90 @@ async function suggestMealForSession(session, sessionTypeKey) {
 }
 
 
+// ─── Guide concret + recettes conseillées (moteur pur : nutrition_guide.js) ───────────
+let _nutriLast = null; // dernier plan calculé { plan, ctx, state }
+
+const NUTRI_LEVEL_LABEL = { ideal: 'Idéal la veille', ok: 'Possible la veille', avoid: 'Peu adapté la veille' };
+
+/** Note d'une recette pour la veille / la récupération, d'après la durée de la course en cours de préparation (2 h par défaut). */
+function nutriRate(recipe) {
+  if (typeof NutritionGuide === 'undefined') return null;
+  const hours = (_nutriLast && _nutriLast.ctx.hours) || (function () { try { const s = nutriStratLoad(); return ((Number(s.h) || 0) * 60 + (Number(s.m) || 0)) / 60 || 2; } catch (e) { return 2; } })();
+  return NutritionGuide.rateRecipe(recipe, { hours });
+}
+
+function nutriGuideHtml() {
+  if (!_nutriLast || typeof NutritionGuide === 'undefined') return '';
+  const { plan, ctx } = _nutriLast;
+  const sections = NutritionGuide.buildSections(plan, ctx);
+  const recipes = (_nutritionRecipes || []).map(r => ({ r, rt: nutriRate(r) })).filter(x => x.rt);
+  const top = (key, n) => recipes.filter(x => x[key] ).filter(x => x.rt[key === 'v' ? 'veille' : 'apres'].level === 'ideal').slice(0, n);
+  const chips = list => list.map(x => `<button type="button" class="nutri-guide-recipe" onclick="nutriOpenRecipe('${x.r.id}')">${escapeHtml(x.r.name)}</button>`).join('');
+  const veilleTop = recipes.filter(x => x.rt.veille.level === 'ideal').sort((a, b) => b.rt.veille.score - a.rt.veille.score).slice(0, 8).map(x => ({ r: x.r }));
+  const apresTop = recipes.filter(x => x.rt.apres.level === 'ideal').slice(0, 6).map(x => ({ r: x.r }));
+  const recipeBlock = recipes.length ? `
+    <details class="nutri-guide-sec"><summary>Recettes de la bibliothèque qui conviennent à votre course</summary>
+      <div class="nutri-guide-body">
+        <p><strong>Pour le dîner de la veille</strong> (féculent facile à digérer, peu de fibres et de gras) :</p>
+        <div class="nutri-guide-recipes">${chips(veilleTop) || '<span class="ng-muted">Aucune recette ne correspond.</span>'}</div>
+        <p><strong>Pour le repas de récupération</strong> (protéines + féculent) :</p>
+        <div class="nutri-guide-recipes">${chips(apresTop)}</div>
+        <p class="ng-muted">Chaque recette de la bibliothèque porte aussi une pastille « Idéal / Possible / Peu adapté la veille » et un filtre « Repas » permet de ne garder que celles qui conviennent.</p>
+      </div></details>` : '';
+  return `<div class="nutri-guide"><h3 class="nutri-guide-title">Concrètement : que manger et boire ?</h3>
+    <p class="nutri-guide-lead">Les chiffres ci-dessus deviennent ici des aliments, des boissons et des quantités. Ce sont des ordres de grandeur à tester à l’entraînement : chacun digère et transpire différemment, adaptez-les à ce qui vous convient.</p>
+    ${sections.map(sec => `<details class="nutri-guide-sec"><summary>${sec.title}</summary><div class="nutri-guide-body">${sec.html}</div></details>`).join('')}
+    ${recipeBlock}</div>`;
+}
+
+function nutriOpenRecipe(id) {
+  const r = (_nutritionRecipes || []).find(x => x.id === id);
+  if (r) openRecipeModal(r);
+}
+
+/** Guide imprimable : même contenu que l'écran, à plat, avec le récapitulatif de la course. */
+function printNutritionGuide() {
+  if (!_nutriLast || typeof NutritionGuide === 'undefined') { if (typeof showToast === 'function') showToast('Renseignez d’abord la durée prévue.'); return; }
+  const { plan: p, ctx, state: s } = _nutriLast;
+  const existing = document.getElementById('recipe-print-sheet');
+  if (existing) existing.remove();
+  const fmt = n => String(n).replace('.', ',');
+  const h = Math.floor(ctx.hours), m = Math.round((ctx.hours - h) * 60);
+  const recap = [
+    `Durée prévue : ${h} h ${String(m).padStart(2, '0')}`,
+    s.distKm ? `Distance : ${fmt(s.distKm)} km` : null,
+    s.dplusM ? `D+ : ${s.dplusM} m` : null,
+    `Température : ${fmt(s.tempC)} °C`,
+    ctx.weightKg ? `Poids : ${fmt(ctx.weightKg)} kg` : null,
+    `Transpiration : ${({ low: 'faible', normal: 'normale', high: 'forte' })[s.sweat] || 'normale'}`,
+  ].filter(Boolean).join(' · ');
+  const key = [
+    ['Glucides', p.carbsPerH ? `${p.carbsPerH} g/h (≈ ${p.carbsTotal} g sur la course)` : 'pas nécessaire'],
+    ['Eau', p.fluidPerH ? `${p.fluidPerH} ml/h${p.fluidTotalMl ? ` (≈ ${fmt((p.fluidTotalMl / 1000).toFixed(1))} L)` : ''}` : 'à la soif'],
+    ['Sodium', p.sodiumPerH ? `${p.sodiumPerH} mg/h` : 'pas de supplément nécessaire'],
+  ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+  const sections = NutritionGuide.buildSections(p, ctx).map(sec => `<h2>${sec.title}</h2>${sec.html}`).join('');
+  const sched = p.schedule && p.schedule.length ? `<h2>Programme des prises</h2><table class="ng-print-sched"><tr><th>Moment</th><th>Glucides</th><th>Boisson</th></tr>${p.schedule.map(x => `<tr><td>${nutriStratFmtMin(x.minute)}</td><td>${x.carbsG ? x.carbsG + ' g' : '—'}</td><td>${x.fluidMl ? x.fluidMl + ' ml' : '—'}</td></tr>`).join('')}</table>` : '';
+  const recipes = (_nutritionRecipes || []).map(r => ({ r, rt: nutriRate(r) })).filter(x => x.rt);
+  const veille = recipes.filter(x => x.rt.veille.level === 'ideal').sort((a, b) => b.rt.veille.score - a.rt.veille.score).slice(0, 8).map(x => `<li>${escapeHtml(x.r.name)}</li>`).join('');
+  const apres = recipes.filter(x => x.rt.apres.level === 'ideal').slice(0, 6).map(x => `<li>${escapeHtml(x.r.name)}</li>`).join('');
+  const warns = (p.warnings || []).length ? `<h2>Points de vigilance</h2><ul>${p.warnings.map(x => '<li>' + x + '</li>').join('')}</ul>` : '';
+  const sheet = document.createElement('div');
+  sheet.id = 'recipe-print-sheet';
+  sheet.innerHTML = `
+    <h1>Mon guide d’alimentation de course</h1>
+    <div class="recipe-print-meta">${recap}</div>
+    <h2>Mon plan en chiffres</h2><table class="ng-print-key">${key}</table>
+    ${sched}${sections}
+    ${veille ? `<h2>Recettes pour le dîner de la veille</h2><ul>${veille}</ul>` : ''}
+    ${apres ? `<h2>Recettes pour la récupération</h2><ul>${apres}</ul>` : ''}
+    ${warns}
+    <div class="recipe-print-footer">Repères généraux à tester à l’entraînement, pas un avis médical : en cas de pathologie (diabète, rein, cœur) ou de traitement, demandez conseil à un professionnel de santé. — Allure+ — Nutrition</div>`;
+  document.body.appendChild(sheet);
+  window.print();
+  setTimeout(() => sheet.remove(), 1000);
+}
+
 // ─── Stratégie en course (moteur pur : nutrition_strategy.js) ──────────────
 const NUTRI_STRAT_KEY = 'allure_nutri_strategy';
 let _nutriStrat = null;
@@ -498,8 +606,9 @@ function renderNutritionStrategy() {
   const det = document.getElementById('nutri-strategy-details');
   if (det && !det._wired) {
     det._wired = true;
-    try { if (localStorage.getItem('allure_nutri_strat_open') === '0') det.open = false; } catch (e) { /* facultatif */ }
-    det.addEventListener('toggle', () => { try { localStorage.setItem('allure_nutri_strat_open', det.open ? '1' : '0'); } catch (e) { /* facultatif */ } });
+    // replié par défaut ; le choix de l'utilisateur est mémorisé (clé v2 : l'ancienne était « ouvert par défaut »)
+    try { det.open = localStorage.getItem('allure_nutri_strat_open2') === '1'; } catch (e) { /* facultatif */ }
+    det.addEventListener('toggle', () => { try { localStorage.setItem('allure_nutri_strat_open2', det.open ? '1' : '0'); } catch (e) { /* facultatif */ } });
   }
 }
 
@@ -545,6 +654,8 @@ function nutriStratRenderResult() {
       <li>Les recettes ci-dessous conviennent pour le repas de récupération.</li></ul></div>`;
   const sched = p.schedule.length ? `<details class="nutri-strat-sched"><summary>Programme des prises (${p.schedule.length})</summary><div class="nutri-strat-sched-grid">${p.schedule.map(x => `<div><span>${nutriStratFmtMin(x.minute)}</span>${x.carbsG ? x.carbsG + ' g' : ''}${x.fluidMl ? ' · ' + x.fluidMl + ' ml' : ''}</div>`).join('')}</div></details>` : '';
   const warn = p.warnings.length ? `<div class="nutri-strat-warn">${p.warnings.map(x => '<p>' + x + '</p>').join('')}</div>` : '';
-  box.innerHTML = `<div class="nutri-strat-tiles">${tiles}</div>${w}<div class="nutri-strat-cols">${cols}</div>${sched}${warn}
+  _nutriLast = { plan: p, ctx: { hours: sec / 3600, trail: !!s.trail, weightKg: Number(s.weightKg) || 0 }, state: s };
+  const guide = nutriGuideHtml();
+  box.innerHTML = `<div class="nutri-strat-actions"><button type="button" class="rc-btn nutri-print-btn" onclick="printNutritionGuide()">🖨️ Imprimer mon guide</button></div><div class="nutri-strat-tiles">${tiles}</div>${w}<div class="nutri-strat-cols">${cols}</div>${sched}${warn}${guide}
     <p class="nutri-strat-foot">Repères généraux à tester à l'entraînement, pas un avis médical : en cas de pathologie (diabète, rein, cœur) ou de traitement, demandez conseil à un professionnel de santé.</p>`;
 }

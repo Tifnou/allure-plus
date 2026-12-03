@@ -22,13 +22,13 @@
   <link rel="stylesheet" href="css/season_noel.css?v=1790700000001" />
   <link rel="stylesheet" href="css/season_valentin.css?v=1790700000007" />
   <link rel="stylesheet" href="css/skins.css?v=1790200000011" />
-  <link rel="stylesheet" href="css/skin_pro.css?v=1790300000069" />
+  <link rel="stylesheet" href="css/skin_pro.css?v=1790300000071" />
   <script src="js/skins.js?v=1790200000013"></script>
   <script src="js/ui_mode.js?v=1790300000005"></script>
   <link rel="stylesheet" href="css/plans.css?v=1787132767395" />
   <link rel="stylesheet" href="css/routes.css?v=1787650000004" />
   <link rel="stylesheet" href="css/route_editor.css?v=1787650000014" />
-  <link rel="stylesheet" href="css/nutrition.css?v=1787990000004" />
+  <link rel="stylesheet" href="css/nutrition.css?v=1796000000001" />
   <link rel="stylesheet" href="css/gait.css?v=1795000000006" />
 </head>
 <body>
@@ -955,7 +955,7 @@
       </div>
 
       <section class="card nutri-strategy" id="nutri-strategy">
-        <details id="nutri-strategy-details" open>
+        <details id="nutri-strategy-details">
           <summary class="nutri-strategy-summary"><span class="nutri-strategy-title">Stratégie en course</span><span class="nutri-strategy-sub" id="nutri-strategy-sub"></span></summary>
           <p class="nutri-strategy-intro">Glucides, eau et sel à prévoir selon la durée et la chaleur, avec le programme des prises et l'avant / après course.</p>
           <div id="nutri-strategy-body"></div>
@@ -982,6 +982,10 @@
           <div class="nutri-filter-group">
             <span class="nutri-filter-label">Légume / féculent</span>
             <select class="form-input" id="nutri-filter-side"><option value="">Tous</option></select>
+          </div>
+          <div class="nutri-filter-group">
+            <span class="nutri-filter-label">Repas</span>
+            <select class="form-input" id="nutri-filter-meal"><option value="">Tous</option><option value="veille">Idéal la veille d'une course</option><option value="apres">Idéal pour récupérer après</option></select>
           </div>
           <button type="button" class="nutri-filter-reset" id="nutri-filter-reset" style="display:none">✕ Réinitialiser</button>
         </div>
@@ -1657,7 +1661,8 @@
   <script src="js/routine_share.js?v=1790400000008"></script>
   <script src="js/session-analysis.js?v=1794842181002"></script>
   <script src="js/nutrition_strategy.js?v=1795000000001"></script>
-  <script src="js/nutrition.js?v=1787990000006"></script>
+  <script src="js/nutrition_guide.js?v=1796000000001"></script>
+  <script src="js/nutrition.js?v=1796000000002"></script>
   <script src="js/stats.js?v=1787231562112"></script>
   <script src="js/race_predictor_app.js?v=1794860000000"></script>
   <script src="js/free_analysis.js?v=1794870000001"></script>

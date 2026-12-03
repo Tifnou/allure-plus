@@ -200,3 +200,40 @@
 .nutri-strategy-summary .nutri-strategy-title{ margin:0; }
 .nutri-strategy-sub{ font-family:var(--font-body); font-size:13px; color:var(--text-secondary); }
 .nutri-strategy details[open] .nutri-strategy-sub{ display:none; }
+
+/* ─── Stratégie repliable : flèche visible, guide concret, pastilles de recettes ─── */
+.nutri-strategy-summary{ list-style:none; }
+.nutri-strategy-summary::-webkit-details-marker{ display:none; }
+.nutri-strategy-summary::after{ content:""; margin-left:auto; width:9px; height:9px; border-right:2px solid var(--text-secondary); border-bottom:2px solid var(--text-secondary); transform:rotate(45deg) translateY(-2px); transition:transform .15s; flex:none; align-self:center; }
+details[open] > .nutri-strategy-summary::after{ transform:rotate(-135deg) translateY(-2px); }
+.nutri-strat-actions{ display:flex; justify-content:flex-end; margin:0 0 10px; }
+.nutri-print-btn{ white-space:nowrap; }
+.nutri-guide{ margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-family:var(--font-body); }
+.nutri-guide-title{ font-family:var(--font); font-size:16px; margin:0 0 4px; }
+.nutri-guide-lead{ color:var(--text-secondary); font-size:13px; margin:0 0 10px; }
+.nutri-guide-sec{ border:1px solid var(--border); border-radius:10px; margin-bottom:8px; background:var(--bg-white); }
+.nutri-guide-sec > summary{ cursor:pointer; font-weight:600; padding:10px 14px; list-style:none; display:flex; align-items:center; }
+.nutri-guide-sec > summary::-webkit-details-marker{ display:none; }
+.nutri-guide-sec > summary::after{ content:""; margin-left:auto; width:8px; height:8px; border-right:2px solid var(--text-secondary); border-bottom:2px solid var(--text-secondary); transform:rotate(45deg) translateY(-2px); transition:transform .15s; }
+.nutri-guide-sec[open] > summary::after{ transform:rotate(-135deg) translateY(-2px); }
+.nutri-guide-body{ padding:2px 16px 12px; font-size:13px; line-height:1.55; color:var(--text-primary); }
+.nutri-guide-body ul{ margin:6px 0; padding-left:18px; }
+.nutri-guide-body li{ margin-bottom:6px; }
+.ng-muted{ color:var(--text-secondary); font-size:12.5px; }
+.nutri-guide-recipes{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px; }
+.nutri-guide-recipe{ border:1px solid var(--border); background:var(--bg-white); color:var(--text-primary); border-radius:999px; padding:5px 12px; font:inherit; font-size:12.5px; cursor:pointer; }
+.nutri-guide-recipe:hover{ border-color:var(--accent); color:var(--accent-text); }
+.nutri-meal{ display:inline-block; margin:4px 0 2px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; border:1px solid var(--border); }
+.nutri-meal--ideal{ background:var(--green-bg); color:var(--green-text); border-color:var(--green); }
+.nutri-meal--ok{ background:var(--bg-white); color:var(--text-secondary); }
+.nutri-meal--avoid{ background:var(--orange-bg); color:var(--text-primary); border-color:var(--orange); }
+.nutri-verdict{ border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:13px; background:var(--bg-white); color:var(--text-primary); }
+.nutri-verdict--ideal{ border-color:var(--green); background:var(--green-bg); }
+.nutri-verdict--avoid{ border-color:var(--orange); background:var(--orange-bg); }
+.nutri-verdict ul{ margin:6px 0; padding-left:18px; }
+.nutri-verdict-after{ margin-top:6px; font-size:12.5px; }
+@media print{
+  #recipe-print-sheet table{ width:100%; border-collapse:collapse; font-size:12.5px; margin-bottom:6px; }
+  #recipe-print-sheet th, #recipe-print-sheet td{ border-bottom:1px solid #ddd; padding:4px 6px; text-align:left; }
+  #recipe-print-sheet .ng-muted{ color:#555; }
+}
