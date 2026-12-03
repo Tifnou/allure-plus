@@ -757,3 +757,16 @@ html[data-ui="pro"] #page-activities .activity-filter-select:focus, html[data-ui
 html[data-ui="pro"] #page-activities select.activity-filter-select:not(:has(option[value=""]:checked)) { background-color: var(--pro-ink); color: var(--pro-on-ink); border-color: var(--pro-ink); font-weight: 600; }
 html[data-ui="pro"] #page-activities select.activity-filter-select option { background: var(--bg-white); color: var(--text-primary); }
 html[data-ui="pro"] #page-activities input.activity-filter-select:not(:placeholder-shown) { background: var(--pro-ink); color: var(--pro-on-ink); border-color: var(--pro-ink); }
+
+/* Détail d'une activité : titre + description comme les autres pages, bouton Retour à droite avant la date */
+html[data-ui="pro"] #page-activity-detail > .page-header .page-title.pro-only-sub { display: block; }
+html[data-ui="pro"] #page-activity-detail > .page-header .btn-back { order: 98; margin-left: auto; margin-right: 16px; }
+html[data-ui="pro"] #page-activity-detail > .page-header .page-header-date { margin-left: 0 !important; }
+/* Tuiles de chiffres clés : libellés qui tiennent dans la case (les deux apparences) */
+.activity-stats-grid { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.activity-stat { min-width: 0; }
+.activity-stat .activity-stat-label { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
+html[data-ui="pro"] #page-activity-detail > .page-header { position: relative; }
+html[data-ui="pro"] #page-activity-detail > .page-header .btn-back { position: absolute; top: 50%; right: calc(var(--bar-px) + 160px); margin: 0; transform: translateY(-50%); order: 0; }
+html[data-ui="pro"] #page-activity-detail > .page-header .page-title, html[data-ui="pro"] #page-activity-detail > .page-header .page-subtitle { padding-right: 360px; }
+@media (max-width: 900px) { html[data-ui="pro"] #page-activity-detail > .page-header .btn-back { position: static; transform: none; grid-column: 1 / -1; justify-self: start; margin: 0 0 10px; } html[data-ui="pro"] #page-activity-detail > .page-header .page-title, html[data-ui="pro"] #page-activity-detail > .page-header .page-subtitle { padding-right: 0; } }
