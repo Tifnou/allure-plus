@@ -195,3 +195,8 @@
 .nutri-strat-warn{ margin-top:12px; border:1px solid var(--orange); border-radius:var(--radius-sm); padding:8px 12px; font-family:var(--font-body); font-size:13px; }
 .nutri-strat-warn p{ margin:4px 0; }
 .nutri-strat-foot{ font-family:var(--font-body); font-size:12px; color:var(--text-secondary); margin:14px 0 0; }
+
+.nutri-strategy-summary{ cursor:pointer; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+.nutri-strategy-summary .nutri-strategy-title{ margin:0; }
+.nutri-strategy-sub{ font-family:var(--font-body); font-size:13px; color:var(--text-secondary); }
+.nutri-strategy details[open] .nutri-strategy-sub{ display:none; }

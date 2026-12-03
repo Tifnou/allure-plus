@@ -455,10 +455,17 @@ function renderNutritionStrategy() {
           <option value="high"${s.sweat === 'high' ? ' selected' : ''}>Forte (sel visible sur les vêtements)</option>
         </select></label>
       <label class="nutri-strat-check"><input type="checkbox" ${s.gut ? 'checked' : ''} onchange="nutriStratSet('gut', this.checked)"> J'ai déjà entraîné mon intestin à plus de 60 g/h</label>
-      <button type="button" class="btn-secondary nutri-strat-goal" onclick="nutriStratFromGoalClick()">Reprendre mon objectif</button>
+      <button type="button" class="rc-btn nutri-strat-goal" onclick="nutriStratFromGoalClick()">Reprendre mon objectif</button>
     </div>
     <div id="nutri-strategy-result"></div>`;
   nutriStratRenderResult();
+  // repli / dépli mémorisé (confort d'affichage, par navigateur)
+  const det = document.getElementById('nutri-strategy-details');
+  if (det && !det._wired) {
+    det._wired = true;
+    try { if (localStorage.getItem('allure_nutri_strat_open') === '0') det.open = false; } catch (e) { /* facultatif */ }
+    det.addEventListener('toggle', () => { try { localStorage.setItem('allure_nutri_strat_open', det.open ? '1' : '0'); } catch (e) { /* facultatif */ } });
+  }
 }
 
 function nutriStratFromGoalClick() {
@@ -477,6 +484,8 @@ function nutriStratRenderResult() {
   if (!p) { box.innerHTML = '<p class="nutri-strat-empty">Indiquez la durée prévue pour obtenir un plan.</p>'; return; }
   const tile = (label, value, sub) => `<div class="nutri-strat-tile"><div class="nutri-strat-tile-label">${label}</div><div class="nutri-strat-tile-value">${value}</div>${sub ? `<div class="nutri-strat-tile-sub">${sub}</div>` : ''}</div>`;
   const fmt = n => String(n).replace('.', ',');
+  const subEl = document.getElementById('nutri-strategy-sub');
+  if (subEl) subEl.textContent = [p.carbsPerH ? p.carbsPerH + ' g/h de glucides' : null, p.fluidPerH ? p.fluidPerH + ' ml/h d’eau' : null].filter(Boolean).join(' · ');
   const tiles = [
     tile('Glucides', p.carbsPerH ? p.carbsPerH + ' g/h' : '—', p.carbsPerH ? 'soit ' + p.carbsTotal + ' g sur la course' : 'pas nécessaire'),
     tile('Eau', p.fluidPerH ? p.fluidPerH + ' ml/h' : 'à la soif', p.fluidTotalMl ? 'soit ' + fmt((p.fluidTotalMl / 1000).toFixed(1)) + ' L sur la course' : ''),

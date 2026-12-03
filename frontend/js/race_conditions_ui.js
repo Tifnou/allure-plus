@@ -74,7 +74,7 @@ function renderRaceConditions() {
     <div class="rc-form">
       ${inp('place', 'Lieu de la course', 'type="text" maxlength="100" placeholder="ex. Chamonix"', 'rc-field--wide')}
       ${inp('hour', 'Heure de départ', 'type="number" min="0" max="23"')}
-      <button type="button" class="btn-secondary" onclick="rcFetchWeather()">Prévision météo</button>
+      <button type="button" class="rc-btn" onclick="rcFetchWeather()">Prévision météo</button>
     </div>
     <div class="rc-form">
       ${inp('tempC', 'Température (°C)', 'type="number" min="-20" max="50" step="0.5"')}
