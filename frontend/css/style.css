@@ -913,8 +913,7 @@ button.nav-item{background:none;border:none;width:100%;text-align:left;font-fami
 #page-dashboard .dash-vo2-footer .stat-tag{margin-top:0;}
 #page-dashboard .stat-card--vo2{position:relative;}
 /* VMA estimée : coin bas-droit, un trait diagonal fin la sépare du reste de la tuile */
-.vo2-vma-corner{position:absolute;right:0;bottom:0;width:96px;height:62px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;padding:0 12px 9px;text-align:right;pointer-events:none;
-  background:linear-gradient(to bottom right,transparent calc(50% - .5px),var(--text-muted) calc(50% - .5px),var(--text-muted) calc(50% + .5px),transparent calc(50% + .5px));}
+.vo2-vma-corner{position:absolute;right:0;bottom:0;width:96px;height:62px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;padding:0 12px 9px;text-align:right;pointer-events:none;}
 .vo2-vma-corner[hidden]{display:none;}
 .vo2-vma-label{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--text-muted);line-height:1;}
 .vo2-vma-line{display:flex;align-items:baseline;gap:3px;margin-top:2px;}
