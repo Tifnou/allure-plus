@@ -216,10 +216,37 @@ function gaitRender() {
     <div class="gait-foot"><button type="button" class="gait-link" onclick="gaitLoad(true)">Recalculer depuis Garmin</button></div>`;
 }
 
+// Info-bulle des points : un seul élément flottant, rempli depuis _gaitTips (reconstruit à chaque tracé).
+let _gaitTips = {};
+let _gaitTipEl = null;
+function gaitTipEl() {
+  if (!_gaitTipEl) { _gaitTipEl = document.createElement('div'); _gaitTipEl.className = 'gait-tip'; _gaitTipEl.setAttribute('role', 'tooltip'); document.body.appendChild(_gaitTipEl); }
+  return _gaitTipEl;
+}
+function gaitShowTip(target) {
+  const g = target.closest ? target.closest('.gait-pt') : null;
+  if (!g || !_gaitTips[g.dataset.band]) return;
+  const el = gaitTipEl();
+  el.innerHTML = _gaitTips[g.dataset.band];
+  el.classList.add('on');
+  const dot = g.querySelector('.gait-svg-dot').getBoundingClientRect();
+  const w = el.offsetWidth, h = el.offsetHeight, m = 12;
+  let left = dot.left + dot.width / 2 - w / 2;
+  left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+  let top = dot.top - h - m;
+  if (top < 8) top = dot.bottom + m;
+  el.style.left = left + 'px'; el.style.top = top + 'px';
+}
+function gaitHideTip() { if (_gaitTipEl) _gaitTipEl.classList.remove('on'); }
+document.addEventListener('mouseover', e => { const g = e.target.closest && e.target.closest('#page-gait .gait-pt'); if (g) gaitShowTip(g); });
+document.addEventListener('mouseout', e => { const g = e.target.closest && e.target.closest('#page-gait .gait-pt'); if (g && !(e.relatedTarget && g.contains(e.relatedTarget))) gaitHideTip(); });
+window.addEventListener('scroll', gaitHideTip, true);
+
 // Courbe cadence / allure (SVG maison : pas de dépendance). Axe X = allure (lent → rapide de gauche à droite).
 function gaitChartSvg(bands) {
   const key = _gait.metric;
   const def = GAIT_METRICS[key];
+  _gaitTips = {};
   const pts = bands.filter(b => b[key]);
   if (!pts.length) return '<p class="gait-note">Cette mesure n’est pas fournie par votre montre sur cette période.</p>';
 
@@ -255,8 +282,20 @@ function gaitChartSvg(bands) {
     const m = b[key];
     const whisker = m.p10 != null && m.p90 != null
       ? `<line class="gait-svg-whisker" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${yPos(m.p10).toFixed(1)}" y2="${yPos(m.p90).toFixed(1)}"/>` : '';
-    const tip = `${gaitBandLabel(b.band)} /km · ${b.sessions} séance(s), ${gaitNum(b.minutes, 0)} min · ${def.label} ${gaitNum(m.median, def.digits)} ${def.unit}${m.p10 != null ? ` (P10 ${gaitNum(m.p10, def.digits)} – P90 ${gaitNum(m.p90, def.digits)})` : ''} · confiance ${GAIT_CONF_LABELS[b.confidence].toLowerCase()}`;
-    return `${whisker}<circle class="gait-svg-dot gait-svg-dot--${b.confidence}${_gait.band === b.band ? ' is-selected' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b.confidence === 'exploitable' ? 6 : 5}" tabindex="0" role="button" aria-label="${tip}" onclick="gaitSelectBand(${b.band})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();gaitSelectBand(${b.band});}"><title>${tip}</title></circle>`;
+    const conf = GAIT_CONF_LABELS[b.confidence];
+    const plain = `${gaitBandLabel(b.band)} /km : ${def.label} ${gaitNum(m.median, def.digits)} ${def.unit}, ${b.sessions} séance(s), confiance ${conf.toLowerCase()}`;
+    _gaitTips[b.band] = `
+      <div class="gait-tip-head">${gaitBandLabel(b.band)} <small>/km</small></div>
+      <div class="gait-tip-big">${gaitNum(m.median, def.digits)} <small>${def.unit}</small></div>
+      <div class="gait-tip-sub">${def.label} typique à cette allure</div>
+      <dl class="gait-tip-rows">
+        ${m.p10 != null ? `<dt>Écart habituel</dt><dd>${gaitNum(m.p10, def.digits)} à ${gaitNum(m.p90, def.digits)} ${def.unit}</dd>` : ''}
+        <dt>Sorties</dt><dd>${b.sessions}</dd>
+        <dt>Temps couru</dt><dd>${gaitNum(b.minutes, 0)} min</dd>
+        <dt>Fiabilité</dt><dd><span class="gait-conf gait-conf--${b.confidence}">${conf}</span></dd>
+      </dl>
+      <div class="gait-tip-foot">Cliquer pour voir les sorties</div>`;
+    return `<g class="gait-pt" data-band="${b.band}">${whisker}<circle class="gait-svg-hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14"/><circle class="gait-svg-dot gait-svg-dot--${b.confidence}${_gait.band === b.band ? ' is-selected' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b.confidence === 'exploitable' ? 6 : 5}" tabindex="0" role="button" aria-label="${plain}" onclick="gaitSelectBand(${b.band})" onfocus="gaitShowTip(this)" onblur="gaitHideTip()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();gaitSelectBand(${b.band});}"/></g>`;
   }).join('');
 
   return `<svg class="gait-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${def.label} selon l’allure">
