@@ -665,3 +665,27 @@ html[data-ui="pro"][data-ui-photos][data-theme="dark"] body::before { background
 #page-profile #profile-weight-goal { align-self: stretch; }
 #page-profile #profile-weight-goal[style*="display: block"], #page-profile #profile-weight-goal:not([style*="display: none"]) { display: flex; flex-direction: column; }
 #page-profile #profile-weight-goal > * { flex: 1; }
+
+/* Espace titre → premières cartes : identique sur toutes les pages (20 px) */
+html body #page-profile.page.active > .page-header { margin-bottom: 8px !important; }
+
+/* Synthèse : les tuiles d'indicateurs ont le même bandeau gris que « Bien-être » (icône + libellé) */
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card {
+  border: 1px solid var(--border); padding: 0 0 14px; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr);
+  align-content: start; text-align: left; grid-template-rows: 45px;
+}
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card::before {
+  content: ""; grid-column: 1 / -1; grid-row: 1; background: var(--pro-head); border-bottom: 1px solid var(--border);
+}
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card > .stat-card-icon {
+  grid-column: 1; grid-row: 1; width: 24px; height: 24px; margin: 10px 0 10px 16px; border-radius: 8px; align-self: center;
+}
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card > .stat-card-icon::before { inset: 5px; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card > .stat-label {
+  grid-column: 2; grid-row: 1; align-self: center; margin: 0 16px 0 8px; min-height: 0; height: auto;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-primary);
+}
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card > :not(.stat-card-icon):not(.stat-label) { grid-column: 1 / -1; margin-left: 16px; margin-right: 16px; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card > .stat-value { margin-top: 14px; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card--vo2 > .vo2-bar-wrap { margin-top: 14px; }
+html[data-ui="pro"] #page-dashboard .hero-stats .stat-card--vo2 > .vo2-vma-corner { margin: 0; grid-column: auto; }
