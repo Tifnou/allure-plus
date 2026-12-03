@@ -806,3 +806,23 @@ html[data-ui="pro"] #page-stats .stats-compare-bar { margin: 0 0 16px; }
 html[data-ui="pro"] .stats-modal { overflow-y: auto !important; overscroll-behavior: contain; max-height: 88vh; }
 .stats-modal { overscroll-behavior: contain; }
 html:has(.stats-modal-backdrop), html:has(.confirm-modal-backdrop), html:has(.vt-modal), html:has(.globe-modal-backdrop) { overflow: hidden; }
+
+/* ═════════════ RECORDS ET COURSES ═════════════ */
+html[data-ui="pro"] #page-records > .card { padding: 0; overflow: clip; }
+html[data-ui="pro"] #page-records > .card:not(.races-card)::before {
+  content: "Records personnels"; display: block; padding: 12px 22px; background: var(--pro-head); border-bottom: 1px solid var(--border);
+  font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-primary);
+}
+html[data-ui="pro"] #page-records .records-list { padding: 4px 22px 10px; }
+html[data-ui="pro"] #page-records .record-item:hover { background: color-mix(in srgb, var(--accent) 5%, var(--bg-white)); }
+html[data-ui="pro"] #page-records > .card + .card { margin-top: 16px; }
+/* Mes courses : barre d'outils en bandeau gris, groupes d'éditions repliables sobres */
+html[data-ui="pro"] #page-records .races-card .races-toolbar { padding: 6px 22px; background: var(--pro-head); border-bottom: 1px solid var(--border); margin: 0; align-items: center; }
+html[data-ui="pro"] #page-records .races-toolbar-title { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; }
+html[data-ui="pro"] #page-records .btn-races-toolbar { border-radius: 8px; background: var(--bg-white); color: var(--text-primary); border: 1px solid var(--border); font-weight: 600; }
+html[data-ui="pro"] #page-records .btn-races-toolbar:hover { border-color: var(--pro-ink); }
+html[data-ui="pro"] #page-records #races-table-wrap { padding: 12px 22px 18px; }
+html[data-ui="pro"] #page-records .race-group-card { border: 1px solid var(--border); border-radius: 10px; overflow: clip; background: var(--bg-white); box-shadow: none; }
+html[data-ui="pro"] #page-records .race-group-header:hover { background: color-mix(in srgb, var(--accent) 6%, var(--bg-white)); }
+html[data-ui="pro"] #page-records .races-table thead th { background: var(--pro-head); color: var(--text-primary); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+html[data-ui="pro"] #page-records .races-table td { color: var(--text-primary); font-variant-numeric: tabular-nums; }

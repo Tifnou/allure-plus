@@ -99,6 +99,7 @@
   if (skinActive()) document.documentElement.dataset.skin = SKIN.id;
 
   document.addEventListener('DOMContentLoaded', applySkin);
+  window.addEventListener('durable-sync-restored', applySkin);
   // La synchro serveur des clés durables peut rapporter le choix d'un autre PC.
   window.addEventListener('load', () => {
     if (typeof _userDataSyncPromise !== 'undefined' && _userDataSyncPromise && _userDataSyncPromise.then) {

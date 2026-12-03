@@ -130,10 +130,14 @@ const DURABLE_SYNC_APPLIED_KEY = '_durable_sync_applied_meta';
 function readAppliedSyncMeta() {
   try { return JSON.parse(localStorage.getItem(DURABLE_SYNC_APPLIED_KEY) || '{}'); } catch (e) { return {}; }
 }
-async function syncUserDataFromServer() {
+async function syncUserDataFromServer(_attempt = 0) {
+  // Au démarrage, la session peut ne pas être prête (reconnexion Garmin en cours) : on réessaie quelques
+  // fois plutôt que d'abandonner — sinon apparence, fond et réglages « durables » restaient par défaut
+  // jusqu'au prochain lancement.
+  const retry = () => { if (_attempt < 8) setTimeout(() => syncUserDataFromServer(_attempt + 1).then(() => { try { window.dispatchEvent(new Event('durable-sync-restored')); } catch (e) {} }), 1500); };
   try {
     const res = await fetch(`${API}/api/user-data`);
-    if (!res.ok) return;
+    if (!res.ok) { retry(); return; }
     const { data: serverData, meta: serverMeta } = await res.json();
     // Serveur -> local : adopte une valeur serveur si elle est soit absente
     // en local, soit plus recente (meta.updatedAt) que la derniere version
@@ -182,7 +186,7 @@ async function syncUserDataFromServer() {
         body: JSON.stringify(toPush),
       }).catch(e => console.error('sync user-data (backfill):', e));
     }
-  } catch (e) { console.error('syncUserDataFromServer:', e); }
+  } catch (e) { console.error('syncUserDataFromServer:', e); retry(); }
 }
 
 // ─── Helpers ───────────────────────────────────

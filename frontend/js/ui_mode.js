@@ -59,6 +59,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', apply);
+  window.addEventListener('durable-sync-restored', apply);
   // Le skin M8 peut s'allumer / s'éteindre après coup : on se réaligne.
   new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['data-skin'] });
   // La synchro serveur des clés durables peut rapporter le choix d'un autre PC.
