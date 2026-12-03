@@ -68,6 +68,7 @@ function updateVmaTestButtonBadge() {
   if (old) old.remove();
   btn.classList.remove('vt-open--due');
   const st = loadVmaTestState();
+  btn.classList.toggle('vt-open--todo', !(st.tests && st.tests.length)); // jamais fait : le bouton pulse (apparence Pro)
   const applied = st.tests.find(t => t.id === st.appliedId) || null;
   const drift = vmaTestVo2Drift(applied, vmaTestCurrentFormula().vo2);
   if (!drift || !drift.exceeded || !header) return;

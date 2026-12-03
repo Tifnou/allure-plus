@@ -68,3 +68,56 @@
     }
   });
 })();
+
+// ═══ Profil (apparence Pro) : Apparence / Thème de saison / Applications connectées s'ouvrent en modale ═══
+(function () {
+  let open = null, backdrop = null;
+  function close() {
+    if (open) open.classList.remove('pro-panel-open');
+    open = null;
+    if (backdrop) { backdrop.remove(); backdrop = null; }
+    document.removeEventListener('keydown', onKey);
+  }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  window.openProfilePanel = function (id) {
+    const card = document.getElementById(id);
+    if (!card) return;
+    close();
+    backdrop = document.createElement('div');
+    backdrop.className = 'pro-panel-backdrop';
+    document.body.appendChild(backdrop);
+    if (typeof attachBackdropClose === 'function') attachBackdropClose(backdrop, close);
+    else backdrop.addEventListener('click', close);
+    card.classList.add('pro-panel-open');
+    if (!card.querySelector('.pro-panel-x')) {
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'pro-panel-x'; x.setAttribute('aria-label', 'Fermer'); x.textContent = '✕';
+      x.addEventListener('click', close);
+      (card.querySelector('.card-header') || card).appendChild(x);
+    }
+    open = card;
+    document.addEventListener('keydown', onKey);
+  };
+  window.closeProfilePanel = close;
+
+  // État résumé dans « Mes informations » : Garmin connecté ou non, bouton Thème de saison seulement s'il y a un thème
+  function sync() {
+    const st = document.getElementById('app-garmin-status');
+    const tag = document.getElementById('pro-app-state');
+    if (st && tag) {
+      const ok = /connect/i.test(st.textContent) && !/non/i.test(st.textContent);
+      tag.textContent = ok ? 'Garmin connecté ✓' : 'Garmin à connecter';
+      tag.className = ok ? 'ok' : 'warn';
+    }
+    const card = document.getElementById('season-pref-card');
+    const link = document.getElementById('pro-season-link');
+    if (link && card && !open) link.hidden = card.hidden;
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    sync();
+    const st = document.getElementById('app-garmin-status');
+    if (st) new MutationObserver(sync).observe(st, { childList: true, characterData: true, subtree: true });
+    const card = document.getElementById('season-pref-card');
+    if (card) new MutationObserver(sync).observe(card, { attributes: true, attributeFilter: ['hidden'] });
+  });
+})();

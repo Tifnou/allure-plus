@@ -22,9 +22,9 @@
   <link rel="stylesheet" href="css/season_noel.css?v=1790700000001" />
   <link rel="stylesheet" href="css/season_valentin.css?v=1790700000007" />
   <link rel="stylesheet" href="css/skins.css?v=1790200000011" />
-  <link rel="stylesheet" href="css/skin_pro.css?v=1790300000030" />
+  <link rel="stylesheet" href="css/skin_pro.css?v=1790300000033" />
   <script src="js/skins.js?v=1790200000012"></script>
-  <script src="js/ui_mode.js?v=1790300000002"></script>
+  <script src="js/ui_mode.js?v=1790300000003"></script>
   <link rel="stylesheet" href="css/plans.css?v=1787132767395" />
   <link rel="stylesheet" href="css/routes.css?v=1787650000004" />
   <link rel="stylesheet" href="css/route_editor.css?v=1787650000014" />
@@ -331,6 +331,11 @@
                 Enregistrer
               </button>
             </form>
+            <div class="pro-panel-links">
+              <button type="button" class="pro-panel-link" onclick="openProfilePanel('profile-apps-card')"><span>Applications connectées</span><em id="pro-app-state"></em></button>
+              <button type="button" class="pro-panel-link" onclick="openProfilePanel('ui-mode-card')"><span>Apparence</span></button>
+              <button type="button" class="pro-panel-link" id="pro-season-link" onclick="openProfilePanel('season-pref-card')" hidden><span>Thème de saison</span></button>
+            </div>
           </section>
         </div>
 
@@ -388,8 +393,9 @@
           </div>
 
           <!-- Applications connectées -->
-          <div class="card profile-apps-card">
+          <div class="card profile-apps-card" id="profile-apps-card">
             <div class="card-header"><h2 class="card-title"><span class="card-title-icon" data-ic="link">&#x1F517;</span> Applications connectées</h2></div>
+            <p class="profile-apps-hint">Allure+ a besoin d'un compte <b>Garmin Connect</b> connecté pour récupérer vos activités, votre VO₂max et vos indicateurs de santé. Campus Coach est facultatif (plans d'entraînement).</p>
             <div class="profile-apps-list">
               <div class="profile-app-row" id="app-garmin-row">
                 <div class="profile-app-icon">&#x1F4F1;</div>
@@ -1658,7 +1664,7 @@
   <script src="js/age_grade_ui.js?v=1795000000002"></script>
   <script src="js/health.js?v=1787710000003"></script>
   <script src="js/gait.js?v=1795000000002"></script>
-  <script src="js/vma_test.js?v=1790600000002"></script>
+  <script src="js/vma_test.js?v=1790600000003"></script>
   <script src="js/plans.js?v=1790100000018"></script>
   <script src="js/routes.js?v=1787670000008"></script>
   <script src="js/route_editor.js?v=1787660000022"></script>
