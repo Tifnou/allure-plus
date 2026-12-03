@@ -53,19 +53,43 @@ async function gaitLoad(refresh) {
   try {
     const r = await fetch(`${API}/api/gait/profile?days=${_gait.days}${refresh ? '&refresh=1' : ''}`);
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    _gait.data = await r.json();
+    const next = await r.json();
+    const prev = _gait.data;
+    _gait.data = next;
+    // Sondage pendant le calcul : on ne reconstruit pas toute la page toutes les 3 s (elle sautait, le défilement
+    // et la sélection se perdaient). Si seul l'avancement change, on met à jour le bandeau sur place ; si le profil
+    // a changé, on re-rend en conservant la position de défilement.
+    if (!refresh && prev && prev.status === 'computing' && next.status === 'computing' && el('gait-busy-text')) {
+      if (JSON.stringify(prev.profile) === JSON.stringify(next.profile)) {
+        el('gait-busy-text').textContent = gaitBusyText(next.progress);
+        gaitSchedulePoll();
+        return;
+      }
+    }
   } catch (e) {
     box.innerHTML = '<div class="card gait-card"><p class="gait-note">Impossible de charger le profil de foulée pour le moment. Réessayez dans un instant.</p></div>';
     return;
   }
+  const scroller = box.closest('.app-content') || document.scrollingElement;
+  const top = scroller ? scroller.scrollTop : 0;
   gaitRender();
-  // le calcul initial tourne en arrière-plan côté serveur : on se remet à jour tant qu'il n'est pas fini
+  if (scroller) scroller.scrollTop = top;
+  gaitSchedulePoll();
+}
+
+// le calcul initial tourne en arrière-plan côté serveur : on se remet à jour tant qu'il n'est pas fini
+function gaitSchedulePoll() {
   clearTimeout(_gait.timer);
-  if (_gait.data.status === 'computing') {
+  if (_gait.data && _gait.data.status === 'computing') {
     _gait.timer = setTimeout(() => {
       if (el('page-gait')?.classList.contains('active')) gaitLoad();
     }, 3000);
   }
+}
+
+function gaitBusyText(progress) {
+  const { done, total } = progress;
+  return `Analyse de vos sorties en cours (${done} / ${total}). Le premier calcul lit la série détaillée de chaque sortie chez Garmin : il peut prendre une minute, les résultats se complètent au fur et à mesure.`;
 }
 
 // Choisit un contexte / terrain valide parmi ce que contiennent les données.
@@ -104,8 +128,7 @@ function gaitRender() {
   // ── bandeau d'état : ce qui est analysé, ce qui manque ──
   const notes = [];
   if (d.status === 'computing') {
-    const { done, total } = d.progress;
-    notes.push(`<div class="gait-banner gait-banner--busy" role="status">Analyse de vos sorties en cours (${done} / ${total}). Le premier calcul lit la série détaillée de chaque sortie chez Garmin : il peut prendre une minute, les résultats se complètent au fur et à mesure.</div>`);
+    notes.push(`<div class="gait-banner gait-banner--busy" role="status" id="gait-busy-text">${gaitBusyText(d.progress)}</div>`);
   }
   if (d.truncated) notes.push('<div class="gait-banner">La liste Garmin ne remonte pas jusqu’au début de la période : les sorties les plus anciennes ne sont pas prises en compte.</div>');
   if (d.failed > 0) notes.push(`<div class="gait-banner">${d.failed} sortie(s) n’ont pas pu être lues chez Garmin ; elles seront retentées au prochain lancement.</div>`);
