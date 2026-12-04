@@ -1,0 +1,707 @@
+[
+ {
+  "name": "Semi-Marathon du Finistère",
+  "city": "Camaret-sur-Mer",
+  "postcode": "29570",
+  "dept": "29",
+  "start": "2027-02-21",
+  "activities": [
+   "Course à pied",
+   "Marche nordique"
+  ],
+  "distances": [
+   21.1,
+   10
+  ],
+  "url": "https://semimarathondufinistere.fr",
+  "registrationUrl": "https://nextrun.fr/events/semi-marathon-du-finistere",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Ultra Marin",
+  "city": "Vannes",
+  "postcode": "56000",
+  "dept": "56",
+  "start": "2027-06-24",
+  "end": "2027-06-27",
+  "activities": [
+   "Trail",
+   "Marche nordique"
+  ],
+  "distances": [
+   13,
+   29,
+   34,
+   60,
+   70,
+   100,
+   175
+  ],
+  "url": "https://www.ultra-marin.fr",
+  "registrationUrl": "https://www.klikego.com/inscription/lultra-marin-2027/running-course-a-pied-marche-nordique/1605741692033-7",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Corrida Vannetaise",
+  "city": "Vannes",
+  "postcode": "56000",
+  "dept": "56",
+  "start": "2026-12-27",
+  "activities": [
+   "Course à pied",
+   "Course enfant"
+  ],
+  "distances": [
+   8.4,
+   1,
+   2
+  ],
+  "url": "https://www.aurayvannes.com/38eme-corrida-vannetaise-c32.html",
+  "registrationUrl": "https://sportinnovation.fr/Evenements/Inscriptions/9131",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail by Apiruntour",
+  "city": "Liffré",
+  "postcode": "35340",
+  "dept": "35",
+  "start": "2027-04-17",
+  "end": "2027-04-18",
+  "activities": [
+   "Trail",
+   "Marche nordique"
+  ],
+  "distances": [
+   8,
+   15,
+   22,
+   32
+  ],
+  "url": "https://apirun.fr/pages/trail-apirun-tour",
+  "registrationUrl": "https://www.klikego.com/inscription/trail-by-apiruntour-2027/course-a-pied-running/1624160890633-8",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Semi-marathon et 10 km de Ploërmel Communauté",
+  "city": "Ploërmel",
+  "postcode": "56800",
+  "dept": "56",
+  "start": "2027-02-27",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   21.1,
+   10
+  ],
+  "url": "https://nextrun.fr/events/semi-marathon-et-10-km-de-ploermel-communaute",
+  "registrationUrl": "https://nextrun.fr/events/semi-marathon-et-10-km-de-ploermel-communaute",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Tiken Trail",
+  "city": "Saint-Vincent-sur-Oust",
+  "postcode": "56350",
+  "dept": "56",
+  "start": "2027-04-17",
+  "activities": [
+   "Trail",
+   "Course enfant"
+  ],
+  "distances": [
+   56,
+   30,
+   22,
+   14,
+   9,
+   5,
+   2,
+   1,
+   0.6
+  ],
+  "url": "https://www.klikego.com/inscription/tiken-trail-2027/running-course-a-pied/1717731190286-5",
+  "registrationUrl": "https://www.klikego.com/inscription/tiken-trail-2027/running-course-a-pied/1717731190286-5",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Ultra Trail des Monts d'Arrée (UTMA)",
+  "city": "Commana",
+  "postcode": "29450",
+  "dept": "29",
+  "start": "2027-04-23",
+  "end": "2027-04-24",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   9,
+   15,
+   25,
+   45,
+   65
+  ],
+  "url": "https://www.klikego.com/inscription/ultra-trail-des-monts-darree-utma-2027/running-course-a-pied/1748916984787-4",
+  "registrationUrl": "https://www.klikego.com/inscription/ultra-trail-des-monts-darree-utma-2027/running-course-a-pied/1748916984787-4",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Noz Trail du Nouvel An",
+  "city": "Cléguer",
+  "postcode": "56620",
+  "dept": "56",
+  "start": "2027-01-09",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   11
+  ],
+  "url": "https://www.klikego.com/inscription/noz-trail-du-nouvel-an-2027/running-course-a-pied/1776796331243-4",
+  "registrationUrl": "https://www.klikego.com/inscription/noz-trail-du-nouvel-an-2027/running-course-a-pied/1776796331243-4",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail de Guerlédan",
+  "city": "Saint-Gelven",
+  "postcode": "22570",
+  "dept": "22",
+  "start": "2027-05-15",
+  "end": "2027-05-16",
+  "activities": [
+   "Trail",
+   "Course enfant"
+  ],
+  "distances": [
+   72,
+   35,
+   30,
+   26,
+   16,
+   13,
+   11,
+   3,
+   1.1,
+   0.7
+  ],
+  "url": "https://www.klikego.com/inscription/trail-de-guerledan-2027/course-a-pied-running/1701485071110-4",
+  "registrationUrl": "https://www.klikego.com/inscription/trail-de-guerledan-2027/course-a-pied-running/1701485071110-4",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail Coeur Morbihan",
+  "city": "Locminé",
+  "postcode": "56500",
+  "dept": "56",
+  "start": "2027-04-04",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   8,
+   12,
+   34,
+   56
+  ],
+  "url": "https://www.klikego.com/inscrits/trail-coeur-morbihan-2027/1794877762768-1",
+  "registrationUrl": "https://www.klikego.com/inscrits/trail-coeur-morbihan-2027/1794877762768-1",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail de la Ria et de l'Océan",
+  "city": "Plouhinec",
+  "postcode": "56680",
+  "dept": "56",
+  "start": "2027-02-07",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   28.5,
+   18.3,
+   8.4
+  ],
+  "url": "https://nextrun.fr/events/trail-de-la-ria-et-de-l-ocean",
+  "registrationUrl": "https://nextrun.fr/events/trail-de-la-ria-et-de-l-ocean",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Rennaise",
+  "city": "Rennes",
+  "postcode": "35000",
+  "dept": "35",
+  "start": "2027-03-13",
+  "end": "2027-03-14",
+  "activities": [
+   "Trail",
+   "Course à pied"
+  ],
+  "distances": [
+   33.6,
+   24.6,
+   15,
+   9.6,
+   7.5
+  ],
+  "url": "https://nextrun.fr/events/la-rennaise",
+  "registrationUrl": "https://nextrun.fr/events/la-rennaise",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail du Moulin de la Mer",
+  "city": "Matignon",
+  "postcode": "22550",
+  "dept": "22",
+  "start": "2027-04-18",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   19.1,
+   9.9
+  ],
+  "url": "https://nextrun.fr/events/trail-du-moulin-de-la-mer",
+  "registrationUrl": "https://nextrun.fr/events/trail-du-moulin-de-la-mer",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des Vallées",
+  "city": "Mesnil-Roc'h",
+  "postcode": "35720",
+  "dept": "35",
+  "start": "2027-03-20",
+  "end": "2027-03-21",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   130,
+   80,
+   66.6,
+   45,
+   43.6,
+   34.6,
+   27,
+   18.2,
+   12
+  ],
+  "url": "https://nextrun.fr/events/trail-des-vallees",
+  "registrationUrl": "https://nextrun.fr/events/trail-des-vallees",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les Foulées du Roc",
+  "city": "Louvigné-du-Désert",
+  "postcode": "35420",
+  "dept": "35",
+  "start": "2026-12-05",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   10,
+   9.5,
+   5.5,
+   5
+  ],
+  "url": "https://nextrun.fr/events/les-foulees-du-roc",
+  "registrationUrl": "https://nextrun.fr/events/les-foulees-du-roc",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail entre Terre et Mer",
+  "city": "Saint-Coulomb",
+  "postcode": "35350",
+  "dept": "35",
+  "start": "2026-12-05",
+  "end": "2026-12-06",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   24.2,
+   14.3
+  ],
+  "url": "https://nextrun.fr/events/trail-entre-terre-et-mer",
+  "registrationUrl": "https://nextrun.fr/events/trail-entre-terre-et-mer",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail urbain Lannion",
+  "city": "Lannion",
+  "postcode": "22300",
+  "dept": "22",
+  "start": "2026-12-06",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   5
+  ],
+  "url": "https://nextrun.fr/events/trail-urbain-lannion-2026",
+  "registrationUrl": "https://nextrun.fr/events/trail-urbain-lannion-2026",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Sale Caractère",
+  "city": "Josselin",
+  "postcode": "56120",
+  "dept": "56",
+  "start": "2026-12-12",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   13
+  ],
+  "url": "https://nextrun.fr/events/la-sale-caractere",
+  "registrationUrl": "https://nextrun.fr/events/la-sale-caractere",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail du Minihic by Night",
+  "city": "Le Minihic-sur-Rance",
+  "postcode": "35870",
+  "dept": "35",
+  "start": "2026-12-12",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   12,
+   7.1,
+   5.7
+  ],
+  "url": "https://nextrun.fr/events/t-rance-minihic-by-night",
+  "registrationUrl": "https://nextrun.fr/events/t-rance-minihic-by-night",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Octo'Trail",
+  "city": "Saint-Jouan-des-Guérets",
+  "postcode": "35430",
+  "dept": "35",
+  "start": "2026-12-20",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10.4,
+   3
+  ],
+  "url": "https://nextrun.fr/events/oh-oh-octopus-trail",
+  "registrationUrl": "https://nextrun.fr/events/oh-oh-octopus-trail",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Corrida des Remparts Bastide Saint-Malo",
+  "city": "Saint-Malo",
+  "postcode": "35400",
+  "dept": "35",
+  "start": "2027-01-09",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   9.1,
+   8
+  ],
+  "url": "https://nextrun.fr/events/corrida-des-remparts-bastide-saint-malo-c-j-f-actions-solidaires",
+  "registrationUrl": "https://nextrun.fr/events/corrida-des-remparts-bastide-saint-malo-c-j-f-actions-solidaires",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "10 km de Guichen",
+  "city": "Guichen",
+  "postcode": "35580",
+  "dept": "35",
+  "start": "2027-02-07",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   10,
+   5
+  ],
+  "url": "https://nextrun.fr/events/10-km-de-guichen",
+  "registrationUrl": "https://nextrun.fr/events/10-km-de-guichen",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Foulées des Champs Géraux",
+  "city": "Les Champs-Géraux",
+  "postcode": "22630",
+  "dept": "22",
+  "start": "2027-02-28",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   12,
+   5
+  ],
+  "url": "https://nextrun.fr/events/course-des-champs-g-raux",
+  "registrationUrl": "https://nextrun.fr/events/course-des-champs-g-raux",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "A Fond dans l'Ic",
+  "city": "Lantic",
+  "postcode": "22410",
+  "dept": "22",
+  "start": "2027-03-07",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   12,
+   5
+  ],
+  "url": "https://nextrun.fr/events/a-fond-dans-l-ic",
+  "registrationUrl": "https://nextrun.fr/events/a-fond-dans-l-ic",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les défoulés de Miniac-Morvan",
+  "city": "Miniac-Morvan",
+  "postcode": "35540",
+  "dept": "35",
+  "start": "2027-03-14",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   10,
+   5
+  ],
+  "url": "https://nextrun.fr/events/les-defoules-de-miniac-morvan",
+  "registrationUrl": "https://nextrun.fr/events/les-defoules-de-miniac-morvan",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Pinte'Pontaise",
+  "city": "Paimpont",
+  "postcode": "35380",
+  "dept": "35",
+  "start": "2027-03-20",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   21.1
+  ],
+  "url": "https://nextrun.fr/events/la-pinte-pontaise",
+  "registrationUrl": "https://nextrun.fr/events/la-pinte-pontaise",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Poker Trail Mont Garrot",
+  "city": "Saint-Suliac",
+  "postcode": "35430",
+  "dept": "35",
+  "start": "2027-03-26",
+  "end": "2027-03-27",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   5.8,
+   3
+  ],
+  "url": "https://nextrun.fr/events/poker-trail-mont-garrot",
+  "registrationUrl": "https://nextrun.fr/events/poker-trail-mont-garrot",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Judocéenne, semi-marathon entre campagne et canal",
+  "city": "Saint-Judoce",
+  "postcode": "22630",
+  "dept": "22",
+  "start": "2027-03-27",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   21.1
+  ],
+  "url": "https://nextrun.fr/events/semi-marathon-la-judoc-enne",
+  "registrationUrl": "https://nextrun.fr/events/semi-marathon-la-judoc-enne",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Dinard Off Course",
+  "city": "Dinard",
+  "postcode": "35800",
+  "dept": "35",
+  "start": "2027-03-27",
+  "activities": [
+   "Course à pied",
+   "Trail"
+  ],
+  "distances": [
+   14,
+   7.5,
+   4.5
+  ],
+  "url": "https://nextrun.fr/events/dinard-off-course",
+  "registrationUrl": "https://nextrun.fr/events/dinard-off-course",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Ti Trail",
+  "city": "Guer",
+  "postcode": "56380",
+  "dept": "56",
+  "start": "2027-04-03",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   46,
+   24,
+   14,
+   9
+  ],
+  "url": "https://nextrun.fr/events/ti-trail",
+  "registrationUrl": "https://nextrun.fr/events/ti-trail",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Bourgad Trail",
+  "city": "Mauron",
+  "postcode": "56430",
+  "dept": "56",
+  "start": "2027-04-10",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   18,
+   9
+  ],
+  "url": "https://nextrun.fr/events/bourgad-trail",
+  "registrationUrl": "https://nextrun.fr/events/bourgad-trail",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Le Vallion",
+  "city": "Saint-Jouan-des-Guérets",
+  "postcode": "35430",
+  "dept": "35",
+  "start": "2027-04-10",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   12.2
+  ],
+  "url": "https://nextrun.fr/events/le-vallion",
+  "registrationUrl": "https://nextrun.fr/events/le-vallion",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les foulées de la Rance",
+  "city": "La Richardais",
+  "postcode": "35780",
+  "dept": "35",
+  "start": "2027-04-11",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   14,
+   8.3
+  ],
+  "url": "https://nextrun.fr/events/les-foulees-de-la-rance",
+  "registrationUrl": "https://nextrun.fr/events/les-foulees-de-la-rance",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Endurance Trail des Corsaires",
+  "city": "Plévenon",
+  "postcode": "22240",
+  "dept": "22",
+  "start": "2027-05-06",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   170
+  ],
+  "url": "https://nextrun.fr/events/endurance-trail-des-corsaires",
+  "registrationUrl": "https://nextrun.fr/events/endurance-trail-des-corsaires",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Houle en cavale",
+  "city": "Cancale",
+  "postcode": "35260",
+  "dept": "35",
+  "start": "2027-05-07",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   10.6,
+   5.3
+  ],
+  "url": "https://nextrun.fr/events/la-houle-en-cavale",
+  "registrationUrl": "https://nextrun.fr/events/la-houle-en-cavale",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail du lac",
+  "city": "Taupont",
+  "postcode": "56800",
+  "dept": "56",
+  "start": "2027-05-22",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   56,
+   25.8,
+   14.9,
+   8.1,
+   4
+  ],
+  "url": "https://nextrun.fr/events/trail-du-lac",
+  "registrationUrl": "https://nextrun.fr/events/trail-du-lac",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Passagère",
+  "city": "Saint-Malo",
+  "postcode": "35400",
+  "dept": "35",
+  "start": "2027-05-23",
+  "activities": [
+   "Trail",
+   "Course à pied"
+  ],
+  "distances": [
+   25,
+   14,
+   8
+  ],
+  "url": "https://nextrun.fr/events/la-passagere",
+  "registrationUrl": "https://nextrun.fr/events/la-passagere",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Speed Lohéacienne",
+  "city": "Lohéac",
+  "postcode": "35550",
+  "dept": "35",
+  "start": "2027-06-25",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   10
+  ],
+  "url": "https://nextrun.fr/events/la-speed-loheacienne",
+  "registrationUrl": "https://nextrun.fr/events/la-speed-loheacienne",
+  "verifiedAt": "2026-12-04"
+ }
+]

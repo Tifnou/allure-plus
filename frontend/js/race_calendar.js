@@ -139,7 +139,7 @@ function rcList(results) {
       <span class="rcal-date"><span class="rcal-day">${r.dateApprox ? '?' : d.getDate()}</span><span class="rcal-mon">${rcEsc(d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', ''))}</span></span>
       <span class="rcal-main">
         <span class="rcal-name">${rcEsc(r.name)}</span>
-        <span class="rcal-where">${rcEsc(r.city)}${r.dept ? ` (${rcEsc(r.dept)})` : ''}${r.region ? ' · ' + rcEsc(r.region) : ''}${r.dateApprox ? ' · <em>date à confirmer</em>' : ''}${away != null ? ` · <strong>à ${away} km</strong>` : ''}</span>
+        <span class="rcal-where">${rcEsc(r.city)}${r.dept ? ` (${rcEsc(r.dept)})` : ''}${r.region ? ' · ' + rcEsc(r.region) : ''}${r.dateApprox ? ' · <em>date à confirmer</em>' : (r.unconfirmed ? ' · <em>à confirmer</em>' : '')}${away != null ? ` · <strong>à ${away} km</strong>` : ''}</span>
         ${r.source === 'trailhorizon' && r.url ? `<span class="rcal-credit">${rcCredit(r)}</span>` : ''}
       </span>
       <span class="rcal-tags">${r.activities.slice(0, 2).map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join('')}${dist.length ? `<span class="rcal-dist">${rcEsc(dist.slice(0, 4).join(' · '))}${dist.length > 4 ? ' …' : ''}</span>` : ''}${extra ? `<span class="rcal-extra">${rcEsc(extra)}</span>` : ''}</span>
@@ -297,7 +297,7 @@ function rcOpenModal(id) {
       ${th ? btn(r.registrationUrl, 'Inscription ↗', true) + btn(r.siteUrl, 'Site de la course ↗', !r.registrationUrl) : r.source === 'curated' ? btn(r.registrationUrl, 'Inscription ↗', true) + btn(r.url, 'Site de la course ↗', !r.registrationUrl) : (r.registrationUrl || r.siteUrl) ? btn(r.registrationUrl, 'Inscription / infos de la course ↗', true) + btn(r.siteUrl, 'Site de l’organisateur ↗', !r.registrationUrl) : btn(r.url, 'Fiche Localrun ↗', true)}
       ${btn(mapUrl, 'Agrandir la carte ↗')}
     </div>
-    <p class="rcal-m-note">${th ? `${rcCredit(r)}${r.verifiedAt ? ' · vérifié le ' + new Date(r.verifiedAt + 'T00:00:00').toLocaleDateString('fr-FR') : ''}. Informations à confirmer sur le site de la course.` : (r.source === 'curated' ? `Course relevée par Allure+ sur le site de l’organisateur${r.verifiedAt ? ', vérifiée le ' + new Date(r.verifiedAt + 'T00:00:00').toLocaleDateString('fr-FR') : ''}. Dates, distances et tarifs sont à confirmer sur le site de la course.` : 'Course listée par Localrun.fr : dénivelé, tarifs et inscriptions sont à consulter sur le site de la course.')}</p>
+    <p class="rcal-m-note">${th ? `${rcCredit(r)}${r.verifiedAt ? ' · vérifié le ' + new Date(r.verifiedAt + 'T00:00:00').toLocaleDateString('fr-FR') : ''}. Informations à confirmer sur le site de la course.` : (r.source === 'curated' ? `Course relevée par Allure+ ${r.unconfirmed ? 'sur une fiche d’inscription (date et distances à confirmer sur le site de l’organisateur)' : 'sur le site de l’organisateur'}${r.verifiedAt ? ', vérifiée le ' + new Date(r.verifiedAt + 'T00:00:00').toLocaleDateString('fr-FR') : ''}. Dates, distances et tarifs sont à confirmer sur le site de la course.` : 'Course listée par Localrun.fr : dénivelé, tarifs et inscriptions sont à consulter sur le site de la course.')}</p>
   </div>`;
   document.body.appendChild(bd);
   let map = null;

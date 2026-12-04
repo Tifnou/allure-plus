@@ -1,0 +1,1003 @@
+[
+ {
+  "name": "La Médievale",
+  "city": "Estrées-lès-Crécy",
+  "postcode": "80150",
+  "dept": "80",
+  "start": "2026-12-05",
+  "activities": [
+   "Course à pied",
+   "Trail"
+  ],
+  "distances": [
+   8.5,
+   10.5,
+   15
+  ],
+  "url": "https://la-medievale.adeorun.com/",
+  "registrationUrl": "https://la-medievale.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Cross de Saint-Nicolas",
+  "city": "Wimille",
+  "postcode": "62126",
+  "dept": "62",
+  "start": "2026-12-06",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   0.6,
+   2.4,
+   4.8,
+   7.2
+  ],
+  "url": "https://le-cross-de-saint-nicolas.adeorun.com/",
+  "registrationUrl": "https://le-cross-de-saint-nicolas.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les foulées du Père Noël",
+  "city": "Dunkerque",
+  "postcode": "59140",
+  "dept": "59",
+  "start": "2026-12-06",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   1,
+   2,
+   5,
+   10
+  ],
+  "url": "https://fouleesduperenoel.adeorun.com/",
+  "registrationUrl": "https://fouleesduperenoel.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Téléthon Ville de Compiègne",
+  "city": "Compiègne",
+  "postcode": "60200",
+  "dept": "60",
+  "start": "2026-12-06",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   5,
+   7,
+   10
+  ],
+  "url": "https://telethon-ville-de-compiegne.adeorun.com/",
+  "registrationUrl": "https://telethon-ville-de-compiegne.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Urban Trail de la Saint-Nicolas (UTSN)",
+  "city": "Cambrai",
+  "postcode": "59400",
+  "dept": "59",
+  "start": "2026-12-06",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   1,
+   7,
+   12
+  ],
+  "url": "https://urban-trail-de-la-saint-nicolas.adeorun.com/",
+  "registrationUrl": "https://urban-trail-de-la-saint-nicolas.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Cantilienne",
+  "city": "Chantilly",
+  "postcode": "60500",
+  "dept": "60",
+  "start": "2026-12-12",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   5.5
+  ],
+  "url": "https://la-cantilienne.adeorun.com/",
+  "registrationUrl": "https://la-cantilienne.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Orrynight",
+  "city": "Orry-la-Ville",
+  "postcode": "60560",
+  "dept": "60",
+  "start": "2026-12-12",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   0.8,
+   5,
+   10
+  ],
+  "url": "https://orrynight.adeorun.com/",
+  "registrationUrl": "https://orrynight.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail nocturne de Noël",
+  "city": "Bonningues-lès-Calais",
+  "postcode": "62340",
+  "dept": "62",
+  "start": "2026-12-12",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   1.5,
+   2.6,
+   8,
+   16
+  ],
+  "url": "https://trail-nocturne-de-noel.adeorun.com/",
+  "registrationUrl": "https://trail-nocturne-de-noel.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Corrida de Tillé",
+  "city": "Tillé",
+  "postcode": "60000",
+  "dept": "60",
+  "start": "2026-12-13",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   0.4,
+   1,
+   2,
+   3,
+   5,
+   10
+  ],
+  "url": "https://corrida-de-tille.adeorun.com/",
+  "registrationUrl": "https://corrida-de-tille.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Course ou Marche des Pères Noël",
+  "city": "Compiègne",
+  "postcode": "60200",
+  "dept": "60",
+  "start": "2026-12-13",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   5
+  ],
+  "url": "https://course-ou-marche-des-peres-noel.adeorun.com/",
+  "registrationUrl": "https://course-ou-marche-des-peres-noel.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Corrida de Ham",
+  "city": "Ham",
+  "postcode": "80400",
+  "dept": "80",
+  "start": "2026-12-18",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   1,
+   1.6,
+   5
+  ],
+  "url": "https://corrida-de-ham.adeorun.com/",
+  "registrationUrl": "https://corrida-de-ham.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La 1418 Noctrail",
+  "city": "Noyon",
+  "postcode": "60400",
+  "dept": "60",
+  "start": "2026-12-19",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   16,
+   24
+  ],
+  "url": "https://la-1418-noctrail-2026.adeorun.com/",
+  "registrationUrl": "https://la-1418-noctrail-2026.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Vérotière",
+  "city": "Berck",
+  "postcode": "62600",
+  "dept": "62",
+  "start": "2026-12-19",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   10
+  ],
+  "url": "https://la-verotiere.adeorun.com/",
+  "registrationUrl": "https://la-verotiere.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Corrida de la Saint-Sylvestre",
+  "city": "Frévent",
+  "postcode": "62270",
+  "dept": "62",
+  "start": "2026-12-31",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   0.5,
+   1,
+   2.5,
+   5,
+   10
+  ],
+  "url": "https://corrida-de-la-st-sylvestre.adeorun.com/",
+  "registrationUrl": "https://corrida-de-la-st-sylvestre.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Cross Detox",
+  "city": "Le Portel",
+  "postcode": "62480",
+  "dept": "62",
+  "start": "2027-01-09",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   1,
+   1.5,
+   3,
+   5,
+   10
+  ],
+  "url": "https://cross-detox.adeorun.com/",
+  "registrationUrl": "https://cross-detox.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Le 13 de Blaincourt",
+  "city": "Blaincourt-lès-Précy",
+  "postcode": "60460",
+  "dept": "60",
+  "start": "2027-01-09",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   7,
+   13
+  ],
+  "url": "https://le-13-de-blaincourt.adeorun.com/",
+  "registrationUrl": "https://le-13-de-blaincourt.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Cross de l'Épiphanie",
+  "city": "Colembert",
+  "postcode": "62142",
+  "dept": "62",
+  "start": "2027-01-10",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   0.7,
+   1.5,
+   2.5,
+   5.5,
+   8
+  ],
+  "url": "https://cross-de-lepiphanie.adeorun.com/",
+  "registrationUrl": "https://cross-de-lepiphanie.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail du Château de Pierrefonds",
+  "city": "Pierrefonds",
+  "postcode": "60350",
+  "dept": "60",
+  "start": "2027-01-24",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   13,
+   27
+  ],
+  "url": "https://trail-pierrefonds.adeorun.com/",
+  "registrationUrl": "https://trail-pierrefonds.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des lucioles",
+  "city": "Aizy-Jouy",
+  "postcode": "02370",
+  "dept": "02",
+  "start": "2027-01-30",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10
+  ],
+  "url": "https://trail-des-lucioles.adeorun.com/",
+  "registrationUrl": "https://trail-des-lucioles.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Nuit du Clermontrail",
+  "city": "Clermont",
+  "postcode": "60600",
+  "dept": "60",
+  "start": "2027-02-06",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   20
+  ],
+  "url": "https://clermontrail.adeorun.com/",
+  "registrationUrl": "https://clermontrail.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "6 Miles de Pont-de-Briques",
+  "city": "Saint-Étienne-au-Mont",
+  "postcode": "62360",
+  "dept": "62",
+  "start": "2027-02-07",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   0.8,
+   1.5,
+   3,
+   10
+  ],
+  "url": "https://6-miles-de-pont-de-briques.adeorun.com/",
+  "registrationUrl": "https://6-miles-de-pont-de-briques.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Valentine",
+  "city": "Compiègne",
+  "postcode": "60200",
+  "dept": "60",
+  "start": "2027-02-14",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   5,
+   10
+  ],
+  "url": "https://la-valentine.adeorun.com/",
+  "registrationUrl": "https://la-valentine.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les Foulées en boucle",
+  "city": "Pontpoint",
+  "postcode": "60700",
+  "dept": "60",
+  "start": "2027-02-20",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   5.5
+  ],
+  "url": "https://fouleesenboucle.adeorun.com/",
+  "registrationUrl": "https://fouleesenboucle.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Course des Deux Vallées",
+  "city": "Le Plessis-Brion",
+  "postcode": "60150",
+  "dept": "60",
+  "start": "2027-02-21",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   0.15,
+   0.3,
+   0.7,
+   8
+  ],
+  "url": "https://course-des-deux-vallees.adeorun.com/",
+  "registrationUrl": "https://course-des-deux-vallees.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail du Blanc Pignon",
+  "city": "La Calotterie",
+  "postcode": "62170",
+  "dept": "62",
+  "start": "2027-02-21",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   15,
+   30
+  ],
+  "url": "https://trail-du-blanc-pignon2027.adeorun.com/",
+  "registrationUrl": "https://trail-du-blanc-pignon2027.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "10 km de Morcourt",
+  "city": "Morcourt",
+  "postcode": "02100",
+  "dept": "02",
+  "start": "2027-02-28",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   1,
+   2.2,
+   5,
+   10
+  ],
+  "url": "https://10-km-de-morcourt.adeorun.com/",
+  "registrationUrl": "https://10-km-de-morcourt.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des Gladiateurs",
+  "city": "Clairoix",
+  "postcode": "60200",
+  "dept": "60",
+  "start": "2027-03-06",
+  "end": "2027-03-07",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   20
+  ],
+  "url": "https://trail-des-gladiateurs.adeorun.com/",
+  "registrationUrl": "https://trail-des-gladiateurs.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les Foulées Guinoises",
+  "city": "Guînes",
+  "postcode": "62340",
+  "dept": "62",
+  "start": "2027-03-07",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   0.4,
+   0.8,
+   1.55,
+   2.35,
+   5,
+   10
+  ],
+  "url": "https://les-foulees-guinoises.adeorun.com/",
+  "registrationUrl": "https://les-foulees-guinoises.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les Foulées Nocturnes de la St-Patrick",
+  "city": "Clairmarais",
+  "postcode": "62500",
+  "dept": "62",
+  "start": "2027-03-13",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   6,
+   12,
+   21
+  ],
+  "url": "https://lesfouleesnocturnes.adeorun.com/",
+  "registrationUrl": "https://lesfouleesnocturnes.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Foulées du Stadium",
+  "city": "Grande-Synthe",
+  "postcode": "59760",
+  "dept": "59",
+  "start": "2027-03-14",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   1.3,
+   2.5,
+   5,
+   10
+  ],
+  "url": "https://foulees-du-stadium.adeorun.com/",
+  "registrationUrl": "https://foulees-du-stadium.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Jaux-viale",
+  "city": "Jaux",
+  "postcode": "60880",
+  "dept": "60",
+  "start": "2027-03-14",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   0.4,
+   0.8,
+   2,
+   5,
+   9
+  ],
+  "url": "https://jaux-viale.adeorun.com/",
+  "registrationUrl": "https://jaux-viale.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail Les Foulées Incendiaires",
+  "city": "Hucqueliers",
+  "postcode": "62650",
+  "dept": "62",
+  "start": "2027-03-14",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   6,
+   13,
+   18
+  ],
+  "url": "https://trail-les-foulees-incendiaires.adeorun.com/",
+  "registrationUrl": "https://trail-les-foulees-incendiaires.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des Culottes Courtes",
+  "city": "Montcavrel",
+  "postcode": "62170",
+  "dept": "62",
+  "start": "2027-03-20",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   2.5,
+   8.5,
+   18.5,
+   28.5
+  ],
+  "url": "https://trail-des-culottes-courtes.adeorun.com/",
+  "registrationUrl": "https://trail-des-culottes-courtes.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Marathon Calais XXL",
+  "city": "Calais",
+  "postcode": "62100",
+  "dept": "62",
+  "start": "2027-03-21",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   10,
+   21.1,
+   42.2
+  ],
+  "url": "https://marathon-calais-xxl.adeorun.com/",
+  "registrationUrl": "https://marathon-calais-xxl.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des Aigles",
+  "city": "Gouvieux",
+  "postcode": "60270",
+  "dept": "60",
+  "start": "2027-03-21",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   9,
+   15
+  ],
+  "url": "https://trail-des-aigles.adeorun.com/",
+  "registrationUrl": "https://trail-des-aigles.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail Évasion en Pays de Lumbres",
+  "city": "Seninghem",
+  "postcode": "62380",
+  "dept": "62",
+  "start": "2027-03-21",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   4,
+   10,
+   15,
+   23,
+   34
+  ],
+  "url": "https://trail-evasion-de-seninghem.adeorun.com/",
+  "registrationUrl": "https://trail-evasion-de-seninghem.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La F-Day Run",
+  "city": "Saint-Martin-Boulogne",
+  "postcode": "62280",
+  "dept": "62",
+  "start": "2027-03-27",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   0.4,
+   0.8,
+   1.2,
+   2.4,
+   5,
+   9
+  ],
+  "url": "https://la-fday-run.adeorun.com/",
+  "registrationUrl": "https://la-fday-run.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les Foulées Impériales",
+  "city": "Compiègne",
+  "postcode": "60200",
+  "dept": "60",
+  "start": "2027-03-28",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   10
+  ],
+  "url": "https://foulees-imperiales.adeorun.com/",
+  "registrationUrl": "https://foulees-imperiales.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Soli'Trail Picard",
+  "city": "Pontpoint",
+  "postcode": "60700",
+  "dept": "60",
+  "start": "2027-04-03",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   7,
+   13,
+   21
+  ],
+  "url": "https://solitrailpicard.adeorun.com/",
+  "registrationUrl": "https://solitrailpicard.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des Epeutnaerts",
+  "city": "Moringhem",
+  "postcode": "62910",
+  "dept": "62",
+  "start": "2027-04-03",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   11.4,
+   20.8
+  ],
+  "url": "https://trail-des-epeutnaerts.adeorun.com/",
+  "registrationUrl": "https://trail-des-epeutnaerts.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail de la Vallée de la Course",
+  "city": "Bezinghem",
+  "postcode": "62650",
+  "dept": "62",
+  "start": "2027-04-04",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   5,
+   12,
+   25
+  ],
+  "url": "https://trail-de-bezinghem.adeorun.com/",
+  "registrationUrl": "https://trail-de-bezinghem.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "La Flines Équipe",
+  "city": "Flines-lez-Raches",
+  "postcode": "59148",
+  "dept": "59",
+  "start": "2027-04-04",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   5,
+   10,
+   21.1
+  ],
+  "url": "https://la-flines-equipe.adeorun.com/",
+  "registrationUrl": "https://la-flines-equipe.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Semi-Marathon du Carnaval",
+  "city": "Dunkerque",
+  "postcode": "59140",
+  "dept": "59",
+  "start": "2027-04-04",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   0.7,
+   2.7,
+   10,
+   21.1
+  ],
+  "url": "https://semi-marathon-du-carnaval.adeorun.com/",
+  "registrationUrl": "https://semi-marathon-du-carnaval.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail de la Ligne Rouge",
+  "city": "Thiescourt",
+  "postcode": "60310",
+  "dept": "60",
+  "start": "2027-04-11",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   21,
+   43,
+   101
+  ],
+  "url": "https://trail-ligne-rouge.adeorun.com/",
+  "registrationUrl": "https://trail-ligne-rouge.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail de l'Ail Fumé",
+  "city": "Arleux",
+  "postcode": "59151",
+  "dept": "59",
+  "start": "2027-04-11",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   8,
+   13,
+   23
+  ],
+  "url": "https://trail-de-lail-fume.adeorun.com/",
+  "registrationUrl": "https://trail-de-lail-fume.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "L'appel de la Forêt",
+  "city": "Vieux-Moulin",
+  "postcode": "60350",
+  "dept": "60",
+  "start": "2027-04-25",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   25
+  ],
+  "url": "https://lappel-de-la-foret.adeorun.com/",
+  "registrationUrl": "https://lappel-de-la-foret.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail de la Cité des Pêcheurs",
+  "city": "Étaples",
+  "postcode": "62630",
+  "dept": "62",
+  "start": "2027-05-01",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   8,
+   16
+  ],
+  "url": "https://trail-de-la-cite-des-pecheurs.adeorun.com/",
+  "registrationUrl": "https://trail-de-la-cite-des-pecheurs.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des 2 Monts",
+  "city": "Fleurines",
+  "postcode": "60700",
+  "dept": "60",
+  "start": "2027-05-02",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   11,
+   22,
+   30
+  ],
+  "url": "https://trail-des-2-monts.adeorun.com/",
+  "registrationUrl": "https://trail-des-2-monts.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des Pyramides Noires",
+  "city": "Oignies",
+  "postcode": "62590",
+  "dept": "62",
+  "start": "2027-05-14",
+  "end": "2027-05-15",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   23,
+   46,
+   60,
+   90,
+   125
+  ],
+  "url": "https://trail-des-pyramides-noires.adeorun.com/",
+  "registrationUrl": "https://trail-des-pyramides-noires.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "The Forest Clock on Fire",
+  "city": "Hesdin-l'Abbé",
+  "postcode": "62360",
+  "dept": "62",
+  "start": "2027-05-15",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   26,
+   58.5,
+   117
+  ],
+  "url": "https://the-forest-clock-on-fire.adeorun.com/",
+  "registrationUrl": "https://the-forest-clock-on-fire.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Le Trail des Tortues",
+  "city": "Saint-Just-en-Chaussée",
+  "postcode": "60130",
+  "dept": "60",
+  "start": "2027-05-23",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   15
+  ],
+  "url": "https://trail-des-tortues.adeorun.com/",
+  "registrationUrl": "https://trail-des-tortues.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des Bières Sacrées",
+  "city": "Larbroye",
+  "postcode": "60400",
+  "dept": "60",
+  "start": "2027-05-30",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   15
+  ],
+  "url": "https://trail-des-bieres-sacrees.adeorun.com/",
+  "registrationUrl": "https://trail-des-bieres-sacrees.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail du Château de Verneuil",
+  "city": "Verneuil-en-Halatte",
+  "postcode": "60550",
+  "dept": "60",
+  "start": "2027-05-30",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   5,
+   10,
+   17,
+   30
+  ],
+  "url": "https://trail-du-chateau-verneuil.adeorun.com/",
+  "registrationUrl": "https://trail-du-chateau-verneuil.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Bainc'Trail",
+  "city": "Baincthun",
+  "postcode": "62360",
+  "dept": "62",
+  "start": "2027-06-05",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   20,
+   31
+  ],
+  "url": "https://bainctrail.adeorun.com/",
+  "registrationUrl": "https://bainctrail.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Arc Ekiden 60",
+  "city": "Venette",
+  "postcode": "60280",
+  "dept": "60",
+  "start": "2027-06-20",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   42.2
+  ],
+  "url": "https://arc-ekiden-60.adeorun.com/",
+  "registrationUrl": "https://arc-ekiden-60.adeorun.com/",
+  "verifiedAt": "2026-12-04"
+ }
+]

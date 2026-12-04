@@ -1,0 +1,545 @@
+[
+ {
+  "name": "Raidnight 41",
+  "city": "La Ville-aux-Clercs",
+  "postcode": "41160",
+  "dept": "41",
+  "start": "2027-01-23",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   24.5,
+   41
+  ],
+  "url": "https://raidnight41.fr/",
+  "registrationUrl": "https://www.protiming.fr/runnings/register/8414/24485",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "10 km de Bourges",
+  "city": "Bourges",
+  "postcode": "18000",
+  "dept": "18",
+  "start": "2027-01",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   1.2,
+   5,
+   10
+  ],
+  "url": "https://www.finishers.com/course/10-kms-de-bourges",
+  "registrationUrl": "https://www.marathons.com/fr/events/10-kms-de-bourges_j8JkD",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail Sud Touraine",
+  "city": "Barrou",
+  "postcode": "37350",
+  "dept": "37",
+  "start": "2027-03-06",
+  "activities": [
+   "Trail",
+   "Marche nordique"
+  ],
+  "distances": [
+   11,
+   12,
+   23,
+   51
+  ],
+  "url": "https://trailsudtouraine.fr/wordpress/",
+  "registrationUrl": "https://trailsudtouraine.fr/wordpress/inscriptions-trail-sud-touraine/",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des Vignes de Vernou-sur-Brenne",
+  "city": "Vernou-sur-Brenne",
+  "postcode": "37210",
+  "dept": "37",
+  "start": "2027-03",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   9,
+   18
+  ],
+  "url": "https://finishers.com/course/trail-des-vignes-vernou-sur-brenne",
+  "registrationUrl": "https://www.mytrails.com/fr/events/trail-des-vignes-vernou-sur-brenne_4Wq7k",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les Foulées de la Voie Verte",
+  "city": "Argenton-sur-Creuse",
+  "postcode": "36200",
+  "dept": "36",
+  "start": "2027-03",
+  "activities": [
+   "Course à pied",
+   "Trail"
+  ],
+  "distances": [
+   6,
+   12,
+   26
+  ],
+  "url": "https://www.finishers.com/fr/course/les-foulees-de-la-voie-verte-2",
+  "registrationUrl": "https://www.mytrails.com/fr/events/les-foulees-de-la-voie-verte_uCbGw",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Semi-Marathon de Montargis",
+  "city": "Montargis",
+  "postcode": "45200",
+  "dept": "45",
+  "start": "2027-03",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   5,
+   21.0975
+  ],
+  "url": "https://finishers.com/course/semi-marathon-de-montargis",
+  "registrationUrl": "https://www.marathons.com/fr/events/semi-marathon-de-montargis_LVT87",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Entre Loire et Châteaux",
+  "city": "La Chaussée-Saint-Victor",
+  "postcode": "41260",
+  "dept": "41",
+  "start": "2027-03",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   10,
+   21.0975
+  ],
+  "url": "https://www.finishers.com/course/entre-loire-et-chateaux",
+  "registrationUrl": "https://www.marathons.com/fr/events/entre-loire-et-chateaux_3FZK9",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Urban Trail de Tours",
+  "city": "Tours",
+  "postcode": "37000",
+  "dept": "37",
+  "start": "2027-03-14",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   9,
+   15,
+   19
+  ],
+  "url": "https://urbantrailtours.com/",
+  "registrationUrl": "https://www.finishers.com/fr/course/urban-trail-de-tours",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Semi-Marathon de Chartres",
+  "city": "Chartres",
+  "postcode": "28000",
+  "dept": "28",
+  "start": "2027-03",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   5,
+   10,
+   21.0975
+  ],
+  "url": "https://www.semi-marathon-de-chartres.fr",
+  "registrationUrl": "https://www.marathons.com/fr/events/semi-marathon-de-chartres_237cU",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail entre Chien et Loup",
+  "city": "Droue-sur-Drouette",
+  "postcode": "28230",
+  "dept": "28",
+  "start": "2027-03",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   16,
+   26
+  ],
+  "url": "https://sites.google.com/view/entrechienetloup/accueil",
+  "registrationUrl": "https://www.mytrails.com/da/events/trail-mellem-hund-og-ulv_C9tU8",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail du Golf",
+  "city": "Bourges",
+  "postcode": "18000",
+  "dept": "18",
+  "start": "2027-03",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   8,
+   16
+  ],
+  "url": "https://bourges-triathlon.onlinetri.com/",
+  "registrationUrl": "https://www.mytrails.com/fr/events/trail-du-golf_tkEFH",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "AME Minuit Trail",
+  "city": "Amilly",
+  "postcode": "45200",
+  "dept": "45",
+  "start": "2027-03",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   10,
+   15,
+   25
+  ],
+  "url": "https://running.avenir-numerique.fr/",
+  "registrationUrl": "https://www.mytrails.com/fr/events/ame-minuit-trail_ZuL6T",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Bouzanne Trail",
+  "city": "Aigurande",
+  "postcode": "36140",
+  "dept": "36",
+  "start": "2027-03",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   5,
+   9,
+   18
+  ],
+  "url": "https://www.finishers.com/en/event/the-bouzanne-trail",
+  "registrationUrl": "https://www.mytrails.com/en/events/the-bouzanne-trail_2r3tW",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Marathon de Cheverny et Trail du Pays des Châteaux",
+  "city": "Cheverny",
+  "postcode": "41700",
+  "dept": "41",
+  "start": "2027-04-03",
+  "end": "2027-04-04",
+  "activities": [
+   "Course à pied",
+   "Trail"
+  ],
+  "distances": [
+   10,
+   14,
+   21.0975,
+   42.195,
+   63
+  ],
+  "url": "https://marathontrailpaysdeschateaux.com/",
+  "registrationUrl": "https://www.protiming.fr/runnings/detail/8460",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Marathon de Chinon",
+  "city": "Chinon",
+  "postcode": "37500",
+  "dept": "37",
+  "start": "2027-04-04",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   10,
+   21.0975,
+   42.195
+  ],
+  "url": "https://www.marathondechinon.fr/",
+  "registrationUrl": "https://www.klikego.com/inscription/marathon-de-chinon-2027/running-course-a-pied/1660098263645-6",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des Vallées Vertes",
+  "city": "Saint-Outrille",
+  "postcode": "18310",
+  "dept": "18",
+  "start": "2027-04-11",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   8.5,
+   16,
+   23
+  ],
+  "url": "https://sites.google.com/view/trail-des-vallees-vertes/",
+  "registrationUrl": "https://www.mytrails.com/en/events/trail-des-vallees-vertes_v8QUU",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les Foulées d'Orléans",
+  "city": "Orléans",
+  "postcode": "45000",
+  "dept": "45",
+  "start": "2027-04",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   5,
+   10,
+   21.0975
+  ],
+  "url": "https://www.les-foulees-orleans.fr/",
+  "registrationUrl": "https://www.marathons.com/fr/events/foulees-dorleans_GF6JC",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Chartres en Lumière (Trail in Chartres)",
+  "city": "Chartres",
+  "postcode": "28000",
+  "dept": "28",
+  "start": "2027-04",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   4,
+   10
+  ],
+  "url": "https://www.chartresenlumieres.com/fr/trail-in-chartres-en-lumieres",
+  "registrationUrl": "https://www.marathons.com/fr/events/chartres-en-lumiere_MDkzg",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail de Sainte-Maure",
+  "city": "Sainte-Maure-de-Touraine",
+  "postcode": "37800",
+  "dept": "37",
+  "start": "2027-04",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   6.6,
+   12,
+   21
+  ],
+  "url": "https://smac-sainte-maure.clubeo.com/",
+  "registrationUrl": "https://www.mytrails.com/fr/events/trail-de-sainte-maure_qF2Tc",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Chati'Trail",
+  "city": "Châtillon-sur-Loire",
+  "postcode": "45360",
+  "dept": "45",
+  "start": "2027-04",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   8,
+   15,
+   23
+  ],
+  "url": "https://www.finishers.com/da/e/chati-trail",
+  "registrationUrl": "https://www.mytrails.com/da/events/chati-trail_cmMgB",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail de Château-Renard",
+  "city": "Château-Renard",
+  "postcode": "45220",
+  "dept": "45",
+  "start": "2027-05-01",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   9,
+   17,
+   32
+  ],
+  "url": "https://samruntrail.wixsite.com/club",
+  "registrationUrl": "https://www.mytrails.com/fr/events/trail-de-chateau-renard_2tckN",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Foulées de Nogent-le-Phaye",
+  "city": "Nogent-le-Phaye",
+  "postcode": "28630",
+  "dept": "28",
+  "start": "2027-05",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   3,
+   7
+  ],
+  "url": "https://www.finishers.com/da/e/foulees-de-nogent-le-phaye",
+  "registrationUrl": "https://www.mytrails.com/da/events/foulees-de-nogent-le-phaye_CJWtj",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les Foulées de la Forêt",
+  "city": "Le Poinçonnet",
+  "postcode": "36330",
+  "dept": "36",
+  "start": "2027-05",
+  "activities": [
+   "Course à pied",
+   "Trail"
+  ],
+  "distances": [
+   5,
+   13,
+   23
+  ],
+  "url": "https://usprunningtrail36.wixsite.com/usp-running-trail",
+  "registrationUrl": "https://www.mytrails.com/fr/events/les-foulees-de-la-foret_tPGWy",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les Boucles des Bouchures",
+  "city": "Prissac",
+  "postcode": "36370",
+  "dept": "36",
+  "start": "2027-05",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   7,
+   15,
+   26
+  ],
+  "url": "https://contactcdr36.wixsite.com/cdr36/copie-de-run-bouillasse",
+  "registrationUrl": "https://www.mytrails.com/en/events/the-bouchures-loops_Hwm6v",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail des Châteaux de Saint-Cyr",
+  "city": "Saint-Cyr-en-Val",
+  "postcode": "45590",
+  "dept": "45",
+  "start": "2027-05",
+  "activities": [
+   "Trail",
+   "Marche nordique"
+  ],
+  "distances": [
+   8,
+   16,
+   23
+  ],
+  "url": "https://trail-saint-cyr-en-val.fr/",
+  "registrationUrl": "https://www.mytrails.com/fr/events/trail-des-chateaux-de-saint-cyr-en-val_yv6hh",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Macadam Blésois",
+  "city": "Blois",
+  "postcode": "41000",
+  "dept": "41",
+  "start": "2027-06",
+  "activities": [
+   "Course à pied",
+   "Trail"
+  ],
+  "distances": [
+   7,
+   12
+  ],
+  "url": "https://www.blois.fr/attractive/festive/macadam",
+  "registrationUrl": "https://www.mytrails.com/fr/events/macadam-blesois_hARtz",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les Traces du Loiret",
+  "city": "Saint-Pryvé-Saint-Mesmin",
+  "postcode": "45750",
+  "dept": "45",
+  "start": "2027-06",
+  "activities": [
+   "Course à pied",
+   "Trail"
+  ],
+  "distances": [
+   5,
+   10,
+   21
+  ],
+  "url": "https://www.usmolivet-athletisme.com/",
+  "registrationUrl": "https://www.mytrails.com/fr/events/les-traces-du-loiret_Q97mG",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail de Sancerre",
+  "city": "Sancerre",
+  "postcode": "18300",
+  "dept": "18",
+  "start": "2027-06",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   8,
+   15,
+   35,
+   90
+  ],
+  "url": "https://www.trail-de-sancerre.com/",
+  "registrationUrl": "https://www.mytrails.com/fr/events/trail-de-sancerre_AZkzw",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Trail de l'Oratoire",
+  "city": "Vendôme",
+  "postcode": "41100",
+  "dept": "41",
+  "start": "2027-06",
+  "activities": [
+   "Trail"
+  ],
+  "distances": [
+   9,
+   18,
+   21
+  ],
+  "url": "https://traildeloratoire.wixsite.com/trail",
+  "registrationUrl": "https://www.mytrails.com/da/events/trail-de-l-oratoire_kgbpV",
+  "verifiedAt": "2026-12-04"
+ },
+ {
+  "name": "Les Foulées de la Cathédrale",
+  "city": "Chartres",
+  "postcode": "28000",
+  "dept": "28",
+  "start": "2027-06",
+  "activities": [
+   "Course à pied"
+  ],
+  "distances": [
+   5,
+   9.8
+  ],
+  "url": "https://www.foulees-de-la-cathedrale.fr/",
+  "registrationUrl": "https://www.marathons.com/fr/events/les-foulees-de-la-cathedrale_2Q9NZ",
+  "verifiedAt": "2026-12-04"
+ }
+]

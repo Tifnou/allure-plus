@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Paris-Versailles",
+    "city": "Paris",
+    "postcode": "75007",
+    "dept": "75",
+    "start": "2027-09-26",
+    "activities": ["Course à pied"],
+    "distances": [16.2],
+    "url": "https://www.parisversailles.com",
+    "registrationUrl": "https://www.parisversailles.com/site/comment-sinscrire/",
+    "verifiedAt": "2026-12-04"
+  },
+  {
+    "name": "Harmonie Mutuelle 20 km de Paris",
+    "city": "Paris",
+    "postcode": "75016",
+    "dept": "75",
+    "start": "2027-10-10",
+    "activities": ["Course à pied"],
+    "distances": [20],
+    "url": "https://harmonie-mutuelle.20kmparis.com/",
+    "registrationUrl": null,
+    "verifiedAt": "2026-12-04"
+  }
+]

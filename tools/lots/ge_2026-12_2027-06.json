@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Corrida de Noël d'Illkirch-Graffenstaden",
+    "city": "Illkirch-Graffenstaden",
+    "postcode": "67400",
+    "dept": "67",
+    "start": "2026-12-13",
+    "activities": ["Course à pied"],
+    "distances": [5, 10],
+    "url": "https://www.illkirch.eu/corrida-de-noel/",
+    "registrationUrl": null,
+    "verifiedAt": "2026-12-04"
+  },
+  {
+    "name": "Éco trail de la Vingeanne",
+    "city": "Aprey",
+    "postcode": "52250",
+    "dept": "52",
+    "start": "2027-01-17",
+    "activities": ["Trail", "Course enfant"],
+    "distances": [7.5, 13.5, 25],
+    "url": "https://www.finishers.com/book/event/kmHHK",
+    "registrationUrl": "https://www.finishers.com/book/event/kmHHK",
+    "verifiedAt": "2026-12-04"
+  },
+  {
+    "name": "Trail Blanc des Vosges",
+    "city": "Saint-Maurice-sur-Moselle",
+    "postcode": "88560",
+    "dept": "88",
+    "start": "2027-01-31",
+    "activities": ["Trail"],
+    "distances": [18],
+    "url": "http://www.courirsurdeslegendes.fr/trail-blanc-vosges/",
+    "registrationUrl": null,
+    "verifiedAt": "2026-12-04"
+  },
+  {
+    "name": "Aymon Trail #13",
+    "city": "Bogny-sur-Meuse",
+    "postcode": "08120",
+    "dept": "08",
+    "start": "2027-02-13",
+    "end": "2027-02-14",
+    "activities": ["Trail", "Course enfant"],
+    "distances": [42.19, 33, 18, 12],
+    "url": "https://ledossard.com/inscription/index.php?id=3840",
+    "registrationUrl": "https://ledossard.com/inscription/index.php?id=3840",
+    "verifiedAt": "2026-12-04"
+  },
+  {
+    "name": "Semi-Marathon de Mulhouse",
+    "city": "Mulhouse",
+    "postcode": "68100",
+    "dept": "68",
+    "start": "2027-03-21",
+    "activities": ["Course à pied", "Course enfant"],
+    "distances": [21.1],
+    "url": "https://semimulhouse.fr",
+    "registrationUrl": "https://inscriptions.as2pic.org/semi-marathon-de-mulhouse",
+    "verifiedAt": "2026-12-04"
+  }
+]

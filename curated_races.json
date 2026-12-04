@@ -2,6 +2,88 @@
  "version": 1,
  "races": [
   {
+   "name": "Corrida d'Aix-les-Bains",
+   "city": "Aix-les-Bains",
+   "postcode": "73100",
+   "dept": "73",
+   "start": "2026-12",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    7.5
+   ],
+   "url": "https://athletiquesportaixois.fr",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.9035,
+   "lat": 45.6943
+  },
+  {
+   "name": "Trail de Noël Les Saisies",
+   "city": "Les Saisies",
+   "postcode": "73620",
+   "dept": "73",
+   "start": "2026-12",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    20
+   ],
+   "url": "https://www.lessaisies.com/offres/trail-de-noel-by-rossignol-les-saisies-fr-4028521/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.6042,
+   "lat": 45.766
+  },
+  {
+   "name": "Corrida du Laudon",
+   "city": "Saint-Jorioz",
+   "postcode": "74410",
+   "dept": "74",
+   "start": "2026-12-05",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    1,
+    5,
+    10
+   ],
+   "url": "https://www.corridadulaudon.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.1496,
+   "lat": 45.8247
+  },
+  {
+   "name": "La Médievale",
+   "city": "Estrées-lès-Crécy",
+   "postcode": "80150",
+   "dept": "80",
+   "start": "2026-12-05",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    8.5,
+    10.5,
+    15
+   ],
+   "url": "https://la-medievale.adeorun.com/",
+   "registrationUrl": "https://la-medievale.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.9308,
+   "lat": 50.2612
+  },
+  {
    "name": "La Ronde de Nuit",
    "city": "Vert-le-Petit",
    "postcode": "91710",
@@ -24,6 +106,49 @@
    "lat": 48.5508
   },
   {
+   "name": "Les Foulées du Roc",
+   "city": "Louvigné-du-Désert",
+   "postcode": "35420",
+   "dept": "35",
+   "start": "2026-12-05",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    9.5,
+    5.5,
+    5
+   ],
+   "url": "https://nextrun.fr/events/les-foulees-du-roc",
+   "registrationUrl": "https://nextrun.fr/events/les-foulees-du-roc",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.1251,
+   "lat": 48.4859
+  },
+  {
+   "name": "Trail entre Terre et Mer",
+   "city": "Saint-Coulomb",
+   "postcode": "35350",
+   "dept": "35",
+   "start": "2026-12-05",
+   "end": "2026-12-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    24.2,
+    14.3
+   ],
+   "url": "https://nextrun.fr/events/trail-entre-terre-et-mer",
+   "registrationUrl": "https://nextrun.fr/events/trail-entre-terre-et-mer",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.9236,
+   "lat": 48.6807
+  },
+  {
    "name": "Corrida de Thiais",
    "city": "Thiais",
    "postcode": "94320",
@@ -44,6 +169,91 @@
    "lat": 48.7605
   },
   {
+   "name": "Corrida pédestre de Chalon-sur-Saône",
+   "city": "Chalon-sur-Saône",
+   "postcode": "71100",
+   "dept": "71",
+   "start": "2026-12-06",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    5.4,
+    10
+   ],
+   "url": "https://www.courir-a-chalon.fr/fr/corridapedestredechalonsursaone.html",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.8509,
+   "lat": 46.7896
+  },
+  {
+   "name": "Cross de Saint-Nicolas",
+   "city": "Wimille",
+   "postcode": "62126",
+   "dept": "62",
+   "start": "2026-12-06",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    0.6,
+    2.4,
+    4.8,
+    7.2
+   ],
+   "url": "https://le-cross-de-saint-nicolas.adeorun.com/",
+   "registrationUrl": "https://le-cross-de-saint-nicolas.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.6442,
+   "lat": 50.7696
+  },
+  {
+   "name": "Les foulées du Père Noël",
+   "city": "Dunkerque",
+   "postcode": "59140",
+   "dept": "59",
+   "start": "2026-12-06",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    1,
+    2,
+    5,
+    10
+   ],
+   "url": "https://fouleesduperenoel.adeorun.com/",
+   "registrationUrl": "https://fouleesduperenoel.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.3431,
+   "lat": 51.0183
+  },
+  {
+   "name": "Relais du Muscle MyoNeurAlp (Téléthon)",
+   "city": "Bron",
+   "postcode": "69500",
+   "dept": "69",
+   "start": "2026-12-06",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    7,
+    14
+   ],
+   "url": "https://www.finishers.com/fr/course/le-relais-du-muscle-myoneuralp",
+   "registrationUrl": "https://www.finishers.com/book/event/DCLZq",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.9116,
+   "lat": 45.7355
+  },
+  {
    "name": "Saucony 10 km de la Tour Eiffel",
    "city": "Paris 7e",
    "postcode": "75007",
@@ -60,6 +270,27 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.347,
    "lat": 48.8589
+  },
+  {
+   "name": "Téléthon Ville de Compiègne",
+   "city": "Compiègne",
+   "postcode": "60200",
+   "dept": "60",
+   "start": "2026-12-06",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    7,
+    10
+   ],
+   "url": "https://telethon-ville-de-compiegne.adeorun.com/",
+   "registrationUrl": "https://telethon-ville-de-compiegne.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.8547,
+   "lat": 49.4006
   },
   {
    "name": "Trail des Arpents",
@@ -81,6 +312,128 @@
    "lat": 48.6824
   },
   {
+   "name": "Trail urbain Lannion",
+   "city": "Lannion",
+   "postcode": "22300",
+   "dept": "22",
+   "start": "2026-12-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    5
+   ],
+   "url": "https://nextrun.fr/events/trail-urbain-lannion-2026",
+   "registrationUrl": "https://nextrun.fr/events/trail-urbain-lannion-2026",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -3.4697,
+   "lat": 48.7454
+  },
+  {
+   "name": "Urban Trail de la Saint-Nicolas (UTSN)",
+   "city": "Cambrai",
+   "postcode": "59400",
+   "dept": "59",
+   "start": "2026-12-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    1,
+    7,
+    12
+   ],
+   "url": "https://urban-trail-de-la-saint-nicolas.adeorun.com/",
+   "registrationUrl": "https://urban-trail-de-la-saint-nicolas.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.2413,
+   "lat": 50.1722
+  },
+  {
+   "name": "Christmas Run Cavalaire",
+   "city": "Cavalaire-sur-Mer",
+   "postcode": "83240",
+   "dept": "83",
+   "start": "2026-12-12",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://christmasrun.fr",
+   "registrationUrl": "https://in.inscription-sport-up.com/christmas-run-2026",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.5215,
+   "lat": 43.1797
+  },
+  {
+   "name": "Corrida des Lampions",
+   "city": "Savigny-le-Sec",
+   "postcode": "21380",
+   "dept": "21",
+   "start": "2026-12-12",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    9,
+    2.27,
+    1
+   ],
+   "url": "https://www.finishers.com/fr/course/corrida-des-lampions",
+   "registrationUrl": "https://www.finishers.com/book/event/z9JLH",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.0401,
+   "lat": 47.4352
+  },
+  {
+   "name": "La Cantilienne",
+   "city": "Chantilly",
+   "postcode": "60500",
+   "dept": "60",
+   "start": "2026-12-12",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5.5
+   ],
+   "url": "https://la-cantilienne.adeorun.com/",
+   "registrationUrl": "https://la-cantilienne.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.4876,
+   "lat": 49.18
+  },
+  {
+   "name": "La Sale Caractère",
+   "city": "Josselin",
+   "postcode": "56120",
+   "dept": "56",
+   "start": "2026-12-12",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    13
+   ],
+   "url": "https://nextrun.fr/events/la-sale-caractere",
+   "registrationUrl": "https://nextrun.fr/events/la-sale-caractere",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.5517,
+   "lat": 47.9548
+  },
+  {
    "name": "Lumière & Vision - La Course",
    "city": "Paris 4e",
    "postcode": "75004",
@@ -97,6 +450,276 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.347,
    "lat": 48.8589
+  },
+  {
+   "name": "Orrynight",
+   "city": "Orry-la-Ville",
+   "postcode": "60560",
+   "dept": "60",
+   "start": "2026-12-12",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    0.8,
+    5,
+    10
+   ],
+   "url": "https://orrynight.adeorun.com/",
+   "registrationUrl": "https://orrynight.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.5087,
+   "lat": 49.1414
+  },
+  {
+   "name": "Trail du Minihic by Night",
+   "city": "Le Minihic-sur-Rance",
+   "postcode": "35870",
+   "dept": "35",
+   "start": "2026-12-12",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    12,
+    7.1,
+    5.7
+   ],
+   "url": "https://nextrun.fr/events/t-rance-minihic-by-night",
+   "registrationUrl": "https://nextrun.fr/events/t-rance-minihic-by-night",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.011,
+   "lat": 48.5737
+  },
+  {
+   "name": "Trail nocturne de Noël",
+   "city": "Bonningues-lès-Calais",
+   "postcode": "62340",
+   "dept": "62",
+   "start": "2026-12-12",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    1.5,
+    2.6,
+    8,
+    16
+   ],
+   "url": "https://trail-nocturne-de-noel.adeorun.com/",
+   "registrationUrl": "https://trail-nocturne-de-noel.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.7681,
+   "lat": 50.8947
+  },
+  {
+   "name": "5 & 10 km d'Héricourt",
+   "city": "Héricourt",
+   "postcode": "70400",
+   "dept": "70",
+   "start": "2026-12-13",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    10,
+    5,
+    3,
+    1
+   ],
+   "url": "https://www.sghathle.fr",
+   "registrationUrl": "https://www.finishers.com/book/event/B7RGQ",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.7594,
+   "lat": 47.5666
+  },
+  {
+   "name": "Corrida de Noël d'Illkirch-Graffenstaden",
+   "city": "Illkirch-Graffenstaden",
+   "postcode": "67400",
+   "dept": "67",
+   "start": "2026-12-13",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://www.illkirch.eu/corrida-de-noel/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": 7.7302,
+   "lat": 48.522
+  },
+  {
+   "name": "Corrida de Noël de Toulouse",
+   "city": "Toulouse",
+   "postcode": "31000",
+   "dept": "31",
+   "start": "2026-12-13",
+   "activities": [
+    "Course à pied",
+    "Marche nordique"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://corrida-de-noel-toulouse.fr",
+   "registrationUrl": "https://chrono-start.com/events/la-corrida-de-noel-de-toulouse/",
+   "verifiedAt": "2026-12-04",
+   "lon": 1.4328,
+   "lat": 43.6007
+  },
+  {
+   "name": "Corrida de Tillé",
+   "city": "Tillé",
+   "postcode": "60000",
+   "dept": "60",
+   "start": "2026-12-13",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    0.4,
+    1,
+    2,
+    3,
+    5,
+    10
+   ],
+   "url": "https://corrida-de-tille.adeorun.com/",
+   "registrationUrl": "https://corrida-de-tille.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.1204,
+   "lat": 49.4669
+  },
+  {
+   "name": "Course ou Marche des Pères Noël",
+   "city": "Compiègne",
+   "postcode": "60200",
+   "dept": "60",
+   "start": "2026-12-13",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5
+   ],
+   "url": "https://course-ou-marche-des-peres-noel.adeorun.com/",
+   "registrationUrl": "https://course-ou-marche-des-peres-noel.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.8547,
+   "lat": 49.4006
+  },
+  {
+   "name": "Spartan Morzine Winter Trail",
+   "city": "Morzine",
+   "postcode": "74110",
+   "dept": "74",
+   "start": "2026-12-13",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    21
+   ],
+   "url": "https://www.spartantrail.com/morzine-winter-trail/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.7432,
+   "lat": 46.172
+  },
+  {
+   "name": "Trail de Noël d'Ollioules",
+   "city": "Ollioules",
+   "postcode": "83190",
+   "dept": "83",
+   "start": "2026-12-13",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    17,
+    25,
+    33
+   ],
+   "url": "https://traildenoelollioules.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.8515,
+   "lat": 43.1385
+  },
+  {
+   "name": "Corrida de Ham",
+   "city": "Ham",
+   "postcode": "80400",
+   "dept": "80",
+   "start": "2026-12-18",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    1,
+    1.6,
+    5
+   ],
+   "url": "https://corrida-de-ham.adeorun.com/",
+   "registrationUrl": "https://corrida-de-ham.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.0699,
+   "lat": 49.7529
+  },
+  {
+   "name": "Corrida des Gaziers",
+   "city": "Chazelles-sur-Lyon",
+   "postcode": "42140",
+   "dept": "42",
+   "start": "2026-12-18",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    8
+   ],
+   "url": "https://gaziersdesmonts.fr",
+   "registrationUrl": "https://www.finishers.com/book/event/3tFev",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.3717,
+   "lat": 45.6293
+  },
+  {
+   "name": "Bandol Classic de Noël",
+   "city": "Bandol",
+   "postcode": "83150",
+   "dept": "83",
+   "start": "2026-12-19",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5.8,
+    11.6
+   ],
+   "url": "https://bandolclassic.fr",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.7488,
+   "lat": 43.147
   },
   {
    "name": "Corrida de Rambouillet",
@@ -117,6 +740,497 @@
    "lat": 48.6172
   },
   {
+   "name": "La 1418 Noctrail",
+   "city": "Noyon",
+   "postcode": "60400",
+   "dept": "60",
+   "start": "2026-12-19",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    16,
+    24
+   ],
+   "url": "https://la-1418-noctrail-2026.adeorun.com/",
+   "registrationUrl": "https://la-1418-noctrail-2026.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.0074,
+   "lat": 49.578
+  },
+  {
+   "name": "La Vérotière",
+   "city": "Berck",
+   "postcode": "62600",
+   "dept": "62",
+   "start": "2026-12-19",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://la-verotiere.adeorun.com/",
+   "registrationUrl": "https://la-verotiere.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.5809,
+   "lat": 50.4147
+  },
+  {
+   "name": "Ronde de Noël de La Meignanne",
+   "city": "La Meignanne",
+   "postcode": "49770",
+   "dept": "49",
+   "start": "2026-12-19",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    4.3
+   ],
+   "url": "https://www.rondedenoel.com/",
+   "registrationUrl": "https://in.njuko.com/ronde-de-noel---edition-20261768226372757?currentPage=select-competition",
+   "verifiedAt": "2026-12-04",
+   "lon": -0.6797,
+   "lat": 47.5523
+  },
+  {
+   "name": "Runrise Sassenage",
+   "city": "Sassenage",
+   "postcode": "38360",
+   "dept": "38",
+   "start": "2026-12-19",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5
+   ],
+   "url": "https://www.finishers.com/en/event/runrise-december",
+   "registrationUrl": "https://www.finishers.com/book/event/RTChz",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.6541,
+   "lat": 45.2141
+  },
+  {
+   "name": "Corrida-Trail Ambarroise",
+   "city": "Ambérieu-en-Bugey",
+   "postcode": "01500",
+   "dept": "01",
+   "start": "2026-12-20",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://www.facebook.com/corridatrailambarroise/",
+   "registrationUrl": "https://www.mytrails.com/en/events/corrida-trail-ambarroise_QE9AP",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.3706,
+   "lat": 45.9575
+  },
+  {
+   "name": "Octo'Trail",
+   "city": "Saint-Jouan-des-Guérets",
+   "postcode": "35430",
+   "dept": "35",
+   "start": "2026-12-20",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10.4,
+    3
+   ],
+   "url": "https://nextrun.fr/events/oh-oh-octopus-trail",
+   "registrationUrl": "https://nextrun.fr/events/oh-oh-octopus-trail",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.9667,
+   "lat": 48.6043
+  },
+  {
+   "name": "Sainte-Adresse Urban Trail (SAUT)",
+   "city": "Sainte-Adresse",
+   "postcode": "76310",
+   "dept": "76",
+   "start": "2026-12-20",
+   "activities": [
+    "Trail",
+    "Course à pied"
+   ],
+   "distances": [
+    9,
+    15
+   ],
+   "url": "https://www.clublhsa.fr/SAUT/index.php",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": 0.0789,
+   "lat": 49.5099
+  },
+  {
+   "name": "Corrida Vannetaise",
+   "city": "Vannes",
+   "postcode": "56000",
+   "dept": "56",
+   "start": "2026-12-27",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    8.4,
+    1,
+    2
+   ],
+   "url": "https://www.aurayvannes.com/38eme-corrida-vannetaise-c32.html",
+   "registrationUrl": "https://sportinnovation.fr/Evenements/Inscriptions/9131",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.7485,
+   "lat": 47.6577
+  },
+  {
+   "name": "Trail de la Guigne",
+   "city": "Feuguerolles-Bully",
+   "postcode": "14320",
+   "dept": "14",
+   "start": "2026-12-27",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    14,
+    29
+   ],
+   "url": "https://traildelaguigne.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -0.4095,
+   "lat": 49.1125
+  },
+  {
+   "name": "Corrida de la Saint-Sylvestre",
+   "city": "Frévent",
+   "postcode": "62270",
+   "dept": "62",
+   "start": "2026-12-31",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    0.5,
+    1,
+    2.5,
+    5,
+    10
+   ],
+   "url": "https://corrida-de-la-st-sylvestre.adeorun.com/",
+   "registrationUrl": "https://corrida-de-la-st-sylvestre.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.2905,
+   "lat": 50.27
+  },
+  {
+   "name": "10 km de Bourges",
+   "city": "Bourges",
+   "postcode": "18000",
+   "dept": "18",
+   "start": "2027-01",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    1.2,
+    5,
+    10
+   ],
+   "url": "https://www.finishers.com/course/10-kms-de-bourges",
+   "registrationUrl": "https://www.marathons.com/fr/events/10-kms-de-bourges_j8JkD",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.3983,
+   "lat": 47.078
+  },
+  {
+   "name": "Trail Hivernal des Coursières",
+   "city": "Saint-Martin-en-Haut",
+   "postcode": "69850",
+   "dept": "69",
+   "start": "2027-01",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    16,
+    33
+   ],
+   "url": "https://www.traildescoursieres.fr/trail-hivernal-des-coursieres/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.5561,
+   "lat": 45.6583
+  },
+  {
+   "name": "Trail Hivernal du Vercors",
+   "city": "Corrençon-en-Vercors",
+   "postcode": "38250",
+   "dept": "38",
+   "start": "2027-01",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    15
+   ],
+   "url": "https://www.capvercors.com/trail-hivernal-vercors",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.5221,
+   "lat": 45.0113
+  },
+  {
+   "name": "Beille Trail",
+   "city": "Albiès",
+   "postcode": "09310",
+   "dept": "09",
+   "start": "2027-01-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    20
+   ],
+   "url": "https://vo2max09.fr/beille-trail/",
+   "registrationUrl": "https://chrono-start.fr/Inscription/Course/detail/c/5611",
+   "verifiedAt": "2026-12-04",
+   "lon": 1.6965,
+   "lat": 42.7539
+  },
+  {
+   "name": "Corrida des Remparts Bastide Saint-Malo",
+   "city": "Saint-Malo",
+   "postcode": "35400",
+   "dept": "35",
+   "start": "2027-01-09",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    9.1,
+    8
+   ],
+   "url": "https://nextrun.fr/events/corrida-des-remparts-bastide-saint-malo-c-j-f-actions-solidaires",
+   "registrationUrl": "https://nextrun.fr/events/corrida-des-remparts-bastide-saint-malo-c-j-f-actions-solidaires",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.0066,
+   "lat": 48.6465
+  },
+  {
+   "name": "Cross Detox",
+   "city": "Le Portel",
+   "postcode": "62480",
+   "dept": "62",
+   "start": "2027-01-09",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    1,
+    1.5,
+    3,
+    5,
+    10
+   ],
+   "url": "https://cross-detox.adeorun.com/",
+   "registrationUrl": "https://cross-detox.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.5758,
+   "lat": 50.7159
+  },
+  {
+   "name": "Le 13 de Blaincourt",
+   "city": "Blaincourt-lès-Précy",
+   "postcode": "60460",
+   "dept": "60",
+   "start": "2027-01-09",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    7,
+    13
+   ],
+   "url": "https://le-13-de-blaincourt.adeorun.com/",
+   "registrationUrl": "https://le-13-de-blaincourt.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.3455,
+   "lat": 49.2271
+  },
+  {
+   "name": "Noz Trail du Nouvel An",
+   "city": "Cléguer",
+   "postcode": "56620",
+   "dept": "56",
+   "start": "2027-01-09",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    11
+   ],
+   "url": "https://www.klikego.com/inscription/noz-trail-du-nouvel-an-2027/running-course-a-pied/1776796331243-4",
+   "registrationUrl": "https://www.klikego.com/inscription/noz-trail-du-nouvel-an-2027/running-course-a-pied/1776796331243-4",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -3.36,
+   "lat": 47.8624
+  },
+  {
+   "name": "23ème Corrida de l'Épiphanie",
+   "city": "Lescure-d'Albigeois",
+   "postcode": "81380",
+   "dept": "81",
+   "start": "2027-01-10",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://www.klikego.com/inscription/23eme-corrida-de-lepiphanie-2027/course-a-pied-running/1444796229443-17?lang=en",
+   "registrationUrl": "https://www.klikego.com/inscription/23eme-corrida-de-lepiphanie-2027/course-a-pied-running/1444796229443-17?lang=en",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.1846,
+   "lat": 43.9631
+  },
+  {
+   "name": "Cross de l'Épiphanie",
+   "city": "Colembert",
+   "postcode": "62142",
+   "dept": "62",
+   "start": "2027-01-10",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    0.7,
+    1.5,
+    2.5,
+    5.5,
+    8
+   ],
+   "url": "https://cross-de-lepiphanie.adeorun.com/",
+   "registrationUrl": "https://cross-de-lepiphanie.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.8231,
+   "lat": 50.748
+  },
+  {
+   "name": "Prom'Classic",
+   "city": "Nice",
+   "postcode": "06000",
+   "dept": "06",
+   "start": "2027-01-10",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "http://www.promclassic.com",
+   "registrationUrl": "https://www.finishers.com/course/promclassic",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 7.2528,
+   "lat": 43.7032
+  },
+  {
+   "name": "Le Bélier Blanc",
+   "city": "La Clusaz",
+   "postcode": "74220",
+   "dept": "74",
+   "start": "2027-01-15",
+   "end": "2027-01-16",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    2.1,
+    3,
+    6,
+    8,
+    10,
+    14
+   ],
+   "url": "https://www.lebelier-laclusaz.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.4654,
+   "lat": 45.8981
+  },
+  {
+   "name": "Éco trail de la Vingeanne",
+   "city": "Aprey",
+   "postcode": "52250",
+   "dept": "52",
+   "start": "2027-01-17",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    7.5,
+    13.5,
+    25
+   ],
+   "url": "https://www.finishers.com/book/event/kmHHK",
+   "registrationUrl": "https://www.finishers.com/book/event/kmHHK",
+   "verifiedAt": "2026-12-04",
+   "lon": 5.1966,
+   "lat": 47.7739
+  },
+  {
+   "name": "Raidnight 41",
+   "city": "La Ville-aux-Clercs",
+   "postcode": "41160",
+   "dept": "41",
+   "start": "2027-01-23",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    24.5,
+    41
+   ],
+   "url": "https://raidnight41.fr/",
+   "registrationUrl": "https://www.protiming.fr/runnings/register/8414/24485",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.0977,
+   "lat": 47.9185
+  },
+  {
    "name": "10K Montmartre AG2R La Mondiale",
    "city": "Paris 18e",
    "postcode": "75018",
@@ -133,6 +1247,85 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.347,
    "lat": 48.8589
+  },
+  {
+   "name": "Trail du Château de Pierrefonds",
+   "city": "Pierrefonds",
+   "postcode": "60350",
+   "dept": "60",
+   "start": "2027-01-24",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    13,
+    27
+   ],
+   "url": "https://trail-pierrefonds.adeorun.com/",
+   "registrationUrl": "https://trail-pierrefonds.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.9681,
+   "lat": 49.3455
+  },
+  {
+   "name": "Abrénaline",
+   "city": "Les Abrets en Dauphiné",
+   "postcode": "38490",
+   "dept": "38",
+   "start": "2027-01-30",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    4,
+    10
+   ],
+   "url": "https://www.les-abrets-en-dauphine.fr/labrenaline/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.5852,
+   "lat": 45.5314
+  },
+  {
+   "name": "Trail des lucioles",
+   "city": "Aizy-Jouy",
+   "postcode": "02370",
+   "dept": "02",
+   "start": "2027-01-30",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://trail-des-lucioles.adeorun.com/",
+   "registrationUrl": "https://trail-des-lucioles.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.5128,
+   "lat": 49.4372
+  },
+  {
+   "name": "Blackmouths Race",
+   "city": "La Ricamarie",
+   "postcode": "42150",
+   "dept": "42",
+   "start": "2027-01-31",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://aco-firminy.athle.fr",
+   "registrationUrl": "https://www.finishers.com/book/event/tAJEm",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.3723,
+   "lat": 45.4045
   },
   {
    "name": "La Sagittaire",
@@ -154,6 +1347,316 @@
    "lat": 48.7688
   },
   {
+   "name": "Trail Blanc des Vosges",
+   "city": "Saint-Maurice-sur-Moselle",
+   "postcode": "88560",
+   "dept": "88",
+   "start": "2027-01-31",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    18
+   ],
+   "url": "http://www.courirsurdeslegendes.fr/trail-blanc-vosges/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": 6.8543,
+   "lat": 47.844
+  },
+  {
+   "name": "Semi-marathon de Bourg-en-Bresse",
+   "city": "Bourg-en-Bresse",
+   "postcode": "01000",
+   "dept": "01",
+   "start": "2027-02",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10,
+    21.0975
+   ],
+   "url": "https://sites.google.com/view/semidebourgenbresse/accueil",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.2469,
+   "lat": 46.2027
+  },
+  {
+   "name": "Trace des Maquisards de l'Ain",
+   "city": "Oyonnax",
+   "postcode": "01100",
+   "dept": "01",
+   "start": "2027-02",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    28,
+    42,
+    100
+   ],
+   "url": "https://tracedesmaquisards.fr/",
+   "registrationUrl": "https://www.finishers.com/book/event/bKQpe",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.6517,
+   "lat": 46.2599
+  },
+  {
+   "name": "Trail d'Èze",
+   "city": "Èze",
+   "postcode": "06360",
+   "dept": "06",
+   "start": "2027-02",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    11,
+    19,
+    30
+   ],
+   "url": "https://riviera-trail-challenge.com/fr/trails/trail-deze",
+   "registrationUrl": "https://riviera-trail-challenge.com/fr/trails/trail-deze/inscriptions",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 7.3566,
+   "lat": 43.7299
+  },
+  {
+   "name": "Trail de Fontaine de Vaucluse",
+   "city": "Fontaine-de-Vaucluse",
+   "postcode": "84800",
+   "dept": "84",
+   "start": "2027-02",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    13,
+    24
+   ],
+   "url": "https://vaucluse-aventures.fr/la-course-2/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.1307,
+   "lat": 43.9244
+  },
+  {
+   "name": "Trail de Vulcain",
+   "city": "Volvic",
+   "postcode": "63530",
+   "dept": "63",
+   "start": "2027-02",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    11,
+    13,
+    22,
+    48,
+    77
+   ],
+   "url": "https://www.trail-de-vulcain.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.0211,
+   "lat": 45.8647
+  },
+  {
+   "name": "Trail des Roses",
+   "city": "Moras",
+   "postcode": "38460",
+   "dept": "38",
+   "start": "2027-02",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    21
+   ],
+   "url": "https://traildesroses.com/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.2626,
+   "lat": 45.6856
+  },
+  {
+   "name": "Trail du Grésivaudan",
+   "city": "Lumbin",
+   "postcode": "38660",
+   "dept": "38",
+   "start": "2027-02",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    30
+   ],
+   "url": "https://www.alpha-sport-event.fr/nouvelle-course",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.9104,
+   "lat": 45.3031
+  },
+  {
+   "name": "Winter Trail d'Alix",
+   "city": "Alix",
+   "postcode": "69380",
+   "dept": "69",
+   "start": "2027-02",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9,
+    17,
+    26
+   ],
+   "url": "https://www.finishers.com/en/event/winter-trail-d-alix",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.6534,
+   "lat": 45.9162
+  },
+  {
+   "name": "Cormaris Trail",
+   "city": "Cordemais",
+   "postcode": "44360",
+   "dept": "44",
+   "start": "2027-02-06",
+   "end": "2027-02-07",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    30,
+    20,
+    15,
+    10,
+    3,
+    1
+   ],
+   "url": "https://sites.google.com/site/cormaristrail/home",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -1.8349,
+   "lat": 47.2918
+  },
+  {
+   "name": "Firefly Trail (Trail des Lucioles)",
+   "city": "Riotord",
+   "postcode": "43220",
+   "dept": "43",
+   "start": "2027-02-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    8,
+    17,
+    32
+   ],
+   "url": "https://www.finishers.com/en/event/firefly-trail",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.4231,
+   "lat": 45.2369
+  },
+  {
+   "name": "La Maraîchère de Feillens",
+   "city": "Feillens",
+   "postcode": "01570",
+   "dept": "01",
+   "start": "2027-02-06",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    3,
+    5,
+    10
+   ],
+   "url": "https://yaka-chrono.com/etn/maraichere-10km-feillens/",
+   "registrationUrl": "https://www.finishers.com/book/event/VQFh2",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.8866,
+   "lat": 46.3393
+  },
+  {
+   "name": "La Nuit du Clermontrail",
+   "city": "Clermont",
+   "postcode": "60600",
+   "dept": "60",
+   "start": "2027-02-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    20
+   ],
+   "url": "https://clermontrail.adeorun.com/",
+   "registrationUrl": "https://clermontrail.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.4099,
+   "lat": 49.3782
+  },
+  {
+   "name": "Trail à la frontale du Fresne-Camilly",
+   "city": "Le Fresne-Camilly",
+   "postcode": "14480",
+   "dept": "14",
+   "start": "2027-02-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9
+   ],
+   "url": "http://traildubessin.fr",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -0.4925,
+   "lat": 49.2562
+  },
+  {
+   "name": "10 km de Guichen",
+   "city": "Guichen",
+   "postcode": "35580",
+   "dept": "35",
+   "start": "2027-02-07",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    5
+   ],
+   "url": "https://nextrun.fr/events/10-km-de-guichen",
+   "registrationUrl": "https://nextrun.fr/events/10-km-de-guichen",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.7969,
+   "lat": 47.9623
+  },
+  {
    "name": "10 km des Champs-Élysées",
    "city": "Paris 8e",
    "postcode": "75008",
@@ -170,6 +1673,72 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.347,
    "lat": 48.8589
+  },
+  {
+   "name": "6 Miles de Pont-de-Briques",
+   "city": "Saint-Étienne-au-Mont",
+   "postcode": "62360",
+   "dept": "62",
+   "start": "2027-02-07",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    0.8,
+    1.5,
+    3,
+    10
+   ],
+   "url": "https://6-miles-de-pont-de-briques.adeorun.com/",
+   "registrationUrl": "https://6-miles-de-pont-de-briques.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.6067,
+   "lat": 50.6656
+  },
+  {
+   "name": "Trail de la Ria et de l'Océan",
+   "city": "Plouhinec",
+   "postcode": "56680",
+   "dept": "56",
+   "start": "2027-02-07",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    28.5,
+    18.3,
+    8.4
+   ],
+   "url": "https://nextrun.fr/events/trail-de-la-ria-et-de-l-ocean",
+   "registrationUrl": "https://nextrun.fr/events/trail-de-la-ria-et-de-l-ocean",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -3.2399,
+   "lat": 47.6909
+  },
+  {
+   "name": "Aymon Trail #13",
+   "city": "Bogny-sur-Meuse",
+   "postcode": "08120",
+   "dept": "08",
+   "start": "2027-02-13",
+   "end": "2027-02-14",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    42.19,
+    33,
+    18,
+    12
+   ],
+   "url": "https://ledossard.com/inscription/index.php?id=3840",
+   "registrationUrl": "https://ledossard.com/inscription/index.php?id=3840",
+   "verifiedAt": "2026-12-04",
+   "lon": 4.7561,
+   "lat": 49.8472
   },
   {
    "name": "Course de la Saint-Valentin (Front Runners Paris)",
@@ -189,6 +1758,88 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.347,
    "lat": 48.8589
+  },
+  {
+   "name": "Fresn'Urban Trail",
+   "city": "Fresnay-sur-Sarthe",
+   "postcode": "72130",
+   "dept": "72",
+   "start": "2027-02-14",
+   "activities": [
+    "Trail",
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    10,
+    5
+   ],
+   "url": "https://www.tourisme-alpesmancelles.com/offres/fresnurban-trail-fresnay-sur-sarthe-fr-3465854/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": 0.0812,
+   "lat": 48.2855
+  },
+  {
+   "name": "La Valentine",
+   "city": "Compiègne",
+   "postcode": "60200",
+   "dept": "60",
+   "start": "2027-02-14",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://la-valentine.adeorun.com/",
+   "registrationUrl": "https://la-valentine.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.8547,
+   "lat": 49.4006
+  },
+  {
+   "name": "Les Foulées en boucle",
+   "city": "Pontpoint",
+   "postcode": "60700",
+   "dept": "60",
+   "start": "2027-02-20",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5.5
+   ],
+   "url": "https://fouleesenboucle.adeorun.com/",
+   "registrationUrl": "https://fouleesenboucle.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.65,
+   "lat": 49.3006
+  },
+  {
+   "name": "Course des Deux Vallées",
+   "city": "Le Plessis-Brion",
+   "postcode": "60150",
+   "dept": "60",
+   "start": "2027-02-21",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    0.15,
+    0.3,
+    0.7,
+    8
+   ],
+   "url": "https://course-des-deux-vallees.adeorun.com/",
+   "registrationUrl": "https://course-des-deux-vallees.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.907,
+   "lat": 49.4618
   },
   {
    "name": "Les Foulées Charentonnaises",
@@ -215,6 +1866,114 @@
    "lat": 48.8229
   },
   {
+   "name": "Semi-Marathon du Finistère",
+   "city": "Camaret-sur-Mer",
+   "postcode": "29570",
+   "dept": "29",
+   "start": "2027-02-21",
+   "activities": [
+    "Course à pied",
+    "Marche nordique"
+   ],
+   "distances": [
+    21.1,
+    10
+   ],
+   "url": "https://semimarathondufinistere.fr",
+   "registrationUrl": "https://nextrun.fr/events/semi-marathon-du-finistere",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -4.5953,
+   "lat": 48.2672
+  },
+  {
+   "name": "Trail du Blanc Pignon",
+   "city": "La Calotterie",
+   "postcode": "62170",
+   "dept": "62",
+   "start": "2027-02-21",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    15,
+    30
+   ],
+   "url": "https://trail-du-blanc-pignon2027.adeorun.com/",
+   "registrationUrl": "https://trail-du-blanc-pignon2027.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.7204,
+   "lat": 50.4799
+  },
+  {
+   "name": "Atlantic'Trail",
+   "city": "Pornic",
+   "postcode": "44210",
+   "dept": "44",
+   "start": "2027-02-26",
+   "end": "2027-02-28",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    80,
+    36,
+    15
+   ],
+   "url": "https://www.atlantic-trail.fr",
+   "registrationUrl": "https://sportips.fr/inscription/ATLANTIC27",
+   "verifiedAt": "2026-12-04",
+   "lon": -2.0569,
+   "lat": 47.1302
+  },
+  {
+   "name": "La Foulée des Ducs",
+   "city": "La Clayette",
+   "postcode": "71800",
+   "dept": "71",
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    45,
+    28,
+    13,
+    6
+   ],
+   "url": "https://fouleedesducs.fr",
+   "registrationUrl": "https://www.finishers.com/en/event/la-foule-des-ducs",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.3122,
+   "lat": 46.2883
+  },
+  {
+   "name": "Semi-marathon et 10 km de Ploërmel Communauté",
+   "city": "Ploërmel",
+   "postcode": "56800",
+   "dept": "56",
+   "start": "2027-02-27",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    21.1,
+    10
+   ],
+   "url": "https://nextrun.fr/events/semi-marathon-et-10-km-de-ploermel-communaute",
+   "registrationUrl": "https://nextrun.fr/events/semi-marathon-et-10-km-de-ploermel-communaute",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.3769,
+   "lat": 47.9167
+  },
+  {
    "name": "Tempo Urban Trail La Villette",
    "city": "Paris 19e",
    "postcode": "75019",
@@ -231,6 +1990,571 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.347,
    "lat": 48.8589
+  },
+  {
+   "name": "10 km de Morcourt",
+   "city": "Morcourt",
+   "postcode": "02100",
+   "dept": "02",
+   "start": "2027-02-28",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    1,
+    2.2,
+    5,
+    10
+   ],
+   "url": "https://10-km-de-morcourt.adeorun.com/",
+   "registrationUrl": "https://10-km-de-morcourt.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.3378,
+   "lat": 49.8783
+  },
+  {
+   "name": "Foulées des Champs Géraux",
+   "city": "Les Champs-Géraux",
+   "postcode": "22630",
+   "dept": "22",
+   "start": "2027-02-28",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    12,
+    5
+   ],
+   "url": "https://nextrun.fr/events/course-des-champs-g-raux",
+   "registrationUrl": "https://nextrun.fr/events/course-des-champs-g-raux",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.9759,
+   "lat": 48.4271
+  },
+  {
+   "name": "Trail de la Via Agrippa",
+   "city": "Saint-Auvent",
+   "postcode": "87310",
+   "dept": "87",
+   "start": "2027-02-28",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    20,
+    12
+   ],
+   "url": "https://ca-via-agrippa.sportsregions.fr/en-savoir-plus/edition-2027-173917",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": 0.9237,
+   "lat": 45.8107
+  },
+  {
+   "name": "Trail Marseille-Aix",
+   "city": "Aix-en-Provence",
+   "postcode": "13100",
+   "dept": "13",
+   "start": "2027-02-28",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    12,
+    27,
+    42,
+    68
+   ],
+   "url": "https://trail-marseille-aix.com",
+   "registrationUrl": "https://in.njuko.com/trail-marseille-aix",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.3879,
+   "lat": 43.536
+  },
+  {
+   "name": "AME Minuit Trail",
+   "city": "Amilly",
+   "postcode": "45200",
+   "dept": "45",
+   "start": "2027-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    15,
+    25
+   ],
+   "url": "https://running.avenir-numerique.fr/",
+   "registrationUrl": "https://www.mytrails.com/fr/events/ame-minuit-trail_ZuL6T",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.7813,
+   "lat": 47.9911
+  },
+  {
+   "name": "Bouzanne Trail",
+   "city": "Aigurande",
+   "postcode": "36140",
+   "dept": "36",
+   "start": "2027-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    5,
+    9,
+    18
+   ],
+   "url": "https://www.finishers.com/en/event/the-bouzanne-trail",
+   "registrationUrl": "https://www.mytrails.com/en/events/the-bouzanne-trail_2r3tW",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.8489,
+   "lat": 46.4572
+  },
+  {
+   "name": "Carnava'Trail de Mamirolle",
+   "city": "Mamirolle",
+   "postcode": "25620",
+   "dept": "25",
+   "start": "2027-03",
+   "activities": [
+    "Trail",
+    "Marche nordique"
+   ],
+   "distances": [
+    21,
+    11,
+    5.5
+   ],
+   "url": "https://carnavatraildemamirolle.weebly.com",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.1531,
+   "lat": 47.1947
+  },
+  {
+   "name": "Falaiz'Trail de Saint-Romain",
+   "city": "Saint-Romain",
+   "postcode": "21190",
+   "dept": "21",
+   "start": "2027-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    16,
+    8
+   ],
+   "url": "https://prestations-lateam.com/",
+   "registrationUrl": "https://www.mytrails.com/en/events/falaiz-trail-de-saint-romain_PKAd6",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.7066,
+   "lat": 47.0133
+  },
+  {
+   "name": "La Transmontagne",
+   "city": "Chenôve",
+   "postcode": "21300",
+   "dept": "21",
+   "start": "2027-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    29,
+    14.5
+   ],
+   "url": "https://adoc-chenove.org/index.php/fr/le-trail",
+   "registrationUrl": "https://www.mytrails.com/es/events/la-transmontagne_rcbUW",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.0001,
+   "lat": 47.2911
+  },
+  {
+   "name": "Les Foulées de la Voie Verte",
+   "city": "Argenton-sur-Creuse",
+   "postcode": "36200",
+   "dept": "36",
+   "start": "2027-03",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    6,
+    12,
+    26
+   ],
+   "url": "https://www.finishers.com/fr/course/les-foulees-de-la-voie-verte-2",
+   "registrationUrl": "https://www.mytrails.com/fr/events/les-foulees-de-la-voie-verte_uCbGw",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.494,
+   "lat": 46.5752
+  },
+  {
+   "name": "Lyaud Trail",
+   "city": "Lyaud",
+   "postcode": "74200",
+   "dept": "74",
+   "start": "2027-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9,
+    20
+   ],
+   "url": "https://chamoisduleman74.wixsite.com/lyaudtrail",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.5193,
+   "lat": 46.3318
+  },
+  {
+   "name": "Semi-Marathon de Chartres",
+   "city": "Chartres",
+   "postcode": "28000",
+   "dept": "28",
+   "start": "2027-03",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10,
+    21.0975
+   ],
+   "url": "https://www.semi-marathon-de-chartres.fr",
+   "registrationUrl": "https://www.marathons.com/fr/events/semi-marathon-de-chartres_237cU",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.5046,
+   "lat": 48.4481
+  },
+  {
+   "name": "Semi-marathon de La Rochelle",
+   "city": "La Rochelle",
+   "postcode": "17000",
+   "dept": "17",
+   "start": "2027-03",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    21.1,
+    5
+   ],
+   "url": "https://semimarathonlarochelle.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -1.1765,
+   "lat": 46.162
+  },
+  {
+   "name": "Semi-Marathon de Montargis",
+   "city": "Montargis",
+   "postcode": "45200",
+   "dept": "45",
+   "start": "2027-03",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    21.0975
+   ],
+   "url": "https://finishers.com/course/semi-marathon-de-montargis",
+   "registrationUrl": "https://www.marathons.com/fr/events/semi-marathon-de-montargis_LVT87",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.7388,
+   "lat": 47.9998
+  },
+  {
+   "name": "Spring Trail (Trail du Printemps)",
+   "city": "Saint-Pierre-d'Albigny",
+   "postcode": "73250",
+   "dept": "73",
+   "start": "2027-03",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    12,
+    25
+   ],
+   "url": "https://parcouriretdecouvrir.fr/trail-du-printemps/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.1591,
+   "lat": 45.5769
+  },
+  {
+   "name": "Trail des 3 Châteaux",
+   "city": "Le Creusot",
+   "postcode": "71200",
+   "dept": "71",
+   "start": "2027-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    80,
+    65,
+    27,
+    17,
+    11
+   ],
+   "url": "https://traildes3chateaux.com",
+   "registrationUrl": "https://www.mytrails.com/fr/events/trail-des-3-chateaux_KkdaN",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.3599,
+   "lat": 47.6097
+  },
+  {
+   "name": "Trail des Vignes de Vernou-sur-Brenne",
+   "city": "Vernou-sur-Brenne",
+   "postcode": "37210",
+   "dept": "37",
+   "start": "2027-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9,
+    18
+   ],
+   "url": "https://finishers.com/course/trail-des-vignes-vernou-sur-brenne",
+   "registrationUrl": "https://www.mytrails.com/fr/events/trail-des-vignes-vernou-sur-brenne_4Wq7k",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 0.8407,
+   "lat": 47.4399
+  },
+  {
+   "name": "Trail du Golf",
+   "city": "Bourges",
+   "postcode": "18000",
+   "dept": "18",
+   "start": "2027-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    8,
+    16
+   ],
+   "url": "https://bourges-triathlon.onlinetri.com/",
+   "registrationUrl": "https://www.mytrails.com/fr/events/trail-du-golf_tkEFH",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.3983,
+   "lat": 47.078
+  },
+  {
+   "name": "Trail du Mont Grêle",
+   "city": "Saint-Béron",
+   "postcode": "73520",
+   "dept": "73",
+   "start": "2027-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    12,
+    23,
+    40
+   ],
+   "url": "https://www.trailmontgrele.com/",
+   "registrationUrl": "https://www.finishers.com/book/event/NrVDQ",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.7254,
+   "lat": 45.502
+  },
+  {
+   "name": "Trail du Mont Saint-Romain",
+   "city": "Cortambert",
+   "postcode": "71250",
+   "dept": "71",
+   "start": "2027-03",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    45,
+    30,
+    17,
+    11
+   ],
+   "url": "http://www.trail-mont-saint-romain.fr/index.php",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.6966,
+   "lat": 46.469
+  },
+  {
+   "name": "Trail entre Chien et Loup",
+   "city": "Droue-sur-Drouette",
+   "postcode": "28230",
+   "dept": "28",
+   "start": "2027-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    16,
+    26
+   ],
+   "url": "https://sites.google.com/view/entrechienetloup/accueil",
+   "registrationUrl": "https://www.mytrails.com/da/events/trail-mellem-hund-og-ulv_C9tU8",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.7012,
+   "lat": 48.5999
+  },
+  {
+   "name": "10 km Oullins-Pierre-Bénite",
+   "city": "Oullins",
+   "postcode": "69600",
+   "dept": "69",
+   "start": "2027-03-06",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://www.finishers.com/en/event/10km-oullins-pierre-benite",
+   "registrationUrl": "https://www.finishers.com/book/event/aTM9q",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.8112,
+   "lat": 45.708
+  },
+  {
+   "name": "Black Mountain Trail",
+   "city": "Saint-Amans-Soult",
+   "postcode": "81240",
+   "dept": "81",
+   "start": "2027-03-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    24,
+    32,
+    43,
+    64
+   ],
+   "url": "https://chrono-start.com/events/black-mountain-trail/",
+   "registrationUrl": "https://chrono-start.fr/Inscription/Course/detail/c/5163",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.4766,
+   "lat": 43.4647
+  },
+  {
+   "name": "Gaubre'Trail Hiver",
+   "city": "La Gaubretière",
+   "postcode": "85130",
+   "dept": "85",
+   "start": "2027-03-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    20,
+    10
+   ],
+   "url": "https://hiver.gaubretrail.fr",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -1.0541,
+   "lat": 46.9351
+  },
+  {
+   "name": "Saumurban Trail",
+   "city": "Saumur",
+   "postcode": "49400",
+   "dept": "49",
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "activities": [
+    "Trail",
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    40,
+    30,
+    20,
+    10
+   ],
+   "url": "https://www.saumurbantrail.com/",
+   "registrationUrl": "https://www.finishers.com/book/event/32BkN",
+   "verifiedAt": "2026-12-04",
+   "lon": -0.0837,
+   "lat": 47.2645
+  },
+  {
+   "name": "Trail des Gladiateurs",
+   "city": "Clairoix",
+   "postcode": "60280",
+   "dept": "60",
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    20
+   ],
+   "url": "https://trail-des-gladiateurs.adeorun.com/",
+   "registrationUrl": "https://trail-des-gladiateurs.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.8438,
+   "lat": 49.4411
+  },
+  {
+   "name": "Trail Sud Touraine",
+   "city": "Barrou",
+   "postcode": "37350",
+   "dept": "37",
+   "start": "2027-03-06",
+   "activities": [
+    "Trail",
+    "Marche nordique"
+   ],
+   "distances": [
+    11,
+    12,
+    23,
+    51
+   ],
+   "url": "https://trailsudtouraine.fr/wordpress/",
+   "registrationUrl": "https://trailsudtouraine.fr/wordpress/inscriptions-trail-sud-touraine/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 0.7743,
+   "lat": 46.8812
   },
   {
    "name": "10 km de Neuilly-sur-Marne",
@@ -254,6 +2578,113 @@
    "lat": 48.8645
   },
   {
+   "name": "21 km et 10 km de Blagnac",
+   "city": "Blagnac",
+   "postcode": "31700",
+   "dept": "31",
+   "start": "2027-03-07",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    21,
+    10
+   ],
+   "url": "https://chrono-start.com/events/21-km-de-blagnac/",
+   "registrationUrl": "https://chrono-start.fr/Inscription/Course/detail/c/5162",
+   "verifiedAt": "2026-12-04",
+   "lon": 1.377,
+   "lat": 43.641
+  },
+  {
+   "name": "A Fond dans l'Ic",
+   "city": "Lantic",
+   "postcode": "22410",
+   "dept": "22",
+   "start": "2027-03-07",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    12,
+    5
+   ],
+   "url": "https://nextrun.fr/events/a-fond-dans-l-ic",
+   "registrationUrl": "https://nextrun.fr/events/a-fond-dans-l-ic",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.8969,
+   "lat": 48.6057
+  },
+  {
+   "name": "Forez Trails",
+   "city": "Augerolles",
+   "postcode": "63930",
+   "dept": "63",
+   "start": "2027-03-07",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    12,
+    24,
+    34,
+    51
+   ],
+   "url": "https://www.finishers.com/en/event/forez-trails",
+   "registrationUrl": "https://www.finishers.com/book/event/vgLKV",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.6372,
+   "lat": 45.7343
+  },
+  {
+   "name": "Gâcogne Morvan Trail",
+   "city": "Gâcogne",
+   "postcode": "58140",
+   "dept": "58",
+   "start": "2027-03-07",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    28,
+    18,
+    10
+   ],
+   "url": "http://morvan-trisports.fr/trail-de-gacogne/",
+   "registrationUrl": "https://finishers.com/book/event/GQdHu",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.8788,
+   "lat": 47.2321
+  },
+  {
+   "name": "Les Foulées Guinoises",
+   "city": "Guînes",
+   "postcode": "62340",
+   "dept": "62",
+   "start": "2027-03-07",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    0.4,
+    0.8,
+    1.55,
+    2.35,
+    5,
+    10
+   ],
+   "url": "https://les-foulees-guinoises.adeorun.com/",
+   "registrationUrl": "https://les-foulees-guinoises.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.8726,
+   "lat": 50.855
+  },
+  {
    "name": "Muco'Trail du Pays de Nemours",
    "city": "Bagneaux-sur-Loing",
    "postcode": "77167",
@@ -271,6 +2702,47 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.708,
    "lat": 48.2206
+  },
+  {
+   "name": "Ronde du Salbert",
+   "city": "Belfort",
+   "postcode": "90000",
+   "dept": "90",
+   "start": "2027-03-07",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    20,
+    10
+   ],
+   "url": "https://belfort-marathon.fr/rds.php",
+   "registrationUrl": "https://www.mytrails.com/fr/events/ronde-du-salbert_eyHbz",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.841,
+   "lat": 47.6458
+  },
+  {
+   "name": "Semi-marathon Bazas-Langon",
+   "city": "Langon",
+   "postcode": "33210",
+   "dept": "33",
+   "start": "2027-03-07",
+   "activities": [
+    "Course à pied",
+    "Marche nordique",
+    "Course enfant"
+   ],
+   "distances": [
+    21.1,
+    12
+   ],
+   "url": "https://sla-event.fr",
+   "registrationUrl": "https://sla-event.fr/bazas-langon",
+   "verifiedAt": "2026-12-04",
+   "lon": -0.2422,
+   "lat": 44.5355
   },
   {
    "name": "Semi-Marathon des Lions",
@@ -311,6 +2783,156 @@
    "lat": 48.8589
   },
   {
+   "name": "La Rennaise",
+   "city": "Rennes",
+   "postcode": "35000",
+   "dept": "35",
+   "start": "2027-03-13",
+   "end": "2027-03-14",
+   "activities": [
+    "Trail",
+    "Course à pied"
+   ],
+   "distances": [
+    33.6,
+    24.6,
+    15,
+    9.6,
+    7.5
+   ],
+   "url": "https://nextrun.fr/events/la-rennaise",
+   "registrationUrl": "https://nextrun.fr/events/la-rennaise",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.6884,
+   "lat": 48.1159
+  },
+  {
+   "name": "Les Foulées Nocturnes de la St-Patrick",
+   "city": "Clairmarais",
+   "postcode": "62500",
+   "dept": "62",
+   "start": "2027-03-13",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    6,
+    12,
+    21
+   ],
+   "url": "https://lesfouleesnocturnes.adeorun.com/",
+   "registrationUrl": "https://lesfouleesnocturnes.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.3453,
+   "lat": 50.7703
+  },
+  {
+   "name": "Semi-marathon et 10 km de Nuits-Saint-Georges",
+   "city": "Nuits-Saint-Georges",
+   "postcode": "21700",
+   "dept": "21",
+   "start": "2027-03-13",
+   "activities": [
+    "Course à pied",
+    "Marche nordique",
+    "Course enfant"
+   ],
+   "distances": [
+    21.1,
+    10,
+    8.7
+   ],
+   "url": "https://www.semi-nuits-st-georges.com/",
+   "registrationUrl": "https://www.marathons.com/fr/events/semi-marathon-vente-des-vins-des-hospices-de-nuits-s_6njvt",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.9414,
+   "lat": 47.1518
+  },
+  {
+   "name": "Ekiden Pau Béarn",
+   "city": "Pau",
+   "postcode": "64000",
+   "dept": "64",
+   "start": "2027-03-14",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    42.195
+   ],
+   "url": "https://www.ekidenpaubearn.org/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -0.3435,
+   "lat": 43.3219
+  },
+  {
+   "name": "Foulées de Lyon - Val de Saône",
+   "city": "Neuville-sur-Saône",
+   "postcode": "69250",
+   "dept": "69",
+   "start": "2027-03-14",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://fouleesdelyon.com",
+   "registrationUrl": "https://www.finishers.com/book/event/vWQ39",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.8404,
+   "lat": 45.8821
+  },
+  {
+   "name": "Foulées de Poitiers",
+   "city": "Poitiers",
+   "postcode": "86000",
+   "dept": "86",
+   "start": "2027-03-14",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://www.epa86.fr/les-foulees-de-poitiers",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": 0.3715,
+   "lat": 46.5846
+  },
+  {
+   "name": "Foulées du Stadium",
+   "city": "Grande-Synthe",
+   "postcode": "59760",
+   "dept": "59",
+   "start": "2027-03-14",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    1.3,
+    2.5,
+    5,
+    10
+   ],
+   "url": "https://foulees-du-stadium.adeorun.com/",
+   "registrationUrl": "https://foulees-du-stadium.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.2938,
+   "lat": 51.0157
+  },
+  {
    "name": "La Forest'Yerres",
    "city": "Yerres",
    "postcode": "91330",
@@ -334,6 +2956,113 @@
    "lat": 48.7129
   },
   {
+   "name": "La Jaux-viale",
+   "city": "Jaux",
+   "postcode": "60880",
+   "dept": "60",
+   "start": "2027-03-14",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    0.4,
+    0.8,
+    2,
+    5,
+    9
+   ],
+   "url": "https://jaux-viale.adeorun.com/",
+   "registrationUrl": "https://jaux-viale.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.7703,
+   "lat": 49.3948
+  },
+  {
+   "name": "Le Printemps d'Ozon Courir",
+   "city": "Saint-Symphorien-d'Ozon",
+   "postcode": "69360",
+   "dept": "69",
+   "start": "2027-03-14",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    5,
+    12,
+    25,
+    42
+   ],
+   "url": "https://ozoncourir.fr/",
+   "registrationUrl": "https://www.finishers.com/book/event/d43y2",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.8666,
+   "lat": 45.6386
+  },
+  {
+   "name": "Les défoulés de Miniac-Morvan",
+   "city": "Miniac-Morvan",
+   "postcode": "35540",
+   "dept": "35",
+   "start": "2027-03-14",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    5
+   ],
+   "url": "https://nextrun.fr/events/les-defoules-de-miniac-morvan",
+   "registrationUrl": "https://nextrun.fr/events/les-defoules-de-miniac-morvan",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.896,
+   "lat": 48.5215
+  },
+  {
+   "name": "Marathon d'Avignon",
+   "city": "Avignon",
+   "postcode": "84000",
+   "dept": "84",
+   "start": "2027-03-14",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    21.0975,
+    42.195
+   ],
+   "url": "https://www.avignon-marathon.com",
+   "registrationUrl": "https://www.finishers.com/book/event/89Q2F",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.8333,
+   "lat": 43.9416
+  },
+  {
+   "name": "Marathon du Golfe de Saint-Tropez",
+   "city": "Sainte-Maxime",
+   "postcode": "83120",
+   "dept": "83",
+   "start": "2027-03-14",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    19,
+    42.195
+   ],
+   "url": "https://www.marathondugolfedesainttropez.com/2027/fr/",
+   "registrationUrl": "https://in.inscription-sport-up.com",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.6139,
+   "lat": 43.3584
+  },
+  {
    "name": "Pi Marathon",
    "city": "Paris 8e",
    "postcode": "75008",
@@ -350,6 +3079,27 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.347,
    "lat": 48.8589
+  },
+  {
+   "name": "Trail Les Foulées Incendiaires",
+   "city": "Hucqueliers",
+   "postcode": "62650",
+   "dept": "62",
+   "start": "2027-03-14",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    6,
+    13,
+    18
+   ],
+   "url": "https://trail-les-foulees-incendiaires.adeorun.com/",
+   "registrationUrl": "https://trail-les-foulees-incendiaires.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.9161,
+   "lat": 50.5724
   },
   {
    "name": "Urban Trail de Sèvres",
@@ -375,6 +3125,93 @@
    "lat": 48.8223
   },
   {
+   "name": "Urban Trail de Tours",
+   "city": "Tours",
+   "postcode": "37000",
+   "dept": "37",
+   "start": "2027-03-14",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9,
+    15,
+    19
+   ],
+   "url": "https://urbantrailtours.com/",
+   "registrationUrl": "https://www.finishers.com/fr/course/urban-trail-de-tours",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 0.6949,
+   "lat": 47.3943
+  },
+  {
+   "name": "Foulées Vichyssoises",
+   "city": "Vichy",
+   "postcode": "03200",
+   "dept": "03",
+   "start": "2027-03-20",
+   "end": "2027-03-21",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10,
+    21.0975,
+    42.195
+   ],
+   "url": "http://www.foulees-vichyssoises.fr/current/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.4254,
+   "lat": 46.1318
+  },
+  {
+   "name": "La Pinte'Pontaise",
+   "city": "Paimpont",
+   "postcode": "35380",
+   "dept": "35",
+   "start": "2027-03-20",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    21.1
+   ],
+   "url": "https://nextrun.fr/events/la-pinte-pontaise",
+   "registrationUrl": "https://nextrun.fr/events/la-pinte-pontaise",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.1793,
+   "lat": 48.0327
+  },
+  {
+   "name": "Marathon du Mont-Saint-Michel (Trail de la Baie, Ultra Trail, Semi du Rivage, Boucle de Cancale)",
+   "city": "Le Mont-Saint-Michel",
+   "postcode": "50170",
+   "dept": "50",
+   "start": "2027-03-20",
+   "end": "2027-03-21",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    90,
+    45,
+    42.195,
+    21.1,
+    10
+   ],
+   "url": "https://marathon-montsaintmichel.com",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -1.5278,
+   "lat": 48.6245
+  },
+  {
    "name": "Salomon EcoTrail Paris Printemps",
    "city": "Versailles",
    "postcode": "78000",
@@ -398,6 +3235,98 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.1191,
    "lat": 48.8039
+  },
+  {
+   "name": "Trail des Culottes Courtes",
+   "city": "Montcavrel",
+   "postcode": "62170",
+   "dept": "62",
+   "start": "2027-03-20",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    2.5,
+    8.5,
+    18.5,
+    28.5
+   ],
+   "url": "https://trail-des-culottes-courtes.adeorun.com/",
+   "registrationUrl": "https://trail-des-culottes-courtes.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.8205,
+   "lat": 50.5204
+  },
+  {
+   "name": "Trail des Vallées",
+   "city": "Mesnil-Roc'h",
+   "postcode": "35720",
+   "dept": "35",
+   "start": "2027-03-20",
+   "end": "2027-03-21",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    130,
+    80,
+    66.6,
+    45,
+    43.6,
+    34.6,
+    27,
+    18.2,
+    12
+   ],
+   "url": "https://nextrun.fr/events/trail-des-vallees",
+   "registrationUrl": "https://nextrun.fr/events/trail-des-vallees",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.876,
+   "lat": 48.4639
+  },
+  {
+   "name": "Trail du Cirque du Fer à Cheval",
+   "city": "Arbois",
+   "postcode": "39600",
+   "dept": "39",
+   "start": "2027-03-20",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    85,
+    46,
+    32,
+    22,
+    10
+   ],
+   "url": "https://tcfc.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.773,
+   "lat": 46.8876
+  },
+  {
+   "name": "10 km d'Aix-les-Bains",
+   "city": "Aix-les-Bains",
+   "postcode": "73100",
+   "dept": "73",
+   "start": "2027-03-21",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://10kmaixlesbains.fr",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.9035,
+   "lat": 45.6943
   },
   {
    "name": "La Foulée d'Aubergenville",
@@ -483,6 +3412,27 @@
    "lat": 48.8589
   },
   {
+   "name": "Marathon Calais XXL",
+   "city": "Calais",
+   "postcode": "62100",
+   "dept": "62",
+   "start": "2027-03-21",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    21.1,
+    42.2
+   ],
+   "url": "https://marathon-calais-xxl.adeorun.com/",
+   "registrationUrl": "https://marathon-calais-xxl.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.869,
+   "lat": 50.9523
+  },
+  {
    "name": "Semi-Marathon de Joinville",
    "city": "Joinville-le-Pont",
    "postcode": "94340",
@@ -500,6 +3450,25 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.4685,
    "lat": 48.8199
+  },
+  {
+   "name": "Semi-Marathon de Mulhouse",
+   "city": "Mulhouse",
+   "postcode": "68100",
+   "dept": "68",
+   "start": "2027-03-21",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    21.1
+   ],
+   "url": "https://semimulhouse.fr",
+   "registrationUrl": "https://inscriptions.as2pic.org/semi-marathon-de-mulhouse",
+   "verifiedAt": "2026-12-04",
+   "lon": 7.3255,
+   "lat": 47.7526
   },
   {
    "name": "Soli'Run",
@@ -524,6 +3493,70 @@
    "lat": 48.8589
   },
   {
+   "name": "Trail des Aigles",
+   "city": "Gouvieux",
+   "postcode": "60270",
+   "dept": "60",
+   "start": "2027-03-21",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9,
+    15
+   ],
+   "url": "https://trail-des-aigles.adeorun.com/",
+   "registrationUrl": "https://trail-des-aigles.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.4161,
+   "lat": 49.19
+  },
+  {
+   "name": "Trail Évasion en Pays de Lumbres",
+   "city": "Seninghem",
+   "postcode": "62380",
+   "dept": "62",
+   "start": "2027-03-21",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    4,
+    10,
+    15,
+    23,
+    34
+   ],
+   "url": "https://trail-evasion-de-seninghem.adeorun.com/",
+   "registrationUrl": "https://trail-evasion-de-seninghem.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.0147,
+   "lat": 50.697
+  },
+  {
+   "name": "Poker Trail Mont Garrot",
+   "city": "Saint-Suliac",
+   "postcode": "35430",
+   "dept": "35",
+   "start": "2027-03-26",
+   "end": "2027-03-27",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    5.8,
+    3
+   ],
+   "url": "https://nextrun.fr/events/poker-trail-mont-garrot",
+   "registrationUrl": "https://nextrun.fr/events/poker-trail-mont-garrot",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.967,
+   "lat": 48.5713
+  },
+  {
    "name": "Défi 24H Back-Yard JSP Marcoussis",
    "city": "Marcoussis",
    "postcode": "91460",
@@ -543,6 +3576,91 @@
    "lat": 48.6491
   },
   {
+   "name": "Dinard Off Course",
+   "city": "Dinard",
+   "postcode": "35800",
+   "dept": "35",
+   "start": "2027-03-27",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    14,
+    7.5,
+    4.5
+   ],
+   "url": "https://nextrun.fr/events/dinard-off-course",
+   "registrationUrl": "https://nextrun.fr/events/dinard-off-course",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.0602,
+   "lat": 48.629
+  },
+  {
+   "name": "L'Ewen'Ture Trail",
+   "city": "Tarsul",
+   "postcode": "21120",
+   "dept": "21",
+   "start": "2027-03-27",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    15,
+    8
+   ],
+   "url": "https://www.finishers.com/en/event/l-ewen-ture-trail",
+   "registrationUrl": "https://www.finishers.com/book/event/C3tQc",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.9783,
+   "lat": 47.521
+  },
+  {
+   "name": "La F-Day Run",
+   "city": "Saint-Martin-Boulogne",
+   "postcode": "62280",
+   "dept": "62",
+   "start": "2027-03-27",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    0.4,
+    0.8,
+    1.2,
+    2.4,
+    5,
+    9
+   ],
+   "url": "https://la-fday-run.adeorun.com/",
+   "registrationUrl": "https://la-fday-run.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.6468,
+   "lat": 50.7229
+  },
+  {
+   "name": "La Judocéenne, semi-marathon entre campagne et canal",
+   "city": "Saint-Judoce",
+   "postcode": "22630",
+   "dept": "22",
+   "start": "2027-03-27",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    21.1
+   ],
+   "url": "https://nextrun.fr/events/semi-marathon-la-judoc-enne",
+   "registrationUrl": "https://nextrun.fr/events/semi-marathon-la-judoc-enne",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.952,
+   "lat": 48.3646
+  },
+  {
    "name": "Sine Qua Non Run",
    "city": "Paris 3e",
    "postcode": "75003",
@@ -560,6 +3678,301 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.347,
    "lat": 48.8589
+  },
+  {
+   "name": "Les Foulées Impériales",
+   "city": "Compiègne",
+   "postcode": "60200",
+   "dept": "60",
+   "start": "2027-03-28",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://foulees-imperiales.adeorun.com/",
+   "registrationUrl": "https://foulees-imperiales.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.8547,
+   "lat": 49.4006
+  },
+  {
+   "name": "Trail des 3 Clochers",
+   "city": "Ambrières-les-Vallées",
+   "postcode": "53300",
+   "dept": "53",
+   "start": "2027-03-28",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    50,
+    35,
+    25,
+    18,
+    10
+   ],
+   "url": "https://www.strayde.com/trail-des-3-clochers",
+   "registrationUrl": "https://www.strayde.com/trail-des-3-clochers/races/1448",
+   "verifiedAt": "2026-12-04",
+   "lon": -0.6268,
+   "lat": 48.4242
+  },
+  {
+   "name": "Trail des Citadelles",
+   "city": "Lavelanet",
+   "postcode": "09300",
+   "dept": "09",
+   "start": "2027-03-28",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    73,
+    58,
+    40,
+    26,
+    10
+   ],
+   "url": "https://chrono-start.com/events/trail-des-citadelles/",
+   "registrationUrl": "https://chrono-start.fr/Inscription/Course/detail/c/5240",
+   "verifiedAt": "2026-12-04",
+   "lon": 1.8466,
+   "lat": 42.934
+  },
+  {
+   "name": "Trail du Rouergue",
+   "city": "Morlhon-le-Haut",
+   "postcode": "12200",
+   "dept": "12",
+   "start": "2027-03-28",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    42,
+    24,
+    12
+   ],
+   "url": "https://morlhontrail.wordpress.com/a-propos/trail-du-rouergue/",
+   "registrationUrl": "https://morlhontrail.wordpress.com/inscription-menu/",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.0785,
+   "lat": 44.3245
+  },
+  {
+   "name": "10 Kil' de Cluses",
+   "city": "Cluses",
+   "postcode": "74300",
+   "dept": "74",
+   "start": "2027-04",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://www.faucignyathleticclub.com/en-savoir-plus/10-kilometres-de-cluses-29495",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.5775,
+   "lat": 46.0625
+  },
+  {
+   "name": "Chartres en Lumière (Trail in Chartres)",
+   "city": "Chartres",
+   "postcode": "28000",
+   "dept": "28",
+   "start": "2027-04",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    4,
+    10
+   ],
+   "url": "https://www.chartresenlumieres.com/fr/trail-in-chartres-en-lumieres",
+   "registrationUrl": "https://www.marathons.com/fr/events/chartres-en-lumiere_MDkzg",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.5046,
+   "lat": 48.4481
+  },
+  {
+   "name": "Hardloop Trail d'Annecy Les Glaisins",
+   "city": "Annecy",
+   "postcode": "74000",
+   "dept": "74",
+   "start": "2027-04",
+   "end": "2027-04-25",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    11,
+    20,
+    32
+   ],
+   "url": "https://trailannecy.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.1264,
+   "lat": 45.9024
+  },
+  {
+   "name": "Les Foulées d'Orléans",
+   "city": "Orléans",
+   "postcode": "45000",
+   "dept": "45",
+   "start": "2027-04",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10,
+    21.0975
+   ],
+   "url": "https://www.les-foulees-orleans.fr/",
+   "registrationUrl": "https://www.marathons.com/fr/events/foulees-dorleans_GF6JC",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.9122,
+   "lat": 47.8734
+  },
+  {
+   "name": "Trail de la Mandallaz",
+   "city": "La Balme-de-Sillingy",
+   "postcode": "74330",
+   "dept": "74",
+   "start": "2027-04",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10.4,
+    21.6
+   ],
+   "url": "https://traildelamandallaz.wixsite.com/accueil",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.0423,
+   "lat": 45.9648
+  },
+  {
+   "name": "Trail de Sainte-Maure",
+   "city": "Sainte-Maure-de-Touraine",
+   "postcode": "37800",
+   "dept": "37",
+   "start": "2027-04",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    6.6,
+    12,
+    21
+   ],
+   "url": "https://smac-sainte-maure.clubeo.com/",
+   "registrationUrl": "https://www.mytrails.com/fr/events/trail-de-sainte-maure_qF2Tc",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 0.6488,
+   "lat": 47.1099
+  },
+  {
+   "name": "Trail des 3 Couvents",
+   "city": "Saint-Laurent-du-Pont",
+   "postcode": "38380",
+   "dept": "38",
+   "start": "2027-04",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    13,
+    24,
+    53
+   ],
+   "url": "https://traildes3couvents.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.7307,
+   "lat": 45.3812
+  },
+  {
+   "name": "Trail des Croix de Rome",
+   "city": "Magnien",
+   "postcode": "21230",
+   "dept": "21",
+   "start": "2027-04",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    42,
+    20,
+    10
+   ],
+   "url": "https://verticaltrailnature.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.4343,
+   "lat": 47.1074
+  },
+  {
+   "name": "Trail des Reculées",
+   "city": "Lons-le-Saunier",
+   "postcode": "39000",
+   "dept": "39",
+   "start": "2027-04",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    55,
+    39,
+    24,
+    16,
+    11
+   ],
+   "url": "https://traildesreculees.fr",
+   "registrationUrl": "https://www.mytrails.com/fr/events/trail-des-reculees_wDtL6",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.5574,
+   "lat": 46.6758
+  },
+  {
+   "name": "Trail'N Loue",
+   "city": "Mouthier-Haute-Pierre",
+   "postcode": "25920",
+   "dept": "25",
+   "start": "2027-04",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    67,
+    53,
+    35,
+    32,
+    18,
+    10
+   ],
+   "url": "https://trailnloue.com/",
+   "registrationUrl": "https://www.mytrails.com/fr/events/trail-n-loue_hkGmg",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.2812,
+   "lat": 47.0378
   },
   {
    "name": "La Diag78 (Diagonale des Yvelines)",
@@ -582,6 +3995,96 @@
    "verifiedAt": "2026-12-04",
    "lon": 1.9969,
    "lat": 48.5781
+  },
+  {
+   "name": "Marathon de Cheverny et Trail du Pays des Châteaux",
+   "city": "Cheverny",
+   "postcode": "41700",
+   "dept": "41",
+   "start": "2027-04-03",
+   "end": "2027-04-04",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    10,
+    14,
+    21.0975,
+    42.195,
+    63
+   ],
+   "url": "https://marathontrailpaysdeschateaux.com/",
+   "registrationUrl": "https://www.protiming.fr/runnings/detail/8460",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.4579,
+   "lat": 47.4802
+  },
+  {
+   "name": "Semi-marathon de Bourg-lès-Valence",
+   "city": "Bourg-lès-Valence",
+   "postcode": "26500",
+   "dept": "26",
+   "start": "2027-04-03",
+   "end": "2027-04-04",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10,
+    21.0975
+   ],
+   "url": "https://semi-marathon-bourg-les-valence.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.89,
+   "lat": 44.9637
+  },
+  {
+   "name": "Soli'Trail Picard",
+   "city": "Pontpoint",
+   "postcode": "60700",
+   "dept": "60",
+   "start": "2027-04-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    7,
+    13,
+    21
+   ],
+   "url": "https://solitrailpicard.adeorun.com/",
+   "registrationUrl": "https://solitrailpicard.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.65,
+   "lat": 49.3006
+  },
+  {
+   "name": "Ti Trail",
+   "city": "Guer",
+   "postcode": "56380",
+   "dept": "56",
+   "start": "2027-04-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    46,
+    24,
+    14,
+    9
+   ],
+   "url": "https://nextrun.fr/events/ti-trail",
+   "registrationUrl": "https://nextrun.fr/events/ti-trail",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.7435,
+   "lat": 47.5754
   },
   {
    "name": "Trail des Coteaux de Guerville",
@@ -611,6 +4114,1251 @@
    "lat": 48.9543
   },
   {
+   "name": "Trail des Epeutnaerts",
+   "city": "Moringhem",
+   "postcode": "62910",
+   "dept": "62",
+   "start": "2027-04-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    11.4,
+    20.8
+   ],
+   "url": "https://trail-des-epeutnaerts.adeorun.com/",
+   "registrationUrl": "https://trail-des-epeutnaerts.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.118,
+   "lat": 50.7651
+  },
+  {
+   "name": "Entrelacs Run and Trail",
+   "city": "Albens",
+   "postcode": "73410",
+   "dept": "73",
+   "start": "2027-04-04",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    13,
+    23,
+    45,
+    60
+   ],
+   "url": "https://www.entrelacsrunandtrail.com/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.9149,
+   "lat": 45.7865
+  },
+  {
+   "name": "Foulées Saint-Selvaises",
+   "city": "Saint-Selve",
+   "postcode": "33650",
+   "dept": "33",
+   "start": "2027-04-04",
+   "activities": [
+    "Course à pied",
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    21.1,
+    10
+   ],
+   "url": "https://www.fouleesstselvaises.com/",
+   "registrationUrl": "https://www.fouleesstselvaises.com/s-inscrire-aux-foulées/",
+   "verifiedAt": "2026-12-04",
+   "lon": -0.4726,
+   "lat": 44.6574
+  },
+  {
+   "name": "Grenoble-Vizille",
+   "city": "Eybens",
+   "postcode": "38320",
+   "dept": "38",
+   "start": "2027-04-04",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    20,
+    30
+   ],
+   "url": "https://www.grenoble-vizille.fr",
+   "registrationUrl": "https://www.finishers.com/book/event/yQmHK",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.7487,
+   "lat": 45.1526
+  },
+  {
+   "name": "La Flines Équipe",
+   "city": "Flines-lez-Raches",
+   "postcode": "59148",
+   "dept": "59",
+   "start": "2027-04-04",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10,
+    21.1
+   ],
+   "url": "https://la-flines-equipe.adeorun.com/",
+   "registrationUrl": "https://la-flines-equipe.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.1833,
+   "lat": 50.4158
+  },
+  {
+   "name": "Les Sentiers du Paty",
+   "city": "Caromb",
+   "postcode": "84330",
+   "dept": "84",
+   "start": "2027-04-04",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    7,
+    13,
+    25
+   ],
+   "url": "https://jf-chronotrail.fr",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.1078,
+   "lat": 44.11
+  },
+  {
+   "name": "Lyon Urban Trail",
+   "city": "Lyon",
+   "postcode": "69001",
+   "dept": "69",
+   "start": "2027-04-04",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    12,
+    18,
+    25,
+    35
+   ],
+   "url": "https://www.lyonurbantrail.com/",
+   "registrationUrl": "https://www.finishers.com/book/event/Lbhz9",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.8351,
+   "lat": 45.758
+  },
+  {
+   "name": "Marathon de Chinon",
+   "city": "Chinon",
+   "postcode": "37500",
+   "dept": "37",
+   "start": "2027-04-04",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    21.0975,
+    42.195
+   ],
+   "url": "https://www.marathondechinon.fr/",
+   "registrationUrl": "https://www.klikego.com/inscription/marathon-de-chinon-2027/running-course-a-pied/1660098263645-6",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 0.2433,
+   "lat": 47.1692
+  },
+  {
+   "name": "Marathon du Grésivaudan",
+   "city": "Le Versoud",
+   "postcode": "38420",
+   "dept": "38",
+   "start": "2027-04-04",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    12,
+    21,
+    42.195
+   ],
+   "url": "https://gresicourant.fr/pub/gresicourant/new",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.8598,
+   "lat": 45.22
+  },
+  {
+   "name": "Semi-Marathon du Carnaval",
+   "city": "Dunkerque",
+   "postcode": "59140",
+   "dept": "59",
+   "start": "2027-04-04",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    0.7,
+    2.7,
+    10,
+    21.1
+   ],
+   "url": "https://semi-marathon-du-carnaval.adeorun.com/",
+   "registrationUrl": "https://semi-marathon-du-carnaval.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.3431,
+   "lat": 51.0183
+  },
+  {
+   "name": "Trail Coeur Morbihan",
+   "city": "Locminé",
+   "postcode": "56500",
+   "dept": "56",
+   "start": "2027-04-04",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    8,
+    12,
+    34,
+    56
+   ],
+   "url": "https://www.klikego.com/inscrits/trail-coeur-morbihan-2027/1794877762768-1",
+   "registrationUrl": "https://www.klikego.com/inscrits/trail-coeur-morbihan-2027/1794877762768-1",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.8384,
+   "lat": 47.8803
+  },
+  {
+   "name": "Trail de la Vallée de la Course",
+   "city": "Bezinghem",
+   "postcode": "62650",
+   "dept": "62",
+   "start": "2027-04-04",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    5,
+    12,
+    25
+   ],
+   "url": "https://trail-de-bezinghem.adeorun.com/",
+   "registrationUrl": "https://trail-de-bezinghem.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.8591,
+   "lat": 50.5987
+  },
+  {
+   "name": "Bourgad Trail",
+   "city": "Mauron",
+   "postcode": "56430",
+   "dept": "56",
+   "start": "2027-04-10",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    18,
+    9
+   ],
+   "url": "https://nextrun.fr/events/bourgad-trail",
+   "registrationUrl": "https://nextrun.fr/events/bourgad-trail",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.3094,
+   "lat": 48.0839
+  },
+  {
+   "name": "L'Augusto - le trail de l'empereur",
+   "city": "Autun",
+   "postcode": "71400",
+   "dept": "71",
+   "start": "2027-04-10",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    22,
+    10,
+    1.2
+   ],
+   "url": "https://www.autunrunning.com",
+   "registrationUrl": "https://finishers.com/course/l-augusto-le-trail-de-l-empereur",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.3038,
+   "lat": 46.9386
+  },
+  {
+   "name": "La Diabolik de Ragnar",
+   "city": "La Hague (Herqueville)",
+   "postcode": "50440",
+   "dept": "50",
+   "start": "2027-04-10",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9
+   ],
+   "url": "https://www.diabolik-de-ragnar.com/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -1.8214,
+   "lat": 49.6546
+  },
+  {
+   "name": "Le Vallion",
+   "city": "Saint-Jouan-des-Guérets",
+   "postcode": "35430",
+   "dept": "35",
+   "start": "2027-04-10",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    12.2
+   ],
+   "url": "https://nextrun.fr/events/le-vallion",
+   "registrationUrl": "https://nextrun.fr/events/le-vallion",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.9667,
+   "lat": 48.6043
+  },
+  {
+   "name": "Humani'Run",
+   "city": "Meylan",
+   "postcode": "38240",
+   "dept": "38",
+   "start": "2027-04-11",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://www.finishers.com/en/event/humani-run",
+   "registrationUrl": "https://www.finishers.com/book/event/77fdE",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.7865,
+   "lat": 45.2147
+  },
+  {
+   "name": "Les foulées de la Rance",
+   "city": "La Richardais",
+   "postcode": "35780",
+   "dept": "35",
+   "start": "2027-04-11",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    14,
+    8.3
+   ],
+   "url": "https://nextrun.fr/events/les-foulees-de-la-rance",
+   "registrationUrl": "https://nextrun.fr/events/les-foulees-de-la-rance",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.043,
+   "lat": 48.61
+  },
+  {
+   "name": "Semi-marathon de la Presqu'île",
+   "city": "Lège-Cap-Ferret",
+   "postcode": "33950",
+   "dept": "33",
+   "start": "2027-04-11",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    21.1
+   ],
+   "url": "https://semi-legecapferret.com",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -1.174,
+   "lat": 44.7452
+  },
+  {
+   "name": "Trail de l'Ail Fumé",
+   "city": "Arleux",
+   "postcode": "59151",
+   "dept": "59",
+   "start": "2027-04-11",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    8,
+    13,
+    23
+   ],
+   "url": "https://trail-de-lail-fume.adeorun.com/",
+   "registrationUrl": "https://trail-de-lail-fume.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.1041,
+   "lat": 50.2834
+  },
+  {
+   "name": "Trail de la Ligne Rouge",
+   "city": "Thiescourt",
+   "postcode": "60310",
+   "dept": "60",
+   "start": "2027-04-11",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    21,
+    43,
+    101
+   ],
+   "url": "https://trail-ligne-rouge.adeorun.com/",
+   "registrationUrl": "https://trail-ligne-rouge.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.8642,
+   "lat": 49.5581
+  },
+  {
+   "name": "Trail des Vallées Vertes",
+   "city": "Saint-Outrille",
+   "postcode": "18310",
+   "dept": "18",
+   "start": "2027-04-11",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    8.5,
+    16,
+    23
+   ],
+   "url": "https://sites.google.com/view/trail-des-vallees-vertes/",
+   "registrationUrl": "https://www.mytrails.com/en/events/trail-des-vallees-vertes_v8QUU",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.8095,
+   "lat": 47.1414
+  },
+  {
+   "name": "Rock n'Trail",
+   "city": "Muneville-le-Bingard",
+   "postcode": "50490",
+   "dept": "50",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    20,
+    7
+   ],
+   "url": "https://rockntrail.fr/",
+   "registrationUrl": "https://nextrun.fr/events/rock-n-trail",
+   "verifiedAt": "2026-12-04",
+   "lon": -1.4755,
+   "lat": 49.1373
+  },
+  {
+   "name": "Tiken Trail",
+   "city": "Saint-Vincent-sur-Oust",
+   "postcode": "56350",
+   "dept": "56",
+   "start": "2027-04-17",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    56,
+    30,
+    22,
+    14,
+    9,
+    5,
+    2,
+    1,
+    0.6
+   ],
+   "url": "https://www.klikego.com/inscription/tiken-trail-2027/running-course-a-pied/1717731190286-5",
+   "registrationUrl": "https://www.klikego.com/inscription/tiken-trail-2027/running-course-a-pied/1717731190286-5",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.149,
+   "lat": 47.702
+  },
+  {
+   "name": "Trail by Apiruntour",
+   "city": "Liffré",
+   "postcode": "35340",
+   "dept": "35",
+   "start": "2027-04-17",
+   "end": "2027-04-18",
+   "activities": [
+    "Trail",
+    "Marche nordique"
+   ],
+   "distances": [
+    8,
+    15,
+    22,
+    32
+   ],
+   "url": "https://apirun.fr/pages/trail-apirun-tour",
+   "registrationUrl": "https://www.klikego.com/inscription/trail-by-apiruntour-2027/course-a-pied-running/1624160890633-8",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.5064,
+   "lat": 48.2025
+  },
+  {
+   "name": "Beginners' Trail",
+   "city": "Laffrey",
+   "postcode": "38220",
+   "dept": "38",
+   "start": "2027-04-18",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    7,
+    14
+   ],
+   "url": "https://www.alpha-sport-event.fr/copie-de-run-bike",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.7792,
+   "lat": 45.0271
+  },
+  {
+   "name": "Trail du Moulin de la Mer",
+   "city": "Matignon",
+   "postcode": "22550",
+   "dept": "22",
+   "start": "2027-04-18",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    19.1,
+    9.9
+   ],
+   "url": "https://nextrun.fr/events/trail-du-moulin-de-la-mer",
+   "registrationUrl": "https://nextrun.fr/events/trail-du-moulin-de-la-mer",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.2916,
+   "lat": 48.6023
+  },
+  {
+   "name": "Grand Raid Ventoux by UTMB",
+   "city": "Malaucène",
+   "postcode": "84340",
+   "dept": "84",
+   "start": "2027-04-23",
+   "end": "2027-04-25",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    26,
+    51,
+    87,
+    125
+   ],
+   "url": "https://ventoux.utmb.world/fr",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.1559,
+   "lat": 44.1804
+  },
+  {
+   "name": "Thonon-les-Bains Running Race",
+   "city": "Thonon-les-Bains",
+   "postcode": "74200",
+   "dept": "74",
+   "start": "2027-04-23",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://running.thonon-cyclingrace.fr/",
+   "registrationUrl": "https://www.finishers.com/book/event/jYAQ9",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.4776,
+   "lat": 46.3745
+  },
+  {
+   "name": "Ultra Trail des Monts d'Arrée (UTMA)",
+   "city": "Commana",
+   "postcode": "29450",
+   "dept": "29",
+   "start": "2027-04-23",
+   "end": "2027-04-24",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9,
+    15,
+    25,
+    45,
+    65
+   ],
+   "url": "https://www.klikego.com/inscription/ultra-trail-des-monts-darree-utma-2027/running-course-a-pied/1748916984787-4",
+   "registrationUrl": "https://www.klikego.com/inscription/ultra-trail-des-monts-darree-utma-2027/running-course-a-pied/1748916984787-4",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -3.9724,
+   "lat": 48.4126
+  },
+  {
+   "name": "Abalone Marathon de Nantes",
+   "city": "Nantes",
+   "postcode": "44000",
+   "dept": "44",
+   "start": "2027-04-24",
+   "end": "2027-04-25",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    42.195,
+    21.097,
+    10
+   ],
+   "url": "https://www.marathondenantes.com/marathon",
+   "registrationUrl": "https://in.njuko.com/abalonemarathondenantes2027",
+   "verifiedAt": "2026-12-04",
+   "lon": -1.5603,
+   "lat": 47.2382
+  },
+  {
+   "name": "Marathon International de Biarritz Pays Basque",
+   "city": "Biarritz",
+   "postcode": "64200",
+   "dept": "64",
+   "start": "2027-04-24",
+   "end": "2027-04-25",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    42.195,
+    21.1,
+    14,
+    10,
+    5
+   ],
+   "url": "https://www.marathonbiarritz.com/",
+   "registrationUrl": "https://in.sports107.com/marathon-international-biarritz-pays-basque-2027/",
+   "verifiedAt": "2026-12-04",
+   "lon": -1.5557,
+   "lat": 43.4709
+  },
+  {
+   "name": "15 km Internationaux du Puy",
+   "city": "Le Puy-en-Velay",
+   "postcode": "43000",
+   "dept": "43",
+   "start": "2027-04-25",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    15
+   ],
+   "url": "https://15kmdupuy.fr/",
+   "registrationUrl": "https://forms.registration4all.com/EventRegistration/Register_Sport_Event_AddParticipant.aspx?EventID=220771&ActivityID=57402",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.8973,
+   "lat": 45.0283
+  },
+  {
+   "name": "L'appel de la Forêt",
+   "city": "Vieux-Moulin",
+   "postcode": "60350",
+   "dept": "60",
+   "start": "2027-04-25",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    25
+   ],
+   "url": "https://lappel-de-la-foret.adeorun.com/",
+   "registrationUrl": "https://lappel-de-la-foret.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.9279,
+   "lat": 49.3905
+  },
+  {
+   "name": "Marathon Bresse Dombes",
+   "city": "Châtillon-sur-Chalaronne",
+   "postcode": "01400",
+   "dept": "01",
+   "start": "2027-04-25",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10,
+    21.0975,
+    42.195
+   ],
+   "url": "https://www.marathon-bressedombes.fr/",
+   "registrationUrl": "https://www.finishers.com/book/event/62but",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.9549,
+   "lat": 46.1264
+  },
+  {
+   "name": "Foulées de Nogent-le-Phaye",
+   "city": "Nogent-le-Phaye",
+   "postcode": "28630",
+   "dept": "28",
+   "start": "2027-05",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    3,
+    7
+   ],
+   "url": "https://www.finishers.com/da/e/foulees-de-nogent-le-phaye",
+   "registrationUrl": "https://www.mytrails.com/da/events/foulees-de-nogent-le-phaye_CJWtj",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.5809,
+   "lat": 48.4497
+  },
+  {
+   "name": "Grand Raid 73",
+   "city": "Cruet",
+   "postcode": "73800",
+   "dept": "73",
+   "start": "2027-05",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    23,
+    50,
+    74.5
+   ],
+   "url": "https://www.grandraid73.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.093,
+   "lat": 45.5324
+  },
+  {
+   "name": "Les Boucles des Bouchures",
+   "city": "Prissac",
+   "postcode": "36370",
+   "dept": "36",
+   "start": "2027-05",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    7,
+    15,
+    26
+   ],
+   "url": "https://contactcdr36.wixsite.com/cdr36/copie-de-run-bouillasse",
+   "registrationUrl": "https://www.mytrails.com/en/events/the-bouchures-loops_Hwm6v",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.2946,
+   "lat": 46.5195
+  },
+  {
+   "name": "Les Foulées de la Forêt",
+   "city": "Le Poinçonnet",
+   "postcode": "36330",
+   "dept": "36",
+   "start": "2027-05",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    5,
+    13,
+    23
+   ],
+   "url": "https://usprunningtrail36.wixsite.com/usp-running-trail",
+   "registrationUrl": "https://www.mytrails.com/fr/events/les-foulees-de-la-foret_tPGWy",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.7257,
+   "lat": 46.7544
+  },
+  {
+   "name": "Marathon du Clair de Lune (Moonlight Marathon)",
+   "city": "Doussard",
+   "postcode": "74210",
+   "dept": "74",
+   "start": "2027-05",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    42.195
+   ],
+   "url": "http://www.marathon-du-clair-de-lune.com",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.2211,
+   "lat": 45.7636
+  },
+  {
+   "name": "Run&Fest",
+   "city": "Mâcon",
+   "postcode": "71000",
+   "dept": "71",
+   "start": "2027-05",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    42.195,
+    21.1,
+    10
+   ],
+   "url": "https://runandfest.com/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.8083,
+   "lat": 46.3265
+  },
+  {
+   "name": "Trail de l'Escarenoise",
+   "city": "L'Escarène",
+   "postcode": "06440",
+   "dept": "06",
+   "start": "2027-05",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    11.5,
+    20
+   ],
+   "url": "https://www.finishers.com/fr/course/trail-de-l-escarenoise",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 7.3665,
+   "lat": 43.8303
+  },
+  {
+   "name": "Trail des Balcons Sud de Chartreuse",
+   "city": "Quaix-en-Chartreuse",
+   "postcode": "38950",
+   "dept": "38",
+   "start": "2027-05",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    5,
+    28
+   ],
+   "url": "https://trailquaix.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.7302,
+   "lat": 45.2591
+  },
+  {
+   "name": "Trail des Châteaux de Saint-Cyr",
+   "city": "Saint-Cyr-en-Val",
+   "postcode": "45590",
+   "dept": "45",
+   "start": "2027-05",
+   "activities": [
+    "Trail",
+    "Marche nordique"
+   ],
+   "distances": [
+    8,
+    16,
+    23
+   ],
+   "url": "https://trail-saint-cyr-en-val.fr/",
+   "registrationUrl": "https://www.mytrails.com/fr/events/trail-des-chateaux-de-saint-cyr-en-val_yv6hh",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.9551,
+   "lat": 47.814
+  },
+  {
+   "name": "Trail du Grand Sénonais",
+   "city": "Sens",
+   "postcode": "89100",
+   "dept": "89",
+   "start": "2027-05",
+   "activities": [
+    "Trail",
+    "Marche nordique"
+   ],
+   "distances": [
+    100,
+    40,
+    20,
+    12
+   ],
+   "url": "https://trail-du-grand-senonais.fr/",
+   "registrationUrl": "https://www.mytrails.com/fr/events/trail-du-grand-senonais_9hfD8",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.3039,
+   "lat": 48.1949
+  },
+  {
+   "name": "Trail Nivolet-Revard",
+   "city": "Voglans",
+   "postcode": "73420",
+   "dept": "73",
+   "start": "2027-05",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    7,
+    14,
+    28,
+    53
+   ],
+   "url": "https://www.nivoletrevard.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.8892,
+   "lat": 45.6287
+  },
+  {
+   "name": "Trail de Château-Renard",
+   "city": "Château-Renard",
+   "postcode": "45220",
+   "dept": "45",
+   "start": "2027-05-01",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9,
+    17,
+    32
+   ],
+   "url": "https://samruntrail.wixsite.com/club",
+   "registrationUrl": "https://www.mytrails.com/fr/events/trail-de-chateau-renard_2tckN",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.9166,
+   "lat": 47.9299
+  },
+  {
+   "name": "Trail de la Cité des Pêcheurs",
+   "city": "Étaples",
+   "postcode": "62630",
+   "dept": "62",
+   "start": "2027-05-01",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    8,
+    16
+   ],
+   "url": "https://trail-de-la-cite-des-pecheurs.adeorun.com/",
+   "registrationUrl": "https://trail-de-la-cite-des-pecheurs.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.6462,
+   "lat": 50.5247
+  },
+  {
+   "name": "Trail du Laudon",
+   "city": "Saint-Jorioz",
+   "postcode": "74410",
+   "dept": "74",
+   "start": "2027-05-01",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    14,
+    26,
+    42
+   ],
+   "url": "https://www.traildulaudon.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.1496,
+   "lat": 45.8247
+  },
+  {
+   "name": "Trail des 2 Monts",
+   "city": "Fleurines",
+   "postcode": "60700",
+   "dept": "60",
+   "start": "2027-05-02",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    11,
+    22,
+    30
+   ],
+   "url": "https://trail-des-2-monts.adeorun.com/",
+   "registrationUrl": "https://trail-des-2-monts.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.5905,
+   "lat": 49.2628
+  },
+  {
+   "name": "Endurance Trail des Corsaires",
+   "city": "Plévenon",
+   "postcode": "22240",
+   "dept": "22",
+   "start": "2027-05-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    170
+   ],
+   "url": "https://nextrun.fr/events/endurance-trail-des-corsaires",
+   "registrationUrl": "https://nextrun.fr/events/endurance-trail-des-corsaires",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.3171,
+   "lat": 48.6581
+  },
+  {
+   "name": "Volvic Volcanic Experience",
+   "city": "Volvic",
+   "postcode": "63530",
+   "dept": "63",
+   "start": "2027-05-06",
+   "end": "2027-05-08",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    4.7,
+    17,
+    21,
+    26,
+    46,
+    85,
+    111
+   ],
+   "url": "https://www.volvic-vvx.com",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.0211,
+   "lat": 45.8647
+  },
+  {
+   "name": "La Houle en cavale",
+   "city": "Cancale",
+   "postcode": "35260",
+   "dept": "35",
+   "start": "2027-05-07",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10.6,
+    5.3
+   ],
+   "url": "https://nextrun.fr/events/la-houle-en-cavale",
+   "registrationUrl": "https://nextrun.fr/events/la-houle-en-cavale",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.8598,
+   "lat": 48.6895
+  },
+  {
+   "name": "Ultra-Trail des Coursières",
+   "city": "Saint-Martin-en-Haut",
+   "postcode": "69850",
+   "dept": "69",
+   "start": "2027-05-07",
+   "end": "2027-05-08",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    12,
+    24,
+    51.9,
+    104,
+    163
+   ],
+   "url": "https://www.traildescoursieres.fr/ultra-trail-des-coursieres/",
+   "registrationUrl": "https://www.finishers.com/book/event/fe8L3",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 4.5561,
+   "lat": 45.6583
+  },
+  {
+   "name": "Trail de la Haute Durance",
+   "city": "L'Argentière-la-Bessée",
+   "postcode": "05120",
+   "dept": "05",
+   "start": "2027-05-08",
+   "end": "2027-05-10",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    3.8,
+    10,
+    17,
+    33
+   ],
+   "url": "https://www.finishers.com/en/event/trail-de-la-haute-durance",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.4716,
+   "lat": 44.7835
+  },
+  {
+   "name": "Trail des Forts de Besançon",
+   "city": "Besançon",
+   "postcode": "25000",
+   "dept": "25",
+   "start": "2027-05-08",
+   "end": "2027-05-09",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    72,
+    42,
+    22,
+    17,
+    11,
+    5.4
+   ],
+   "url": "https://www.traildesforts.com/",
+   "registrationUrl": "https://www.finishers.com/en/event/besancon-forts-trail",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.0123,
+   "lat": 47.2602
+  },
+  {
+   "name": "Trail des Pyramides Noires",
+   "city": "Oignies",
+   "postcode": "62590",
+   "dept": "62",
+   "start": "2027-05-14",
+   "end": "2027-05-15",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    23,
+    46,
+    60,
+    90,
+    125
+   ],
+   "url": "https://trail-des-pyramides-noires.adeorun.com/",
+   "registrationUrl": "https://trail-des-pyramides-noires.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.9917,
+   "lat": 50.4636
+  },
+  {
+   "name": "Lozère Trail",
+   "city": "Chanac",
+   "postcode": "48230",
+   "dept": "48",
+   "start": "2027-05-15",
+   "end": "2027-05-16",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    110,
+    52,
+    27,
+    24,
+    12
+   ],
+   "url": "https://www.lozeretrail.com",
+   "registrationUrl": "https://action12.net/event/lozere-trail",
+   "verifiedAt": "2026-12-04",
+   "lon": 3.3462,
+   "lat": 44.4549
+  },
+  {
    "name": "Marathon Médiéval de Seine-et-Marne",
    "city": "Provins",
    "postcode": "77160",
@@ -631,6 +5379,1114 @@
    "verifiedAt": "2026-12-04",
    "lon": 3.3068,
    "lat": 48.5288
+  },
+  {
+   "name": "Marathon Var Provence Verte",
+   "city": "Brignoles",
+   "postcode": "83170",
+   "dept": "83",
+   "start": "2027-05-15",
+   "end": "2027-05-16",
+   "activities": [
+    "Course à pied",
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    10.7,
+    21.0975,
+    26,
+    42.195
+   ],
+   "url": "https://marathon-var-provence-verte.com",
+   "registrationUrl": "https://finishers.com/course/marathon-var-provence-verte",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.0759,
+   "lat": 43.3878
+  },
+  {
+   "name": "The Forest Clock on Fire",
+   "city": "Hesdin-l'Abbé",
+   "postcode": "62360",
+   "dept": "62",
+   "start": "2027-05-15",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    26,
+    58.5,
+    117
+   ],
+   "url": "https://the-forest-clock-on-fire.adeorun.com/",
+   "registrationUrl": "https://the-forest-clock-on-fire.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.6856,
+   "lat": 50.6688
+  },
+  {
+   "name": "Trail de Guerlédan",
+   "city": "Saint-Gelven",
+   "postcode": "22570",
+   "dept": "22",
+   "start": "2027-05-15",
+   "end": "2027-05-16",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    72,
+    35,
+    30,
+    26,
+    16,
+    13,
+    11,
+    3,
+    1.1,
+    0.7
+   ],
+   "url": "https://www.klikego.com/inscription/trail-de-guerledan-2027/course-a-pied-running/1701485071110-4",
+   "registrationUrl": "https://www.klikego.com/inscription/trail-de-guerledan-2027/course-a-pied-running/1701485071110-4",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -3.1937,
+   "lat": 48.236
+  },
+  {
+   "name": "Trail du Belvédère",
+   "city": "Chemiré-le-Gaudin",
+   "postcode": "72210",
+   "dept": "72",
+   "start": "2027-05-15",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    21,
+    11
+   ],
+   "url": "https://www.lesbipedesgaudinois.fr",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -0.0103,
+   "lat": 47.932
+  },
+  {
+   "name": "24H Backyard d'Arvigna",
+   "city": "Arvigna",
+   "postcode": "09100",
+   "dept": "09",
+   "start": "2027-05-16",
+   "end": "2027-05-17",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    6.6
+   ],
+   "url": "https://chrono-start.com/events/les-24h-backyard-darvigna/",
+   "registrationUrl": "https://chrono-start.fr/Inscription/Course/detail/c/5316",
+   "verifiedAt": "2026-12-04",
+   "lon": 1.7283,
+   "lat": 43.0577
+  },
+  {
+   "name": "La Pass'Trail",
+   "city": "Oissel",
+   "postcode": "76350",
+   "dept": "76",
+   "start": "2027-05-16",
+   "activities": [
+    "Trail",
+    "Course à pied"
+   ],
+   "distances": [
+    24,
+    16,
+    10,
+    5
+   ],
+   "url": "https://lapasstrail.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": 1.0751,
+   "lat": 49.3457
+  },
+  {
+   "name": "Marathon des Alpes (Alps Marathon)",
+   "city": "Bourg-Saint-Maurice",
+   "postcode": "73700",
+   "dept": "73",
+   "start": "2027-05-16",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    21.0975,
+    42.195
+   ],
+   "url": "https://www.marathondesalpes.com/",
+   "registrationUrl": "https://www.finishers.com/book/event/FkBEe",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.7614,
+   "lat": 45.6638
+  },
+  {
+   "name": "Val Foncine Trail",
+   "city": "Foncine-le-Haut",
+   "postcode": "39460",
+   "dept": "39",
+   "start": "2027-05-16",
+   "end": "2027-05-17",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    36,
+    26,
+    15,
+    10
+   ],
+   "url": "https://val-foncine-trail.fr/",
+   "registrationUrl": "https://www.mytrails.com/fr/events/val-foncine-trail_ra6zy",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.0611,
+   "lat": 46.663
+  },
+  {
+   "name": "Trail du Moucherotte",
+   "city": "Saint-Nizier-du-Moucherotte",
+   "postcode": "38250",
+   "dept": "38",
+   "start": "2027-05-21",
+   "end": "2027-05-23",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    8,
+    11,
+    26,
+    45
+   ],
+   "url": "https://traildumoucherotte.com/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.6306,
+   "lat": 45.1638
+  },
+  {
+   "name": "La Douze Mont-Blanc Passy",
+   "city": "Passy",
+   "postcode": "74190",
+   "dept": "74",
+   "start": "2027-05-22",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    3.2,
+    6.8,
+    11.5,
+    18.7
+   ],
+   "url": "https://www.ladouze-trail.com/mont-blanc-passy",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.7507,
+   "lat": 45.9579
+  },
+  {
+   "name": "Trail du Cap Orne / Ultra Trail du Cap Orne",
+   "city": "Feuguerolles-Bully",
+   "postcode": "14320",
+   "dept": "14",
+   "start": "2027-05-22",
+   "end": "2027-05-23",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    8,
+    14,
+    40,
+    85
+   ],
+   "url": "https://traildelaguigne.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -0.4095,
+   "lat": 49.1125
+  },
+  {
+   "name": "Trail du lac",
+   "city": "Taupont",
+   "postcode": "56800",
+   "dept": "56",
+   "start": "2027-05-22",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    56,
+    25.8,
+    14.9,
+    8.1,
+    4
+   ],
+   "url": "https://nextrun.fr/events/trail-du-lac",
+   "registrationUrl": "https://nextrun.fr/events/trail-du-lac",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.4416,
+   "lat": 47.9605
+  },
+  {
+   "name": "Trail du Saut du Doubs",
+   "city": "Villers-le-Lac",
+   "postcode": "25130",
+   "dept": "25",
+   "start": "2027-05-22",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    35,
+    20,
+    10
+   ],
+   "url": "http://www.traildusautdudoubs.com/",
+   "registrationUrl": "https://www.mytrails.com/fr/events/trail-du-saut-du-doubs_2w9Qk",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.6946,
+   "lat": 47.073
+  },
+  {
+   "name": "La Passagère",
+   "city": "Saint-Malo",
+   "postcode": "35400",
+   "dept": "35",
+   "start": "2027-05-23",
+   "activities": [
+    "Trail",
+    "Course à pied"
+   ],
+   "distances": [
+    25,
+    14,
+    8
+   ],
+   "url": "https://nextrun.fr/events/la-passagere",
+   "registrationUrl": "https://nextrun.fr/events/la-passagere",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.0066,
+   "lat": 48.6465
+  },
+  {
+   "name": "Le Trail des Tortues",
+   "city": "Saint-Just-en-Chaussée",
+   "postcode": "60130",
+   "dept": "60",
+   "start": "2027-05-23",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    15
+   ],
+   "url": "https://trail-des-tortues.adeorun.com/",
+   "registrationUrl": "https://trail-des-tortues.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.4145,
+   "lat": 49.5132
+  },
+  {
+   "name": "Marathon d'Auxerre et ses Terroirs",
+   "city": "Auxerre",
+   "postcode": "89000",
+   "dept": "89",
+   "start": "2027-05-23",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    42.195,
+    21.1,
+    13,
+    7.5
+   ],
+   "url": "https://marathon-auxerre.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 3.5821,
+   "lat": 47.7939
+  },
+  {
+   "name": "Adidas Terrex Maxi-Race",
+   "city": "Annecy",
+   "postcode": "74000",
+   "dept": "74",
+   "start": "2027-05-28",
+   "end": "2027-05-30",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    19,
+    42,
+    55,
+    100,
+    105
+   ],
+   "url": "https://www.maxi-race.org/fr/france/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.1264,
+   "lat": 45.9024
+  },
+  {
+   "name": "Le Havre Urban Trail (LHUT) 2027",
+   "city": "Le Havre",
+   "postcode": "76600",
+   "dept": "76",
+   "start": "2027-05-28",
+   "end": "2027-05-30",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    42,
+    21,
+    12,
+    7
+   ],
+   "url": "https://lhut.fr/",
+   "registrationUrl": "https://in.njuko.com/lhut27",
+   "verifiedAt": "2026-12-04",
+   "lon": 0.1312,
+   "lat": 49.4958
+  },
+  {
+   "name": "La Brizeuse",
+   "city": "Brix",
+   "postcode": "50700",
+   "dept": "50",
+   "start": "2027-05-29",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    16,
+    23,
+    35,
+    50,
+    80
+   ],
+   "url": "https://www.labrizeuse.fr",
+   "registrationUrl": "https://www.labrizeuse.fr/inscriptions",
+   "verifiedAt": "2026-12-04",
+   "lon": -1.5783,
+   "lat": 49.5521
+  },
+  {
+   "name": "Stadium Run Experience",
+   "city": "Toulouse",
+   "postcode": "31000",
+   "dept": "31",
+   "start": "2027-05-29",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://stadiumrunexperience.fr/",
+   "registrationUrl": "https://in.njuko.com/stadium-run-experience-2027",
+   "verifiedAt": "2026-12-04",
+   "lon": 1.4328,
+   "lat": 43.6007
+  },
+  {
+   "name": "Trail des 3 Rivières",
+   "city": "Is-sur-Tille",
+   "postcode": "21120",
+   "dept": "21",
+   "start": "2027-05-29",
+   "end": "2027-05-30",
+   "activities": [
+    "Trail",
+    "Marche nordique",
+    "Course enfant"
+   ],
+   "distances": [
+    84,
+    30,
+    14,
+    8,
+    5,
+    3,
+    1
+   ],
+   "url": "https://trail-des-3-rivieres.finishers.com",
+   "registrationUrl": "https://www.finishers.com/book/event/VupZk",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.1136,
+   "lat": 47.5252
+  },
+  {
+   "name": "Trail des Bières Sacrées",
+   "city": "Larbroye",
+   "postcode": "60400",
+   "dept": "60",
+   "start": "2027-05-30",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    15
+   ],
+   "url": "https://trail-des-bieres-sacrees.adeorun.com/",
+   "registrationUrl": "https://trail-des-bieres-sacrees.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.9591,
+   "lat": 49.5713
+  },
+  {
+   "name": "Trail du Château de Verneuil",
+   "city": "Verneuil-en-Halatte",
+   "postcode": "60550",
+   "dept": "60",
+   "start": "2027-05-30",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    5,
+    10,
+    17,
+    30
+   ],
+   "url": "https://trail-du-chateau-verneuil.adeorun.com/",
+   "registrationUrl": "https://trail-du-chateau-verneuil.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.5347,
+   "lat": 49.2723
+  },
+  {
+   "name": "10 km de Chambéry",
+   "city": "Chambéry",
+   "postcode": "73000",
+   "dept": "73",
+   "start": "2027-06",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://www.10km-chambery.fr/",
+   "registrationUrl": "https://www.finishers.com/book/event/uZAED",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.9064,
+   "lat": 45.5822
+  },
+  {
+   "name": "Aravistrail",
+   "city": "Thônes",
+   "postcode": "74230",
+   "dept": "74",
+   "start": "2027-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    5,
+    11,
+    20,
+    28,
+    48,
+    65
+   ],
+   "url": "http://aravistrail.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.3329,
+   "lat": 45.8834
+  },
+  {
+   "name": "Les Foulées de la Cathédrale",
+   "city": "Chartres",
+   "postcode": "28000",
+   "dept": "28",
+   "start": "2027-06",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    9.8
+   ],
+   "url": "https://www.foulees-de-la-cathedrale.fr/",
+   "registrationUrl": "https://www.marathons.com/fr/events/les-foulees-de-la-cathedrale_2Q9NZ",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.5046,
+   "lat": 48.4481
+  },
+  {
+   "name": "Les Foulées Mélinoises",
+   "city": "Vesoul",
+   "postcode": "70000",
+   "dept": "70",
+   "start": "2027-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    25,
+    14,
+    8
+   ],
+   "url": "https://www.gahs.fr/les-foulees-melinoises/",
+   "registrationUrl": "https://www.mytrails.com/fr/events/les-foulees-melinoises_ZcP2B",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.1523,
+   "lat": 47.6323
+  },
+  {
+   "name": "Les Traces du Loiret",
+   "city": "Saint-Pryvé-Saint-Mesmin",
+   "postcode": "45750",
+   "dept": "45",
+   "start": "2027-06",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    5,
+    10,
+    21
+   ],
+   "url": "https://www.usmolivet-athletisme.com/",
+   "registrationUrl": "https://www.mytrails.com/fr/events/les-traces-du-loiret_Q97mG",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.8448,
+   "lat": 47.8796
+  },
+  {
+   "name": "Macadam Blésois",
+   "city": "Blois",
+   "postcode": "41000",
+   "dept": "41",
+   "start": "2027-06",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    7,
+    12
+   ],
+   "url": "https://www.blois.fr/attractive/festive/macadam",
+   "registrationUrl": "https://www.mytrails.com/fr/events/macadam-blesois_hARtz",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.3049,
+   "lat": 47.5813
+  },
+  {
+   "name": "Megève Nature Trail",
+   "city": "Megève",
+   "postcode": "74120",
+   "dept": "74",
+   "start": "2027-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    13,
+    18,
+    35
+   ],
+   "url": "https://csmegeve.com/evenements/mnt/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.6241,
+   "lat": 45.8397
+  },
+  {
+   "name": "Odysséa Dijon",
+   "city": "Dijon",
+   "postcode": "21000",
+   "dept": "21",
+   "start": "2027-06",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    10,
+    5,
+    1
+   ],
+   "url": "https://odyssea.info/courses/odyssea-dijon/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.0322,
+   "lat": 47.3319
+  },
+  {
+   "name": "Trail de l'Oratoire",
+   "city": "Vendôme",
+   "postcode": "41100",
+   "dept": "41",
+   "start": "2027-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9,
+    18,
+    21
+   ],
+   "url": "https://traildeloratoire.wixsite.com/trail",
+   "registrationUrl": "https://www.mytrails.com/da/events/trail-de-l-oratoire_kgbpV",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.0646,
+   "lat": 47.7995
+  },
+  {
+   "name": "Trail de Sancerre",
+   "city": "Sancerre",
+   "postcode": "18300",
+   "dept": "18",
+   "start": "2027-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    8,
+    15,
+    35,
+    90
+   ],
+   "url": "https://www.trail-de-sancerre.com/",
+   "registrationUrl": "https://www.mytrails.com/fr/events/trail-de-sancerre_AZkzw",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.822,
+   "lat": 47.3248
+  },
+  {
+   "name": "Trail des Bauges",
+   "city": "Le Châtelard",
+   "postcode": "73630",
+   "dept": "73",
+   "start": "2027-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    21,
+    48
+   ],
+   "url": "https://traildesbauges.wixsite.com/traildesbauges",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.1252,
+   "lat": 45.6839
+  },
+  {
+   "name": "Trail du Granier",
+   "city": "Saint-Baldoph",
+   "postcode": "73190",
+   "dept": "73",
+   "start": "2027-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    24
+   ],
+   "url": "https://www.traildugranier.com/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.9459,
+   "lat": 45.5303
+  },
+  {
+   "name": "Trail du Salève",
+   "city": "Saint-Blaise",
+   "postcode": "74350",
+   "dept": "74",
+   "start": "2027-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    17.8,
+    24.8,
+    37.8
+   ],
+   "url": "https://www.traildusaleve.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.0917,
+   "lat": 46.0653
+  },
+  {
+   "name": "Trail I Tre Paesi",
+   "city": "Campo",
+   "postcode": "20142",
+   "dept": "2A",
+   "start": "2027-06",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    12,
+    22
+   ],
+   "url": "https://www.finishers.com/fr/course/trail-i-tre-paesi",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 9.0011,
+   "lat": 41.8908
+  },
+  {
+   "name": "Ultra-Trail du Haut-Giffre",
+   "city": "Samoëns",
+   "postcode": "74340",
+   "dept": "74",
+   "start": "2027-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9,
+    18,
+    33,
+    53,
+    96,
+    128
+   ],
+   "url": "https://uthg-trail.com/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.7553,
+   "lat": 46.0762
+  },
+  {
+   "name": "Bainc'Trail",
+   "city": "Baincthun",
+   "postcode": "62360",
+   "dept": "62",
+   "start": "2027-06-05",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    20,
+    31
+   ],
+   "url": "https://bainctrail.adeorun.com/",
+   "registrationUrl": "https://bainctrail.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 1.7082,
+   "lat": 50.6978
+  },
+  {
+   "name": "La Transju'Trails",
+   "city": "Les Rousses",
+   "postcode": "39220",
+   "dept": "39",
+   "start": "2027-06-05",
+   "end": "2027-06-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    110,
+    65,
+    42,
+    25,
+    5
+   ],
+   "url": "https://www.latransju.com/evenements/la-transju-trail/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.0731,
+   "lat": 46.4911
+  },
+  {
+   "name": "Vercors Marathon",
+   "city": "Villard-de-Lans",
+   "postcode": "38250",
+   "dept": "38",
+   "start": "2027-06-05",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10.7,
+    19.9,
+    42.195
+   ],
+   "url": "https://marathonvercors.com/",
+   "registrationUrl": "https://www.finishers.com/book/event/9Cm38",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 5.5392,
+   "lat": 45.051
+  },
+  {
+   "name": "Marathon de la Liberté (40e édition)",
+   "city": "Caen",
+   "postcode": "14000",
+   "dept": "14",
+   "start": "2027-06-10",
+   "end": "2027-06-13",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    42.195,
+    21.1,
+    10
+   ],
+   "url": "https://www.marathondelaliberte.fr/",
+   "registrationUrl": "https://marathondelaliberte.123go.fr/en",
+   "verifiedAt": "2026-12-04",
+   "lon": -0.3722,
+   "lat": 49.1846
+  },
+  {
+   "name": "La Mora (120 km du Cotentin)",
+   "city": "Beaumont-Hague",
+   "postcode": "50440",
+   "dept": "50",
+   "start": "2027-06-18",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    120
+   ],
+   "url": "https://labarjo.fr/la-mora/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -1.8214,
+   "lat": 49.6546
+  },
+  {
+   "name": "La Barjo",
+   "city": "Beaumont-Hague",
+   "postcode": "50440",
+   "dept": "50",
+   "start": "2027-06-19",
+   "end": "2027-06-20",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    15,
+    27,
+    50,
+    80
+   ],
+   "url": "https://labarjo.fr/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -1.8214,
+   "lat": 49.6546
+  },
+  {
+   "name": "Arc Ekiden 60",
+   "city": "Venette",
+   "postcode": "60280",
+   "dept": "60",
+   "start": "2027-06-20",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    42.2
+   ],
+   "url": "https://arc-ekiden-60.adeorun.com/",
+   "registrationUrl": "https://arc-ekiden-60.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 2.7839,
+   "lat": 49.4207
+  },
+  {
+   "name": "Marathon du Mont-Blanc",
+   "city": "Chamonix-Mont-Blanc",
+   "postcode": "74400",
+   "dept": "74",
+   "start": "2027-06-24",
+   "end": "2027-06-27",
+   "activities": [
+    "Course à pied",
+    "Trail"
+   ],
+   "distances": [
+    10,
+    23,
+    42,
+    90
+   ],
+   "url": "https://www.marathonmontblanc.fr/",
+   "registrationUrl": "https://in.register-livetrail.net/marathon-du-mont-blanc-20271784625645021?currentPage=select-competition",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.9291,
+   "lat": 45.9296
+  },
+  {
+   "name": "Ultra Marin",
+   "city": "Vannes",
+   "postcode": "56000",
+   "dept": "56",
+   "start": "2027-06-24",
+   "end": "2027-06-27",
+   "activities": [
+    "Trail",
+    "Marche nordique"
+   ],
+   "distances": [
+    13,
+    29,
+    34,
+    60,
+    70,
+    100,
+    175
+   ],
+   "url": "https://www.ultra-marin.fr",
+   "registrationUrl": "https://www.klikego.com/inscription/lultra-marin-2027/running-course-a-pied-marche-nordique/1605741692033-7",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -2.7485,
+   "lat": 47.6577
+  },
+  {
+   "name": "La Speed Lohéacienne",
+   "city": "Lohéac",
+   "postcode": "35550",
+   "dept": "35",
+   "start": "2027-06-25",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://nextrun.fr/events/la-speed-loheacienne",
+   "registrationUrl": "https://nextrun.fr/events/la-speed-loheacienne",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": -1.8876,
+   "lat": 47.8719
+  },
+  {
+   "name": "Trail des 3 Pics",
+   "city": "Arbas",
+   "postcode": "31160",
+   "dept": "31",
+   "start": "2027-06-27",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    52,
+    34,
+    22.5,
+    10
+   ],
+   "url": "https://www.les3pics.fr/",
+   "registrationUrl": "https://chrono-start.com/events/trail-des-3-pics/",
+   "verifiedAt": "2026-12-04",
+   "lon": 0.9036,
+   "lat": 42.9925
+  },
+  {
+   "name": "Paris-Versailles",
+   "city": "Paris",
+   "postcode": "75007",
+   "dept": "75",
+   "start": "2027-09-26",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    16.2
+   ],
+   "url": "https://www.parisversailles.com",
+   "registrationUrl": "https://www.parisversailles.com/site/comment-sinscrire/",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "Harmonie Mutuelle 20 km de Paris",
+   "city": "Paris",
+   "postcode": "75016",
+   "dept": "75",
+   "start": "2027-10-10",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    20
+   ],
+   "url": "https://harmonie-mutuelle.20kmparis.com/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
   }
  ],
  "updatedAt": "2026-12-04"

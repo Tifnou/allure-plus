@@ -78,6 +78,7 @@ function fromCurated(r) {
     activities: Array.isArray(r.activities) && r.activities.length ? r.activities : ['Course à pied'],
     distances: (r.distances || []).filter(d => d > 0).sort((a, b) => a - b),
     url: r.url || null, registrationUrl: r.registrationUrl || null, siteUrl: null, verifiedAt: r.verifiedAt || null,
+    unconfirmed: !!r.unconfirmed,
   };
 }
 
