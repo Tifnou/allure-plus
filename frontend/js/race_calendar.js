@@ -294,10 +294,10 @@ function rcOpenModal(id) {
     ${th ? rcFormatsTable(r) : ''}
     ${hasMap ? '<div id="rcal-map" class="rcal-map" aria-label="Lieu de la course"></div>' : ''}
     <div class="rcal-m-actions">
-      ${th ? btn(r.registrationUrl, 'Inscription ↗', true) + btn(r.siteUrl, 'Site de la course ↗', !r.registrationUrl) : btn(r.url, 'Voir la fiche de la course ↗', true)}
+      ${th ? btn(r.registrationUrl, 'Inscription ↗', true) + btn(r.siteUrl, 'Site de la course ↗', !r.registrationUrl) : (r.registrationUrl || r.siteUrl) ? btn(r.registrationUrl, 'Inscription / infos de la course ↗', true) + btn(r.siteUrl, 'Site de l’organisateur ↗', !r.registrationUrl) : btn(r.url, 'Fiche Localrun ↗', true)}
       ${btn(mapUrl, 'Agrandir la carte ↗')}
     </div>
-    <p class="rcal-m-note">${th ? `${rcCredit(r)}${r.verifiedAt ? ' · vérifié le ' + new Date(r.verifiedAt + 'T00:00:00').toLocaleDateString('fr-FR') : ''}. Informations à confirmer sur le site de la course.` : 'Fiche fournie par Localrun.fr : dénivelé, tarifs et inscriptions sont à consulter sur le site de la course.'}</p>
+    <p class="rcal-m-note">${th ? `${rcCredit(r)}${r.verifiedAt ? ' · vérifié le ' + new Date(r.verifiedAt + 'T00:00:00').toLocaleDateString('fr-FR') : ''}. Informations à confirmer sur le site de la course.` : 'Course listée par Localrun.fr : dénivelé, tarifs et inscriptions sont à consulter sur le site de la course.'}</p>
   </div>`;
   document.body.appendChild(bd);
   let map = null;

@@ -68,6 +68,7 @@ const { getElevations } = require('./geoportail_client');
 const { scheduleSync, runFullReconciliation, getSyncStatus, syncBinaryFile, deleteBinaryFile, syncAvatarFile, SYNC_TYPES } = require('./sync');
 const syncClient = require('./sync_client');
 const { mergeCalendars: mergeRaceCalendars } = require('./race_calendar_merge');
+const { extractOfficialLinks } = require('./race_links');
 const { buildPlanWorkbook } = require('./xlsx_export');
 const {
   campusLogin,
@@ -1777,10 +1778,44 @@ async function getLocalrunCalendar() {
   }
   return _raceCalCache;
 }
+// Liens officiels (inscription / site de l'organisateur) lus sur les fiches Localrun, cache disque 30 jours.
+// Tâche de fond, une fiche à la fois (poli : ~0,5 s entre deux), jamais bloquante pour la réponse du calendrier.
+const RACE_LINKS_FILE = path.join(DATA_DIR, 'race_links_cache.json');
+const RACE_LINKS_TTL = 30 * 24 * 3600 * 1000;
+let _raceLinks = null, _raceLinksJob = false;
+function loadRaceLinks() {
+  if (!_raceLinks) { try { _raceLinks = JSON.parse(fs.readFileSync(RACE_LINKS_FILE, 'utf8')); } catch (_) { _raceLinks = {}; } }
+  return _raceLinks;
+}
+function startRaceLinksJob(courses) {
+  const links = loadRaceLinks();
+  const todo = courses.filter(c => c.url && /^https:\/\/localrun\.fr\//.test(c.url) && !(links[c.id] && Date.now() - links[c.id].at < RACE_LINKS_TTL));
+  if (_raceLinksJob || !todo.length) return;
+  _raceLinksJob = true;
+  (async () => {
+    try {
+      for (const c of todo) {
+        try {
+          const r = await fetch(c.url, { signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'Allure+ (calendrier personnel)' } });
+          if (r.ok) links[c.id] = { at: Date.now(), ...extractOfficialLinks(await r.text()) };
+        } catch (_) { /* on réessaiera au prochain passage */ }
+        await new Promise(res => setTimeout(res, 500));
+      }
+    } finally {
+      try { fs.writeFileSync(RACE_LINKS_FILE, JSON.stringify(links)); } catch (_) {}
+      _raceLinksJob = false;
+    }
+  })();
+}
 app.get('/api/races/calendar', requireSession, async (req, res) => {
   try {
     const [lr, th] = await Promise.all([getLocalrunCalendar(), getTrailCatalog()]);
     if (!lr && !(th && th.races.length)) return res.status(502).json({ error: 'Calendrier indisponible pour le moment' });
+    if (lr) {
+      startRaceLinksJob(lr.payload.courses);
+      const links = loadRaceLinks();
+      lr.payload.courses.forEach(c => { const l = links[c.id]; if (l) { c.registrationUrl = l.registrationUrl || null; c.siteUrl = l.siteUrl || null; } });
+    }
     const merged = mergeRaceCalendars(lr ? lr.payload.courses : [], th ? th.races : []);
     res.json({
       source: 'Localrun.fr', sourceUrl: 'https://localrun.fr/calendrier-des-courses/', licence: 'Licence Ouverte 2.0',
