@@ -112,7 +112,17 @@ async function renderStatsAgeGrade() {
         tooltip: { callbacks: {
           title: items => { const p = items[0].raw; return (p.name || 'Course') + ' — ' + new Date(p.x).toLocaleDateString('fr-FR'); },
           label: item => { const p = item.raw; const lv = ageGradeLevelOf(p.y);
-            return [`${String(p.y).replace('.', ',')} % · ${lv.label}`, `${p.dist.toFixed(1).replace('.', ',')} km en ${fmtRaceTime ? fmtRaceTime(p.sec) : p.sec + ' s'} (${p.age} ans)`]; },
+            const T = sec => (fmtRaceTime ? fmtRaceTime(sec) : sec + ' s');
+            const g = groupOf(p.dist), same = pts.filter(q => groupOf(q.dist) === g && Math.abs(q.dist - p.dist) / p.dist < 0.05);
+            const pr = same.reduce((a, b) => (b.sec < a.sec ? b : a), p);
+            const std = AgeGrade.ageStandard(_ageGradeData, { sex: prof.sex, age: p.age, distKm: p.dist });
+            const nowAge = AgeGrade.ageAt(prof.birthDate, new Date().toISOString().slice(0, 10));
+            const lines = [`${String(p.y).replace('.', ',')} % · ${lv.label}`,
+              `${p.dist.toFixed(1).replace('.', ',')} km en ${T(p.sec)} (${p.age} ans à la course)`,
+              `${prof.sex === 'F' ? 'Femme' : 'Homme'}, ${nowAge} ans aujourd’hui`];
+            if (std) lines.push(`Record de ta catégorie à ${p.age} ans : ${T(std)}`);
+            if (same.length > 1) lines.push(`Ton meilleur chrono sur cette distance : ${T(pr.sec)}${pr === p ? ' (celui-ci)' : ''}`);
+            return lines; },
           labelColor: item => { const c = ageGradeLevelOf(item.raw.y).color; return { borderColor: c, backgroundColor: c, borderWidth: 2 }; },
         } } },
       scales: {
