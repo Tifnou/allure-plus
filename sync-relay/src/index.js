@@ -21,6 +21,8 @@
 // Doit rester synchronise avec SYNC_TYPES (sync.js, cote server.js local) -
 // simple garde-fou pour eviter qu'un type de donnee arbitraire cree des cles
 // KV non bornees (le CLIENT_KEY protege deja l'acces, mais autant rester strict).
+import { fetchCatalog } from './trailhorizon.js';
+
 const ALLOWED_TYPES = [
   'user_data', 'records_overrides', 'races', 'gear', 'activity_gear',
   'session_analyses', 'weight_history', 'health_snapshots', 'pps', 'pace_profile',
@@ -177,6 +179,32 @@ async function handleDeleteFile(req, env, email, filename) {
   return json({ ok: true });
 }
 
+// Catalogue Trail Horizon partagé (même pour tous les comptes, donc sans email) : rafraîchi au plus une fois par jour,
+// une seule requête à la fois (verrou KV), servi périmé plutôt que pas du tout si Trail Horizon est indisponible.
+const TRAIL_CATALOG_KEY = 'catalog:trailhorizon';
+const TRAIL_CATALOG_TTL_MS = 24 * 3600 * 1000;
+async function handleTrailCatalog(env, force) {
+  if (!env.TRAILHORIZON_KEY) return json({ message: 'Trail Horizon non configuré' }, 503);
+  const cached = JSON.parse((await env.SYNC_KV.get(TRAIL_CATALOG_KEY)) || 'null');
+  const fresh = cached && Date.now() - cached.at < TRAIL_CATALOG_TTL_MS;
+  if (fresh && !force) return json({ ...cached, stale: false });
+  const lockKey = TRAIL_CATALOG_KEY + ':lock';
+  if (await env.SYNC_KV.get(lockKey)) return cached ? json({ ...cached, stale: true }) : json({ message: 'Catalogue en cours de chargement' }, 503);
+  await env.SYNC_KV.put(lockKey, '1', { expirationTtl: 120 });
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const { races, partial } = await fetchCatalog(env, today);
+    const payload = { at: Date.now(), partial, races };
+    await env.SYNC_KV.put(TRAIL_CATALOG_KEY, JSON.stringify(payload));
+    return json({ ...payload, stale: false });
+  } catch (e) {
+    if (cached) return json({ ...cached, stale: true, error: e.message });
+    return json({ message: e.message }, 502);
+  } finally {
+    await env.SYNC_KV.delete(lockKey);
+  }
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -184,6 +212,12 @@ export default {
 
     try {
       if (parts[0] !== 'sync') return json({ message: 'Not found' }, 404);
+
+      // /sync/catalog/trail : catalogue Trail Horizon (clé gardée ici, jamais dans l'appli)
+      if (parts[1] === 'catalog' && parts[2] === 'trail' && req.method === 'GET') {
+        if (!checkAuth(env, url.searchParams.get('clientKey'))) return json({ message: 'Client non autorisé' }, 401);
+        return await handleTrailCatalog(env, false);
+      }
 
       // /sync/files/manifest | /sync/files/:filename
       if (parts[1] === 'files') {

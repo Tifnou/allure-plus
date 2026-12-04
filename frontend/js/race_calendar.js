@@ -20,6 +20,7 @@ async function initCalendarPage() {
     root.addEventListener('click', rcOnClick);
     root.addEventListener('change', rcOnChange);
     root.addEventListener('input', rcOnInput);
+    root.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.rcal-item')) { e.preventDefault(); rcOpenModal(e.target.dataset.id); } });
   }
   if (_rcal.data || _rcal.loading) { rcRender(); return; }
   _rcal.loading = true; _rcal.error = '';
@@ -133,14 +134,16 @@ function rcList(results) {
     const d = new Date(r.start + 'T00:00:00');
     const dist = RaceCalendarCalc.formatDistances(r.distances);
     const away = (_rcal.criteria.near && r.lat != null) ? Math.round(RaceCalendarCalc.distanceKm(_rcal.criteria.near.lat, _rcal.criteria.near.lon, r.lat, r.lon)) : null;
-    return `<button type="button" class="rcal-item" data-act="open" data-id="${rcEsc(r.id)}">
+    const extra = rcExtras(r);
+    return `<div class="rcal-item" role="button" tabindex="0" data-act="open" data-id="${rcEsc(r.id)}">
       <span class="rcal-date"><span class="rcal-day">${d.getDate()}</span><span class="rcal-mon">${rcEsc(d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', ''))}</span></span>
       <span class="rcal-main">
         <span class="rcal-name">${rcEsc(r.name)}</span>
         <span class="rcal-where">${rcEsc(r.city)}${r.dept ? ` (${rcEsc(r.dept)})` : ''}${r.region ? ' · ' + rcEsc(r.region) : ''}${away != null ? ` · <strong>à ${away} km</strong>` : ''}</span>
+        ${r.source === 'trailhorizon' && r.url ? `<span class="rcal-credit">${rcCredit(r)}</span>` : ''}
       </span>
-      <span class="rcal-tags">${r.activities.slice(0, 2).map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join('')}${dist.length ? `<span class="rcal-dist">${rcEsc(dist.slice(0, 4).join(' · '))}${dist.length > 4 ? ' …' : ''}</span>` : ''}</span>
-    </button>`;
+      <span class="rcal-tags">${r.activities.slice(0, 2).map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join('')}${dist.length ? `<span class="rcal-dist">${rcEsc(dist.slice(0, 4).join(' · '))}${dist.length > 4 ? ' …' : ''}</span>` : ''}${extra ? `<span class="rcal-extra">${rcEsc(extra)}</span>` : ''}</span>
+    </div>`;
   }
   return `${head}<div class="card rcal-list">${html}</div>`;
 }
@@ -152,16 +155,34 @@ function rcHasFilters() {
   return !!(c.regions.length || c.from || c.to || c.activities.length || c.bands.length || c.text || c.near);
 }
 
+// Mention obligatoire Trail Horizon : « Données : Trail Horizon » avec un lien (sans nofollow) vers l'URL de la course, reprise
+// TELLE QUELLE (paramètres utm compris : ils servent à Trail Horizon à identifier notre trafic — ne rien retirer ni ajouter).
+function rcCredit(r) {
+  return `Données : <a href="${rcEsc(r.url)}" target="_blank" rel="noopener">Trail Horizon</a>`;
+}
+const RC_REG_STATUS = { OPEN: 'Inscriptions ouvertes', CLOSED: 'Inscriptions closes', FULL: 'Complet', SOLD_OUT: 'Complet', NOT_YET_OPEN: 'Inscriptions pas encore ouvertes' };
+function rcMoney(v, cur) { return `${Math.round(v * 100) / 100}`.replace('.', ',') + ' ' + (cur === 'EUR' || !cur ? '€' : cur); }
+// « ↗ 3 100 m D+ · dès 38 € » : le plus long dénivelé et le prix le plus bas des formats (Trail Horizon seulement)
+function rcExtras(r) {
+  const f = r.formats || [];
+  const el = Math.max(0, ...f.map(x => x.elevation || 0)), prices = f.map(x => x.price).filter(v => v > 0);
+  const parts = [];
+  if (el > 0) parts.push(`${el.toLocaleString('fr-FR')} m D+`);
+  if (prices.length) parts.push(`dès ${rcMoney(Math.min(...prices), (f.find(x => x.currency) || {}).currency)}`);
+  return parts.join(' · ');
+}
+
 function rcFooter() {
-  const d = _rcal.data;
+  const d = _rcal.data, n = d.sources || {};
   const when = d.generatedAt ? new Date(d.generatedAt).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-  return `<p class="rcal-source">Source : <a href="${rcEsc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">Localrun.fr</a> — ${rcEsc(d.licence)}${when ? ` · données du ${rcEsc(when)}` : ''}${d.stale ? ' · hors ligne (dernière copie connue)' : ''}.
+  return `<p class="rcal-source">Sources : <a href="${rcEsc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">Localrun.fr</a> — ${rcEsc(d.licence)}${n.trailhorizon ? ' · <a href="https://trailhorizon.fr" target="_blank" rel="noopener">Trail Horizon</a> (trails)' : ''}${when ? ` · données Localrun du ${rcEsc(when)}` : ''}${d.stale ? ' · hors ligne (dernière copie connue)' : ''}.
     Les informations (dates, distances, tarifs, inscriptions) sont à vérifier sur la fiche de la course.</p>`;
 }
 
 function rcToggle(arr, v) { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
 
 function rcOnClick(e) {
+  if (e.target.closest('a')) return; // lien de mention / source : on le laisse s'ouvrir, sans ouvrir la fiche
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const act = b.dataset.act, c = _rcal.criteria;
@@ -237,13 +258,27 @@ function rcOnInput(e) {
 }
 
 // ── Modale de détail ───────────────────────────────────────────────────
+function rcFormatsTable(r) {
+  const f = (r.formats || []).slice().sort((x, y) => (y.distance || 0) - (x.distance || 0));
+  if (!f.length) return '';
+  const km = v => v > 0 ? RaceCalendarCalc.formatDistances([v])[0] : '—';
+  const hour = x => { if (!x.startAt || x.hasStartTime === false) return ''; const d = new Date(x.startAt); return isNaN(d) ? '' : d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }).replace(':', 'h'); };
+  const reg = x => RC_REG_STATUS[x.registrationStatus] ? (x.registrationStatus === 'NOT_YET_OPEN' && x.registrationOpensAt ? `Ouvre le ${new Date(x.registrationOpensAt + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}` : RC_REG_STATUS[x.registrationStatus]) : '';
+  return `<div class="rcal-formats"><table class="rcal-ftable"><thead><tr><th>Format</th><th>Distance</th><th>D+</th><th>Prix</th><th>Départ</th></tr></thead><tbody>${f.map(x => `<tr>
+      <td>${rcEsc(x.name || x.category || '')}${reg(x) ? `<span class="rcal-freg">${rcEsc(reg(x))}</span>` : ''}</td>
+      <td>${km(x.distance)}</td><td>${x.elevation > 0 ? x.elevation.toLocaleString('fr-FR') + ' m' : '—'}</td>
+      <td>${x.price > 0 ? rcMoney(x.price, x.currency) : '—'}</td><td>${hour(x) || '—'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
 function rcOpenModal(id) {
   const r = _rcal.data && _rcal.data.courses.find(x => String(x.id) === String(id));
   if (!r || document.getElementById('rcal-modal')) return;
+  const th = r.source === 'trailhorizon';
   const dist = RaceCalendarCalc.formatDistances(r.distances);
   const hasMap = r.lat != null && r.lon != null && typeof L !== 'undefined';
   const mapUrl = r.lat != null ? `https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lon}#map=12/${r.lat}/${r.lon}` : '';
   const row = (k, v) => v ? `<div class="rcal-m-row"><span class="rcal-m-k">${k}</span><span class="rcal-m-v">${v}</span></div>` : '';
+  const btn = (href, label, primary) => href ? `<a class="rcal-btn${primary ? ' primary' : ''} rcal-link" href="${rcEsc(href)}" target="_blank" rel="noopener noreferrer">${label}</a>` : '';
   const bd = document.createElement('div');
   bd.className = 'stats-modal-backdrop';
   bd.id = 'rcal-modal';
@@ -253,14 +288,16 @@ function rcOpenModal(id) {
       ${row('Date', rcEsc(RaceCalendarCalc.formatDateRange(r.start, r.end)))}
       ${row('Lieu', `${rcEsc(r.city)}${r.postcode ? ' (' + rcEsc(r.postcode) + ')' : ''}${r.region ? '<br><span class="rcal-m-sub">' + rcEsc(r.region) + '</span>' : ''}`)}
       ${row('Type', r.activities.map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join(' '))}
-      ${row('Distances', dist.length ? dist.map(d => `<span class="rcal-dist-chip">${rcEsc(d)}</span>`).join(' ') : '<span class="rcal-m-sub">Non communiquées</span>')}
+      ${th ? '' : row('Distances', dist.length ? dist.map(d => `<span class="rcal-dist-chip">${rcEsc(d)}</span>`).join(' ') : '<span class="rcal-m-sub">Non communiquées</span>')}
+      ${th && r.rating ? row('Note', `${String(r.rating).replace('.', ',')} / 5`) : ''}
     </div>
+    ${th ? rcFormatsTable(r) : ''}
     ${hasMap ? '<div id="rcal-map" class="rcal-map" aria-label="Lieu de la course"></div>' : ''}
     <div class="rcal-m-actions">
-      ${r.url ? `<a class="rcal-btn primary rcal-link" href="${rcEsc(r.url)}" target="_blank" rel="noopener noreferrer">Voir la fiche de la course ↗</a>` : ''}
-      ${mapUrl ? `<a class="rcal-btn rcal-link" href="${rcEsc(mapUrl)}" target="_blank" rel="noopener noreferrer">Agrandir la carte ↗</a>` : ''}
+      ${th ? btn(r.registrationUrl, 'Inscription ↗', true) + btn(r.siteUrl, 'Site de la course ↗', !r.registrationUrl) : btn(r.url, 'Voir la fiche de la course ↗', true)}
+      ${btn(mapUrl, 'Agrandir la carte ↗')}
     </div>
-    <p class="rcal-m-note">Fiche fournie par Localrun.fr : dénivelé, tarifs et inscriptions sont à consulter sur le site de la course.</p>
+    <p class="rcal-m-note">${th ? `${rcCredit(r)}${r.verifiedAt ? ' · vérifié le ' + new Date(r.verifiedAt + 'T00:00:00').toLocaleDateString('fr-FR') : ''}. Informations à confirmer sur le site de la course.` : 'Fiche fournie par Localrun.fr : dénivelé, tarifs et inscriptions sont à consulter sur le site de la course.'}</p>
   </div>`;
   document.body.appendChild(bd);
   let map = null;

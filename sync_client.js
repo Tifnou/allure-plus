@@ -41,6 +41,13 @@ async function pullEnvelope(type, email) {
   return data.envelope;
 }
 
+// Catalogue Trail Horizon (la cle API vit dans le Worker, jamais ici). Renvoie { at, races, stale } ou lève une erreur.
+async function pullTrailCatalog() {
+  const res = await fetch(`${SYNC_RELAY_URL}/sync/catalog/trail?clientKey=${encodeURIComponent(SYNC_CLIENT_KEY)}`, { signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error(`catalogue Trail Horizon indisponible (${res.status})`);
+  return res.json();
+}
+
 async function pullFileManifest(email) {
   const url = `${SYNC_RELAY_URL}/sync/files/manifest?email=${encodeURIComponent(email)}&clientKey=${encodeURIComponent(SYNC_CLIENT_KEY)}`;
   const res = await fetch(url);
@@ -84,4 +91,4 @@ async function deleteFile(email, filename) {
   return await res.json();
 }
 
-module.exports = { isConfigured, pushEntries, pullEnvelope, pullFileManifest, downloadFile, uploadFile, deleteFile };
+module.exports = { isConfigured, pushEntries, pullEnvelope, pullTrailCatalog, pullFileManifest, downloadFile, uploadFile, deleteFile };

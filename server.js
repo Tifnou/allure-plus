@@ -67,6 +67,7 @@ const { analyzeGpx, computeElevationProfile, computeSections } = require('./gpx_
 const { getElevations } = require('./geoportail_client');
 const { scheduleSync, runFullReconciliation, getSyncStatus, syncBinaryFile, deleteBinaryFile, syncAvatarFile, SYNC_TYPES } = require('./sync');
 const syncClient = require('./sync_client');
+const { mergeCalendars: mergeRaceCalendars } = require('./race_calendar_merge');
 const { buildPlanWorkbook } = require('./xlsx_export');
 const {
   campusLogin,
@@ -1699,7 +1700,7 @@ let _raceCalCache = null; // { at, payload }
 function normalizeRaceCalendar(raw) {
   const decode = s => String(s == null ? '' : s).replace(/&amp;/g, '&').replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
   const courses = (Array.isArray(raw && raw.courses) ? raw.courses : []).map(c => ({
-    id: c.id,
+    id: c.id, source: 'localrun',
     name: decode(c.nom),
     city: decode(c.commune),
     postcode: decode(c.code_postal),
@@ -1740,24 +1741,54 @@ app.get('/api/places/search', requireSession, async (req, res) => {
   } catch (err) { handleError(res, err); }
 });
 
+// Catalogue Trail Horizon : récupéré via le relais (la clé API y est gardée, jamais dans l'appli) ; cache mémoire 1 h
+// + copie disque (hors-ligne). Absent / non configuré : le calendrier fonctionne avec Localrun seul.
+const TRAIL_CAT_FILE = path.join(DATA_DIR, 'trail_catalog_cache.json');
+let _trailCatCache = null; // { at, races, stale?, error? }
+async function getTrailCatalog() {
+  if (_trailCatCache && Date.now() - _trailCatCache.at < 3600 * 1000 && !_trailCatCache.error) return _trailCatCache;
+  try {
+    const j = await syncClient.pullTrailCatalog();
+    if (!Array.isArray(j.races)) throw new Error('réponse inattendue');
+    _trailCatCache = { at: Date.now(), races: j.races, stale: !!j.stale };
+    try { fs.writeFileSync(TRAIL_CAT_FILE, JSON.stringify(_trailCatCache)); } catch (_) {}
+  } catch (e) {
+    if (!_trailCatCache) { try { _trailCatCache = JSON.parse(fs.readFileSync(TRAIL_CAT_FILE, 'utf8')); } catch (_) {} }
+    if (_trailCatCache) { _trailCatCache.stale = true; _trailCatCache.error = e.message; _trailCatCache.at = Math.max(_trailCatCache.at, Date.now() - 3000 * 1000); }
+    else return { at: 0, races: [], error: e.message };
+  }
+  return _trailCatCache;
+}
+async function getLocalrunCalendar() {
+  const fresh = _raceCalCache && Date.now() - _raceCalCache.at < 3600 * 1000;
+  if (!fresh) {
+    try {
+      const r = await fetch(RACE_CAL_URL, { signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const payload = normalizeRaceCalendar(await r.json());
+      if (!payload.courses.length) throw new Error('fichier vide');
+      _raceCalCache = { at: Date.now(), payload };
+      try { fs.writeFileSync(RACE_CAL_FILE, JSON.stringify(_raceCalCache)); } catch (_) {}
+    } catch (e) {
+      if (!_raceCalCache) { try { _raceCalCache = JSON.parse(fs.readFileSync(RACE_CAL_FILE, 'utf8')); } catch (_) {} }
+      if (!_raceCalCache) return null;
+      _raceCalCache.stale = true;
+    }
+  }
+  return _raceCalCache;
+}
 app.get('/api/races/calendar', requireSession, async (req, res) => {
   try {
-    const fresh = _raceCalCache && Date.now() - _raceCalCache.at < 3600 * 1000;
-    if (!fresh) {
-      try {
-        const r = await fetch(RACE_CAL_URL, { signal: AbortSignal.timeout(20000) });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        const payload = normalizeRaceCalendar(await r.json());
-        if (!payload.courses.length) throw new Error('fichier vide');
-        _raceCalCache = { at: Date.now(), payload };
-        try { fs.writeFileSync(RACE_CAL_FILE, JSON.stringify(_raceCalCache)); } catch (_) {}
-      } catch (e) {
-        if (!_raceCalCache) { try { _raceCalCache = JSON.parse(fs.readFileSync(RACE_CAL_FILE, 'utf8')); } catch (_) {} }
-        if (!_raceCalCache) return res.status(502).json({ error: 'Calendrier indisponible pour le moment (' + e.message + ')' });
-        _raceCalCache.stale = true;
-      }
-    }
-    res.json({ ..._raceCalCache.payload, fetchedAt: _raceCalCache.at, stale: !!_raceCalCache.stale });
+    const [lr, th] = await Promise.all([getLocalrunCalendar(), getTrailCatalog()]);
+    if (!lr && !(th && th.races.length)) return res.status(502).json({ error: 'Calendrier indisponible pour le moment' });
+    const merged = mergeRaceCalendars(lr ? lr.payload.courses : [], th ? th.races : []);
+    res.json({
+      source: 'Localrun.fr', sourceUrl: 'https://localrun.fr/calendrier-des-courses/', licence: 'Licence Ouverte 2.0',
+      generatedAt: lr ? lr.payload.generatedAt : null,
+      courses: merged.courses,
+      sources: { localrun: lr ? lr.payload.courses.length - merged.duplicates : 0, trailhorizon: merged.trailCount, trailError: th && th.error ? th.error : null },
+      fetchedAt: lr ? lr.at : Date.now(), stale: !!(lr && lr.stale),
+    });
   } catch (err) { handleError(res, err); }
 });
 

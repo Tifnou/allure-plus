@@ -10,3 +10,8 @@ id = "9d23ff620c70498b9a845b13ffd64b95"
 #   CLIENT_KEY — cle partagee, embarquee dans chaque installation Allure+
 #                (identifie l'app, pas une vraie protection — meme modele
 #                de confiance que support-relay/SUPPORT_CLIENT_KEY)
+#   TRAILHORIZON_KEY    — cle API Trail Horizon (th_live_...), gardee ICI uniquement : leur API est
+#                         "serveur a serveur", la cle ne doit jamais etre embarquee dans l'appli.
+#   TRAILHORIZON_ORIGIN — domaine declare comme "domaine autorise" dans l'espace developpeur Trail Horizon
+#                         (en-tete X-TrailHorizon-Origin obligatoire).
+#   Deploiement : cd sync-relay && npx wrangler secret put TRAILHORIZON_KEY && npx wrangler secret put TRAILHORIZON_ORIGIN && npx wrangler deploy
