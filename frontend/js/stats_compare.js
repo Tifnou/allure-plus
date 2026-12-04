@@ -31,6 +31,9 @@ const scmpEsc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<
 const scmpInt = v => Math.round(v).toLocaleString('fr-FR');
 const scmpDec = (v, n = 1) => v.toLocaleString('fr-FR', { minimumFractionDigits: n, maximumFractionDigits: n });
 const scmpHours = h => { const t = Math.round(h * 60); return `${Math.floor(t / 60)} h ${String(t % 60).padStart(2, '0')}`; };
+// Les écarts se calculent sur les valeurs AFFICHÉES (arrondies) : 140 → 141 doit donner +1, pas +2
+const scmpR0 = v => (v == null || isNaN(v) ? v : Math.round(v));
+const scmpR1 = v => (v == null || isNaN(v) ? v : Math.round(v * 10) / 10);
 const scmpSign = v => (v > 0 ? '+' : v < 0 ? '−' : '');
 
 function isStatsModalOpen() { return !!document.getElementById('stats-compare-modal'); }
@@ -158,12 +161,12 @@ function scmpControls(periods, refIdx) {
 
 function scmpKpis(sums, periods, refIdx) {
   const defs = [
-    { label: 'Distance', get: s => s.totals.km, fmt: v => `${scmpDec(v)} km`, dir: 'up' },
+    { label: 'Distance', get: s => scmpR1(s.totals.km), fmt: v => `${scmpDec(v)} km`, dir: 'up' },
     { label: 'D+', get: s => s.totals.elevation, fmt: v => `${scmpInt(v)} m`, dir: 'up' },
     { label: 'Temps', get: s => s.totals.hours, fmt: v => scmpHours(v), dir: 'up' },
     { label: 'Activités', get: s => s.totals.count, fmt: v => scmpInt(v), dir: 'up' },
-    { label: 'Allure moyenne', get: s => s.avgPace, fmt: v => formatPace(v), dir: 'down', dk: 'sec' },
-    { label: 'FC moyenne', get: s => s.avgHR, fmt: v => `${scmpInt(v)} bpm`, dir: 'neutral', dk: 'bpm' },
+    { label: 'Allure moyenne', get: s => scmpR0(s.avgPace), fmt: v => formatPace(v), dir: 'down', dk: 'sec' },
+    { label: 'FC moyenne', get: s => scmpR0(s.avgHR), fmt: v => `${scmpInt(v)} bpm`, dir: 'neutral', dk: 'bpm' },
   ];
   return `<div class="scmp-kpis">${defs.map(d => {
     const vals = sums.map(x => d.get(x.s));
@@ -229,24 +232,24 @@ function renderStatsCompareModalContent() {
   const noData = sums.every(x => x.s.totals.count === 0);
 
   const paceRows = [
-    { label: 'Allure moyenne (course)', get: s => s.avgPace, fmt: v => formatPace(v), dir: 'down', dk: 'sec' },
-    ...StatsCompareCalc.PACE_BANDS.map((b, k) => ({ label: `Meilleure allure · ${b.label}`, get: s => s.paceBands[k].best, fmt: (v, s) => `${formatPace(v)} <small class="scmp-sub">${s.paceBands[k].count} sortie${s.paceBands[k].count > 1 ? 's' : ''}</small>`, dir: 'down', dk: 'sec' })),
-    ...StatsCompareCalc.PACE_BANDS.map((b, k) => ({ label: `Allure moyenne · ${b.label}`, get: s => s.paceBands[k].avg, fmt: v => formatPace(v), dir: 'down', dk: 'sec' })),
+    { label: 'Allure moyenne (course)', get: s => scmpR0(s.avgPace), fmt: v => formatPace(v), dir: 'down', dk: 'sec' },
+    ...StatsCompareCalc.PACE_BANDS.map((b, k) => ({ label: `Meilleure allure · ${b.label}`, get: s => scmpR0(s.paceBands[k].best), fmt: (v, s) => `${formatPace(v)} <small class="scmp-sub">${s.paceBands[k].count} sortie${s.paceBands[k].count > 1 ? 's' : ''}</small>`, dir: 'down', dk: 'sec' })),
+    ...StatsCompareCalc.PACE_BANDS.map((b, k) => ({ label: `Allure moyenne · ${b.label}`, get: s => scmpR0(s.paceBands[k].avg), fmt: v => formatPace(v), dir: 'down', dk: 'sec' })),
   ];
   const effortRows = [
-    { label: 'VO₂max moyenne', get: s => s.vo2Avg, fmt: v => scmpDec(v), dir: 'up', dk: 'dec' },
-    { label: 'VO₂max dernière valeur', get: s => s.vo2Last, fmt: v => scmpDec(v), dir: 'up', dk: 'dec' },
-    { label: 'FC moyenne', get: s => s.avgHR, fmt: v => `${scmpInt(v)} bpm`, dir: 'neutral', dk: 'bpm' },
+    { label: 'VO₂max moyenne', get: s => scmpR1(s.vo2Avg), fmt: v => scmpDec(v), dir: 'up', dk: 'dec' },
+    { label: 'VO₂max dernière valeur', get: s => scmpR1(s.vo2Last), fmt: v => scmpDec(v), dir: 'up', dk: 'dec' },
+    { label: 'FC moyenne', get: s => scmpR0(s.avgHR), fmt: v => `${scmpInt(v)} bpm`, dir: 'neutral', dk: 'bpm' },
     { label: 'FC maximale', get: s => s.maxHR, fmt: v => `${scmpInt(v)} bpm`, dir: 'neutral', dk: 'bpm' },
-    { label: 'Effet aérobie moyen', get: s => s.teAero, fmt: v => scmpDec(v), dir: 'neutral', dk: 'dec' },
-    { label: 'Effet anaérobie moyen', get: s => s.teAna, fmt: v => scmpDec(v), dir: 'neutral', dk: 'dec' },
+    { label: 'Effet aérobie moyen', get: s => scmpR1(s.teAero), fmt: v => scmpDec(v), dir: 'neutral', dk: 'dec' },
+    { label: 'Effet anaérobie moyen', get: s => scmpR1(s.teAna), fmt: v => scmpDec(v), dir: 'neutral', dk: 'dec' },
     { label: 'Calories', get: s => s.totals.calories, fmt: v => scmpInt(v), dir: 'neutral' },
   ];
   const regRows = [
     { label: 'Jours actifs', get: s => s.consistency.activeDays, fmt: (v, s) => `${scmpInt(v)} <small class="scmp-sub">${s.consistency.activePct} %</small>`, dir: 'up', dk: 'abs' },
     { label: 'Plus longue série de jours', get: s => s.consistency.longestStreak, fmt: v => `${scmpInt(v)} j`, dir: 'up', dk: 'abs' },
-    { label: 'Km par semaine (moyenne)', get: s => s.consistency.avgWeeklyKm, fmt: v => scmpDec(v), dir: 'up' },
-    { label: 'Meilleure semaine', get: s => s.consistency.bestWeekKm, fmt: v => `${scmpDec(v)} km`, dir: 'up' },
+    { label: 'Km par semaine (moyenne)', get: s => scmpR1(s.consistency.avgWeeklyKm), fmt: v => scmpDec(v), dir: 'up' },
+    { label: 'Meilleure semaine', get: s => scmpR1(s.consistency.bestWeekKm), fmt: v => `${scmpDec(v)} km`, dir: 'up' },
     { label: 'Semaines à 50 km et plus', get: s => s.consistency.weeksOver50, fmt: v => scmpInt(v), dir: 'up', dk: 'abs' },
     { label: 'Semaines sans activité', get: s => s.consistency.weeksEmpty, fmt: v => scmpInt(v), dir: 'down', dk: 'abs' },
   ];
