@@ -290,7 +290,10 @@ let _activitiesYearDefaulted = false; // évite d'écraser "Toutes les années" 
 // ═══════════════════════════════════════════════
 
 
-function navigateTo(pageId) {
+// opts.scrollTo : position à retrouver (retour depuis le détail d'une activité) ; sinon on repart toujours
+// en haut de la page — sans ça, la position de défilement de la page précédente restait appliquée à la suivante.
+// behavior:'instant' : le document est en scroll-behavior:smooth, on ne veut pas d'animation à un changement de page.
+function navigateTo(pageId, opts) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   const page = el(`page-${pageId}`);
@@ -327,6 +330,7 @@ function navigateTo(pageId) {
   if (pageId === 'route-editor') { if (typeof initRouteEditorPage === 'function') initRouteEditorPage(); }
   // Fond transparent uniquement sur la page Plans
   document.body.classList.toggle('plans-active', pageId === 'plans');
+  window.scrollTo({ top: (opts && opts.scrollTo) || 0, left: 0, behavior: 'instant' });
 }
 
 document.querySelectorAll('.nav-item:not(.nav-item--soon):not(.nav-item--disabled)').forEach(item => {
@@ -1735,6 +1739,7 @@ function sendActivityToRaces(activity) {
 // d'ou l'on vient plutot que d'atterrir systematiquement sur Activites.
 function showActivityDetail(activity, backTo = 'activities') {
   if (!activity) return;
+  const savedScrollY = window.scrollY; // pour retrouver sa place dans la liste au retour
 
   navigateTo('activity-detail');
   el('nav-' + backTo)?.classList.add('active');
@@ -1823,7 +1828,7 @@ function showActivityDetail(activity, backTo = 'activities') {
 
   // Bouton retour — contextuel (voir backTo ci-dessus)
   const backBtn = el('btn-back-activities');
-  backBtn.onclick = () => navigateTo(backTo);
+  backBtn.onclick = () => navigateTo(backTo, { scrollTo: savedScrollY });
   backBtn.lastChild.textContent = backTo === 'records' ? ' Retour aux courses' : ' Retour aux activités';
 
   if (activity.id) loadAndDrawRoute(activity.id, dist, dur);
