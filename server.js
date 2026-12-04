@@ -1715,6 +1715,31 @@ function normalizeRaceCalendar(raw) {
   })).filter(c => c.name && /^\d{4}-\d{2}-\d{2}$/.test(c.start));
   return { source: 'Localrun.fr', sourceUrl: 'https://localrun.fr/calendrier-des-courses/', licence: 'Licence Ouverte 2.0', generatedAt: raw && raw.genere_le || null, courses };
 }
+// Suggestions de communes (nom → plusieurs communes avec code postal et département), pour « Autour de… » du
+// calendrier des courses. API officielle geo.api.gouv.fr : seul le texte tapé est envoyé. Un code postal à 5
+// chiffres ou un nom partiel sont acceptés ; triées par population (les grandes villes d'abord).
+app.get('/api/places/search', requireSession, async (req, res) => {
+  try {
+    const q = String(req.query.q || '').trim().slice(0, 60);
+    if (q.length < 2) return res.json({ places: [] });
+    const byPostcode = /^\d{5}$/.test(q);
+    const url = 'https://geo.api.gouv.fr/communes?fields=nom,codesPostaux,departement,centre,population&limit=8&boost=population&'
+      + (byPostcode ? 'codePostal=' : 'nom=') + encodeURIComponent(q);
+    const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error('Service des communes indisponible (' + r.status + ')');
+    const list = await r.json();
+    const places = (Array.isArray(list) ? list : []).filter(c => c.centre && c.centre.coordinates).map(c => ({
+      name: c.nom,
+      postcode: byPostcode ? q : (c.codesPostaux || [])[0] || '',
+      postcodes: c.codesPostaux || [],
+      dept: c.departement ? c.departement.code : '',
+      deptName: c.departement ? c.departement.nom : '',
+      lat: c.centre.coordinates[1], lon: c.centre.coordinates[0],
+    }));
+    res.json({ places });
+  } catch (err) { handleError(res, err); }
+});
+
 app.get('/api/races/calendar', requireSession, async (req, res) => {
   try {
     const fresh = _raceCalCache && Date.now() - _raceCalCache.at < 3600 * 1000;

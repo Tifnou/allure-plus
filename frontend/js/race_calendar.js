@@ -6,7 +6,7 @@
 // Données : /api/races/calendar (Localrun.fr, Licence Ouverte 2.0 → mention de la source affichée).
 // Calculs purs dans race_calendar_calc.js.
 // ============================================================================
-const _rcal = { data: null, loading: false, error: '', criteria: { regions: [], from: '', to: '', activities: [], bands: [], text: '' }, preset: 'all', limit: 60 };
+const _rcal = { data: null, loading: false, error: '', criteria: { regions: [], from: '', to: '', activities: [], bands: [], text: '', near: null }, place: null, radius: 30, suggest: [], preset: 'all', limit: 60 };
 
 function rcEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function rcTodayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
@@ -68,6 +68,13 @@ function rcFilters() {
       <input id="rcal-text" class="form-input rcal-text" type="search" placeholder="Nom, ville, code postal ou département…" value="${rcEsc(c.text)}" autocomplete="off">
     </div>
     <div class="rcal-row">
+      <label class="rcal-lbl" for="rcal-place">Autour de</label>
+      ${_rcal.place
+        ? `<span class="rcal-place-chip">${rcEsc(_rcal.place.name)}${_rcal.place.postcode ? ' (' + rcEsc(_rcal.place.postcode) + ')' : ''}<button type="button" data-act="place-clear" aria-label="Retirer la ville">&times;</button></span>
+           <select id="rcal-radius" class="form-input rcal-radius" aria-label="Rayon">${[10, 25, 30, 50, 100, 200].map(k => `<option value="${k}"${_rcal.radius === k ? ' selected' : ''}>dans ${k} km</option>`).join('')}</select>`
+        : `<span class="rcal-place-wrap"><input id="rcal-place" class="form-input rcal-text" type="search" placeholder="Ville ou code postal…" autocomplete="off" aria-autocomplete="list"><div id="rcal-suggest" class="rcal-suggest" hidden></div></span>`}
+    </div>
+    <div class="rcal-row">
       <label class="rcal-lbl" for="rcal-region">Région</label>
       <select id="rcal-region" class="form-input">
         <option value="">Toutes les régions (${upcoming.length})</option>
@@ -102,11 +109,12 @@ function rcList(results) {
   const items = shown.map(r => {
     const d = new Date(r.start + 'T00:00:00');
     const dist = RaceCalendarCalc.formatDistances(r.distances);
+    const away = (_rcal.criteria.near && r.lat != null) ? Math.round(RaceCalendarCalc.distanceKm(_rcal.criteria.near.lat, _rcal.criteria.near.lon, r.lat, r.lon)) : null;
     return `<button type="button" class="rcal-item" data-act="open" data-id="${rcEsc(r.id)}">
       <span class="rcal-date"><span class="rcal-day">${d.getDate()}</span><span class="rcal-mon">${rcEsc(d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', ''))}</span></span>
       <span class="rcal-main">
         <span class="rcal-name">${rcEsc(r.name)}</span>
-        <span class="rcal-where">${rcEsc(r.city)}${r.dept ? ` (${rcEsc(r.dept)})` : ''}${r.region ? ' · ' + rcEsc(r.region) : ''}</span>
+        <span class="rcal-where">${rcEsc(r.city)}${r.dept ? ` (${rcEsc(r.dept)})` : ''}${r.region ? ' · ' + rcEsc(r.region) : ''}${away != null ? ` · <strong>à ${away} km</strong>` : ''}</span>
       </span>
       <span class="rcal-tags">${r.activities.slice(0, 2).map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join('')}${dist.length ? `<span class="rcal-dist">${rcEsc(dist.slice(0, 4).join(' · '))}${dist.length > 4 ? ' …' : ''}</span>` : ''}</span>
     </button>`;
@@ -117,7 +125,7 @@ function rcList(results) {
 
 function rcHasFilters() {
   const c = _rcal.criteria;
-  return !!(c.regions.length || c.from || c.to || c.activities.length || c.bands.length || c.text);
+  return !!(c.regions.length || c.from || c.to || c.activities.length || c.bands.length || c.text || c.near);
 }
 
 function rcFooter() {
@@ -135,8 +143,10 @@ function rcOnClick(e) {
   const act = b.dataset.act, c = _rcal.criteria;
   if (act === 'retry') { _rcal.data = null; initCalendarPage(); return; }
   if (act === 'open') { rcOpenModal(b.dataset.id); return; }
+  if (act === 'place-clear') { _rcal.place = null; c.near = null; _rcal.suggest = []; _rcal.limit = 60; rcRender(); return; }
+  if (act === 'place-pick') { rcPickPlace(parseInt(b.dataset.i, 10)); return; }
   if (act === 'more') { _rcal.limit += 60; rcRender(); return; }
-  if (act === 'reset') { _rcal.criteria = { regions: [], from: '', to: '', activities: [], bands: [], text: '' }; _rcal.preset = 'all'; _rcal.limit = 60; rcRender(); return; }
+  if (act === 'reset') { _rcal.criteria = { regions: [], from: '', to: '', activities: [], bands: [], text: '', near: null }; _rcal.place = null; _rcal.suggest = []; _rcal.preset = 'all'; _rcal.limit = 60; rcRender(); return; }
   if (act === 'preset') {
     _rcal.preset = b.dataset.val;
     c.from = ''; c.to = b.dataset.val === 'all' ? '' : rcAddDays(rcTodayStr(), parseInt(b.dataset.val, 10));
@@ -150,6 +160,7 @@ function rcOnClick(e) {
 function rcOnChange(e) {
   const t = e.target, c = _rcal.criteria;
   if (t.id === 'rcal-region') c.regions = t.value ? [t.value] : [];
+  else if (t.id === 'rcal-radius') { _rcal.radius = parseInt(t.value, 10) || 30; c.near = { lat: _rcal.place.lat, lon: _rcal.place.lon, radiusKm: _rcal.radius }; }
   else if (t.id === 'rcal-from') { c.from = t.value; _rcal.preset = ''; if (c.to && c.from && c.to < c.from) c.to = ''; }
   else if (t.id === 'rcal-to') { c.to = t.value; _rcal.preset = ''; }
   else return;
@@ -158,7 +169,40 @@ function rcOnChange(e) {
 }
 
 let _rcalTextTimer = null;
+let _rcalPlaceTimer = null, _rcalPlaceSeq = 0;
+function rcRenderSuggest() {
+  const box = document.getElementById('rcal-suggest');
+  if (!box) return;
+  const list = _rcal.suggest;
+  box.hidden = !list.length && !_rcal.suggestMsg;
+  box.innerHTML = list.length
+    ? list.map((p, i) => `<button type="button" class="rcal-sug" data-act="place-pick" data-i="${i}"><strong>${rcEsc(p.name)}</strong> <span>${rcEsc(p.postcode)}${p.dept ? ' · ' + rcEsc(p.deptName || p.dept) : ''}</span></button>`).join('')
+    : `<div class="rcal-sug-empty">${rcEsc(_rcal.suggestMsg || '')}</div>`;
+}
+function rcPickPlace(i) {
+  const p = _rcal.suggest[i]; if (!p) return;
+  _rcal.place = p; _rcal.suggest = []; _rcal.suggestMsg = '';
+  _rcal.criteria.near = { lat: p.lat, lon: p.lon, radiusKm: _rcal.radius };
+  _rcal.limit = 60;
+  rcRender();
+}
 function rcOnInput(e) {
+  if (e.target.id === 'rcal-place') {
+    clearTimeout(_rcalPlaceTimer);
+    const q = e.target.value.trim(), seq = ++_rcalPlaceSeq;
+    if (q.length < 2) { _rcal.suggest = []; _rcal.suggestMsg = ''; rcRenderSuggest(); return; }
+    _rcalPlaceTimer = setTimeout(async () => {
+      try {
+        const r = await fetch(`${API}/api/places/search?q=${encodeURIComponent(q)}`);
+        const j = await r.json();
+        if (seq !== _rcalPlaceSeq) return; // une saisie plus récente a pris le relais
+        _rcal.suggest = j.places || [];
+        _rcal.suggestMsg = _rcal.suggest.length ? '' : 'Aucune commune trouvée';
+      } catch (err) { if (seq !== _rcalPlaceSeq) return; _rcal.suggest = []; _rcal.suggestMsg = 'Recherche indisponible'; }
+      rcRenderSuggest();
+    }, 250);
+    return;
+  }
   if (e.target.id !== 'rcal-text') return;
   clearTimeout(_rcalTextTimer);
   const v = e.target.value;

@@ -6189,3 +6189,15 @@ body { background: var(--bg) !important; }
 @media (max-width:800px){.tl-f .form-input{width:100%;}.tl-f{flex:1 1 150px;}}
 .rcal-map{height:230px;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin:0 0 16px;z-index:0;}
 .rcal-modal .leaflet-container{font-family:var(--font-body);}
+.rcal-place-wrap{position:relative;flex:1 1 280px;max-width:420px;}
+.rcal-place-wrap .rcal-text{width:100%;}
+.rcal-suggest{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:var(--bg-white);border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden;}
+.rcal-suggest[hidden]{display:none;}
+.rcal-sug{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:none;background:none;color:var(--text-primary);padding:9px 14px;font:13.5px var(--font-body);cursor:pointer;border-bottom:1px solid var(--border-light);}
+.rcal-sug:last-child{border-bottom:none;}
+.rcal-sug:hover,.rcal-sug:focus-visible{background:var(--bg-hover);outline:none;}
+.rcal-sug span{color:var(--text-secondary);font-size:12.5px;white-space:nowrap;}
+.rcal-sug-empty{padding:10px 14px;font-size:12.5px;color:var(--text-secondary);}
+.rcal-place-chip{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font:600 13px var(--font-body);padding:6px 6px 6px 14px;border-radius:20px;}
+.rcal-place-chip button{border:none;background:rgba(255,255,255,.25);color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;line-height:1;font-size:14px;}
+.rcal-radius{width:auto !important;}

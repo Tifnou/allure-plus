@@ -1010,3 +1010,6 @@ html[data-ui="pro"] #page-tools .tl-table th{background:var(--pro-head);color:va
 html[data-ui="pro"] #page-tools .tl-tab{border-radius:8px;background:var(--bg-white);}
 html[data-ui="pro"] #page-tools .tl-tab.on{background:var(--pro-ink);border-color:var(--pro-ink);color:var(--bg-white);}
 html[data-ui="pro"] #page-tools .tl-age{border-radius:10px;}
+html[data-ui="pro"] #page-calendar .rcal-place-chip{background:var(--pro-ink);border-radius:8px;color:var(--bg-white);}
+html[data-ui="pro"] #page-calendar .rcal-filters{overflow:visible;}
+html[data-ui="pro"] #page-calendar .rcal-filters .rcal-row:first-child{border-radius:12px 12px 0 0;}

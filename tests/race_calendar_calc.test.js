@@ -50,3 +50,14 @@ test('formats', () => {
   assert.match(C.formatDateRange('2026-12-06', '2026-12-07'), /^6 → 7 déc\.? 2026$/);
   assert.ok(Math.abs(C.distanceKm(48.8566, 2.3522, 45.764, 4.8357) - 392) < 5);
 });
+
+test('autour d\'une ville : rayon', () => {
+  const near = [
+    mk(10, 'Proche', '2026-12-10', { lat: 48.72, lon: 2.25 }),   // ~Palaiseau
+    mk(11, 'Loin', '2026-12-11', { lat: 43.6, lon: 1.44 }),      // Toulouse
+    mk(12, 'SansGPS', '2026-12-12', { lat: null, lon: null }),
+  ];
+  const c = { near: { lat: 48.7, lon: 2.25, radiusKm: 30 } };
+  assert.deepStrictEqual(C.filterRaces(near, c, today).map(x => x.id), [10]);
+  assert.deepStrictEqual(C.filterRaces(near, { near: { lat: 48.7, lon: 2.25, radiusKm: 800 } }, today).map(x => x.id), [10, 11]);
+});

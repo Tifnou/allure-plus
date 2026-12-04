@@ -23,7 +23,7 @@
   const norm = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const regionOf = c => c.region || NO_REGION;
 
-  // criteria : { regions:[], from:'AAAA-MM-JJ', to:'AAAA-MM-JJ', activities:[], bands:[], text:'' }
+  // criteria : { regions:[], from:'AAAA-MM-JJ', to:'AAAA-MM-JJ', activities:[], bands:[], text:'', near:{lat,lon,radiusKm}|null }
   function filterRaces(courses, criteria, today) {
     const c = criteria || {};
     const regions = c.regions || [], acts = c.activities || [], bands = c.bands || [];
@@ -36,6 +36,10 @@
       if (regions.length && !regions.includes(regionOf(r))) return false;
       if (acts.length && !r.activities.some(a => acts.includes(a))) return false;
       if (bandDefs.length && !r.distances.some(d => bandDefs.some(b => d >= b.min && d <= b.max))) return false;
+      if (c.near && c.near.radiusKm > 0) {
+        if (r.lat == null || r.lon == null) return false;
+        if (distanceKm(c.near.lat, c.near.lon, r.lat, r.lon) > c.near.radiusKm) return false;
+      }
       if (text && !(norm(r.name) + ' ' + norm(r.city) + ' ' + norm(r.postcode) + ' ' + norm(r.dept)).includes(text)) return false;
       return true;
     }).sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name, 'fr'));
