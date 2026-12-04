@@ -1018,6 +1018,6 @@ html[data-ui="pro"] #page-calendar .rcal-year::after{background:var(--pro-ink);o
 html[data-ui="pro"] #page-calendar .rcal-month{padding:8px 22px;background:var(--pro-head);color:var(--text-primary);}
 html[data-ui="pro"] #page-tools .tl-slider{margin-left:22px;margin-right:22px;}
 html[data-ui="pro"] #page-tools .tl-slider input[type=range]{accent-color:var(--pro-ink);}
-html[data-ui="pro"] .rcal-hero-date{background:var(--pro-ink);border-radius:12px;}
+html[data-ui="pro"] .rcal-hero-date{background:var(--pro-ink);color:var(--bg-white);border-radius:12px;}
 html[data-ui="pro"] .rcal-hd-approx{background:var(--bg-white);color:var(--text-primary);border:1.5px dashed var(--border);}
 html[data-ui="pro"] .rcal-when{background:var(--bg);color:var(--text-primary);border:1px solid var(--border);}

@@ -6256,3 +6256,5 @@ button.rcal-month:hover{background:color-mix(in srgb,var(--accent) 8%,var(--bg-h
 .rcal-dist-block .rcal-dist-chip{font-size:16px;padding:5px 14px;border-radius:10px;margin:0;border-color:color-mix(in srgb,var(--accent) 30%,var(--border));background:color-mix(in srgb,var(--accent) 6%,transparent);}
 .rcal-m-actions .rcal-btn.primary{padding:11px 20px;font-size:14px;}
 @media (max-width:520px){.rcal-hero{flex-direction:column}.rcal-hero-date{flex-basis:auto;flex-direction:row;gap:10px;justify-content:flex-start;padding:10px 14px}.rcal-hd-day{font-size:34px}}
+html[data-theme="dark"] .rcal-hero-date{background:#2563eb;}
+.rcal-hd-wd{opacity:.95;}
