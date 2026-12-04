@@ -37,3 +37,14 @@ test('pas de faux doublon : même jour, ville différente, noms différents', ()
   const b = M.fromTrailHorizon(th('x', 'Trail des Crêtes', '2027-06-12'));
   assert.strictEqual(M.sameRace(a, b), false);
 });
+
+test('courses vérifiées : date au mois, région par département, doublon Localrun remplacé', () => {
+  const { fromCurated, mergeCalendars } = require('../race_calendar_merge.js');
+  const c = fromCurated({ name: 'Trail X', start: '2027-05', dept: '78', distances: [20] });
+  assert.deepStrictEqual([c.start, c.end, c.dateApprox, c.region], ['2027-05-01', '2027-05-31', true, 'Île-de-France']);
+  const lr = [{ id: 1, source: 'localrun', name: 'Trail X', city: 'A', start: '2027-05-09', end: '2027-05-09', activities: ['Trail'], distances: [] }];
+  const m = mergeCalendars(lr, [], [{ name: 'Trail X', start: '2027-05-09', dept: '78', url: 'https://x.fr' }]);
+  assert.strictEqual(m.courses.length, 1);
+  assert.strictEqual(m.courses[0].source, 'curated');
+  assert.strictEqual(fromCurated({ name: 'Y', start: '2027-5-1' }), null);
+});

@@ -136,10 +136,10 @@ function rcList(results) {
     const away = (_rcal.criteria.near && r.lat != null) ? Math.round(RaceCalendarCalc.distanceKm(_rcal.criteria.near.lat, _rcal.criteria.near.lon, r.lat, r.lon)) : null;
     const extra = rcExtras(r);
     return `<div class="rcal-item" role="button" tabindex="0" data-act="open" data-id="${rcEsc(r.id)}">
-      <span class="rcal-date"><span class="rcal-day">${d.getDate()}</span><span class="rcal-mon">${rcEsc(d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', ''))}</span></span>
+      <span class="rcal-date"><span class="rcal-day">${r.dateApprox ? '?' : d.getDate()}</span><span class="rcal-mon">${rcEsc(d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', ''))}</span></span>
       <span class="rcal-main">
         <span class="rcal-name">${rcEsc(r.name)}</span>
-        <span class="rcal-where">${rcEsc(r.city)}${r.dept ? ` (${rcEsc(r.dept)})` : ''}${r.region ? ' · ' + rcEsc(r.region) : ''}${away != null ? ` · <strong>à ${away} km</strong>` : ''}</span>
+        <span class="rcal-where">${rcEsc(r.city)}${r.dept ? ` (${rcEsc(r.dept)})` : ''}${r.region ? ' · ' + rcEsc(r.region) : ''}${r.dateApprox ? ' · <em>date à confirmer</em>' : ''}${away != null ? ` · <strong>à ${away} km</strong>` : ''}</span>
         ${r.source === 'trailhorizon' && r.url ? `<span class="rcal-credit">${rcCredit(r)}</span>` : ''}
       </span>
       <span class="rcal-tags">${r.activities.slice(0, 2).map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join('')}${dist.length ? `<span class="rcal-dist">${rcEsc(dist.slice(0, 4).join(' · '))}${dist.length > 4 ? ' …' : ''}</span>` : ''}${extra ? `<span class="rcal-extra">${rcEsc(extra)}</span>` : ''}</span>
@@ -175,7 +175,7 @@ function rcExtras(r) {
 function rcFooter() {
   const d = _rcal.data, n = d.sources || {};
   const when = d.generatedAt ? new Date(d.generatedAt).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-  return `<p class="rcal-source">Sources : <a href="${rcEsc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">Localrun.fr</a> — ${rcEsc(d.licence)}${n.trailhorizon ? ' · <a href="https://trailhorizon.fr" target="_blank" rel="noopener">Trail Horizon</a> (trails)' : ''}${when ? ` · données Localrun du ${rcEsc(when)}` : ''}${d.stale ? ' · hors ligne (dernière copie connue)' : ''}.
+  return `<p class="rcal-source">Sources : <a href="${rcEsc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">Localrun.fr</a> — ${rcEsc(d.licence)}${n.curated ? ` · courses relevées par Allure+ sur les sites des organisateurs${n.curatedUpdatedAt ? ' (mise à jour du ' + new Date(n.curatedUpdatedAt + 'T00:00:00').toLocaleDateString('fr-FR') + ')' : ''}` : ''}${n.trailhorizon ? ' · <a href="https://trailhorizon.fr" target="_blank" rel="noopener">Trail Horizon</a> (trails)' : ''}${when ? ` · données Localrun du ${rcEsc(when)}` : ''}${d.stale ? ' · hors ligne (dernière copie connue)' : ''}.
     Les informations (dates, distances, tarifs, inscriptions) sont à vérifier sur la fiche de la course.</p>`;
 }
 
@@ -285,7 +285,7 @@ function rcOpenModal(id) {
   bd.innerHTML = `<div class="stats-modal rcal-modal" role="dialog" aria-modal="true" aria-label="${rcEsc(r.name)}" onclick="event.stopPropagation()">
     <div class="stats-modal-header"><h2>${rcEsc(r.name)}</h2><button class="stats-modal-close" id="rcal-close" aria-label="Fermer">&times;</button></div>
     <div class="rcal-m-body">
-      ${row('Date', rcEsc(RaceCalendarCalc.formatDateRange(r.start, r.end)))}
+      ${row('Date', r.dateApprox ? rcEsc(new Date(r.start + 'T00:00:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })) + ' <span class="rcal-m-sub">(jour à confirmer)</span>' : rcEsc(RaceCalendarCalc.formatDateRange(r.start, r.end)))}
       ${row('Lieu', `${rcEsc(r.city)}${r.postcode ? ' (' + rcEsc(r.postcode) + ')' : ''}${r.region ? '<br><span class="rcal-m-sub">' + rcEsc(r.region) + '</span>' : ''}`)}
       ${row('Type', r.activities.map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join(' '))}
       ${th ? '' : row('Distances', dist.length ? dist.map(d => `<span class="rcal-dist-chip">${rcEsc(d)}</span>`).join(' ') : '<span class="rcal-m-sub">Non communiquées</span>')}
@@ -294,10 +294,10 @@ function rcOpenModal(id) {
     ${th ? rcFormatsTable(r) : ''}
     ${hasMap ? '<div id="rcal-map" class="rcal-map" aria-label="Lieu de la course"></div>' : ''}
     <div class="rcal-m-actions">
-      ${th ? btn(r.registrationUrl, 'Inscription ↗', true) + btn(r.siteUrl, 'Site de la course ↗', !r.registrationUrl) : (r.registrationUrl || r.siteUrl) ? btn(r.registrationUrl, 'Inscription / infos de la course ↗', true) + btn(r.siteUrl, 'Site de l’organisateur ↗', !r.registrationUrl) : btn(r.url, 'Fiche Localrun ↗', true)}
+      ${th ? btn(r.registrationUrl, 'Inscription ↗', true) + btn(r.siteUrl, 'Site de la course ↗', !r.registrationUrl) : r.source === 'curated' ? btn(r.registrationUrl, 'Inscription ↗', true) + btn(r.url, 'Site de la course ↗', !r.registrationUrl) : (r.registrationUrl || r.siteUrl) ? btn(r.registrationUrl, 'Inscription / infos de la course ↗', true) + btn(r.siteUrl, 'Site de l’organisateur ↗', !r.registrationUrl) : btn(r.url, 'Fiche Localrun ↗', true)}
       ${btn(mapUrl, 'Agrandir la carte ↗')}
     </div>
-    <p class="rcal-m-note">${th ? `${rcCredit(r)}${r.verifiedAt ? ' · vérifié le ' + new Date(r.verifiedAt + 'T00:00:00').toLocaleDateString('fr-FR') : ''}. Informations à confirmer sur le site de la course.` : 'Course listée par Localrun.fr : dénivelé, tarifs et inscriptions sont à consulter sur le site de la course.'}</p>
+    <p class="rcal-m-note">${th ? `${rcCredit(r)}${r.verifiedAt ? ' · vérifié le ' + new Date(r.verifiedAt + 'T00:00:00').toLocaleDateString('fr-FR') : ''}. Informations à confirmer sur le site de la course.` : (r.source === 'curated' ? `Course relevée par Allure+ sur le site de l’organisateur${r.verifiedAt ? ', vérifiée le ' + new Date(r.verifiedAt + 'T00:00:00').toLocaleDateString('fr-FR') : ''}. Dates, distances et tarifs sont à confirmer sur le site de la course.` : 'Course listée par Localrun.fr : dénivelé, tarifs et inscriptions sont à consulter sur le site de la course.')}</p>
   </div>`;
   document.body.appendChild(bd);
   let map = null;

@@ -1807,21 +1807,42 @@ function startRaceLinksJob(courses) {
     }
   })();
 }
+// Courses vérifiées à la main / par recherche (curated_races.json, racine du dépôt) : comme seasonal_themes.json, chaque
+// instance relit la dernière version sur GitHub (mise à jour mensuelle SANS nouvelle version de l'appli), avec copie
+// disque hors-ligne puis le fichier livré avec l'appli en dernier repli.
+const CURATED_FILE = path.join(__dirname, 'curated_races.json');
+const CURATED_CACHE_FILE = path.join(DATA_DIR, 'curated_remote_cache.json');
+let _curatedCache = null;
+async function getCuratedRaces() {
+  if (_curatedCache && Date.now() - _curatedCache.at < 3600 * 1000) return _curatedCache.doc;
+  const valid = d => d && Array.isArray(d.races) ? d : null;
+  let doc = null;
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${UPDATE_REPO}/master/curated_races.json?t=${Math.floor(Date.now() / 60000)}`, { signal: AbortSignal.timeout(8000), headers: { 'User-Agent': 'AllurePlus-App' } });
+    if (r.ok) { doc = valid(await r.json()); if (doc) try { fs.writeFileSync(CURATED_CACHE_FILE, JSON.stringify(doc)); } catch (_) {} }
+  } catch (_) {}
+  if (!doc) { try { doc = valid(JSON.parse(fs.readFileSync(CURATED_CACHE_FILE, 'utf8'))); } catch (_) {} }
+  if (!doc) { try { doc = valid(JSON.parse(fs.readFileSync(CURATED_FILE, 'utf8'))); } catch (_) {} }
+  // le fichier livré peut être plus récent que la copie en cache (nouvelle version de l'appli)
+  try { const b = valid(JSON.parse(fs.readFileSync(CURATED_FILE, 'utf8'))); if (b && (!doc || String(b.updatedAt || '') > String(doc.updatedAt || ''))) doc = b; } catch (_) {}
+  _curatedCache = { at: Date.now(), doc: doc || { races: [] } };
+  return _curatedCache.doc;
+}
 app.get('/api/races/calendar', requireSession, async (req, res) => {
   try {
-    const [lr, th] = await Promise.all([getLocalrunCalendar(), getTrailCatalog()]);
+    const [lr, th, cur] = await Promise.all([getLocalrunCalendar(), getTrailCatalog(), getCuratedRaces()]);
     if (!lr && !(th && th.races.length)) return res.status(502).json({ error: 'Calendrier indisponible pour le moment' });
     if (lr) {
       startRaceLinksJob(lr.payload.courses);
       const links = loadRaceLinks();
       lr.payload.courses.forEach(c => { const l = links[c.id]; if (l) { c.registrationUrl = l.registrationUrl || null; c.siteUrl = l.siteUrl || null; } });
     }
-    const merged = mergeRaceCalendars(lr ? lr.payload.courses : [], th ? th.races : []);
+    const merged = mergeRaceCalendars(lr ? lr.payload.courses : [], th ? th.races : [], cur.races);
     res.json({
       source: 'Localrun.fr', sourceUrl: 'https://localrun.fr/calendrier-des-courses/', licence: 'Licence Ouverte 2.0',
       generatedAt: lr ? lr.payload.generatedAt : null,
       courses: merged.courses,
-      sources: { localrun: lr ? lr.payload.courses.length - merged.duplicates : 0, trailhorizon: merged.trailCount, trailError: th && th.error ? th.error : null },
+      sources: { localrun: lr ? lr.payload.courses.length - merged.duplicates : 0, curated: merged.curatedCount, curatedUpdatedAt: cur.updatedAt || null, trailhorizon: merged.trailCount, trailError: th && th.error ? th.error : null },
       fetchedAt: lr ? lr.at : Date.now(), stale: !!(lr && lr.stale),
     });
   } catch (err) { handleError(res, err); }

@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "races": [
+  {
+   "name": "La Ronde de Nuit",
+   "city": "Vert-le-Petit",
+   "postcode": "91710",
+   "dept": "91",
+   "start": "2026-12-05",
+   "activities": [
+    "Course à pied",
+    "Trail",
+    "Marche nordique"
+   ],
+   "distances": [
+    8,
+    10,
+    17
+   ],
+   "url": "https://www.rondedesetangs.fr",
+   "registrationUrl": "https://www.klikego.com/inscription/la-ronde-de-nuit-2026/running-course-a-pied-marche-nordique/1444960008905-15",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.3668,
+   "lat": 48.5508
+  },
+  {
+   "name": "Corrida de Thiais",
+   "city": "Thiais",
+   "postcode": "94320",
+   "dept": "94",
+   "start": "2026-12-06",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://www.corridadethiais.com",
+   "registrationUrl": "https://in.inscription-sport-up.com/corrida-de-thiais-20261206",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.3869,
+   "lat": 48.7605
+  },
+  {
+   "name": "Saucony 10 km de la Tour Eiffel",
+   "city": "Paris 7e",
+   "postcode": "75007",
+   "dept": "75",
+   "start": "2026-12-06",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://www.10kmtoureiffel.fr",
+   "registrationUrl": "https://www.klikego.com/inscription/saucony-10km-de-la-tour-eiffel-2026/running-course-a-pied/1687984162591-5",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "Trail des Arpents",
+   "city": "Le Perray-en-Yvelines",
+   "postcode": "78610",
+   "dept": "78",
+   "start": "2026-12-06",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    23,
+    42
+   ],
+   "url": "https://www.traildesarpents.fr",
+   "registrationUrl": "https://new.sportsnconnect.com/client/events/ed_XyYNUcaCyv5LcKeDkwnSa7-trail-des-arpents-2026",
+   "verifiedAt": "2026-12-04",
+   "lon": 1.8994,
+   "lat": 48.6824
+  },
+  {
+   "name": "Lumière & Vision - La Course",
+   "city": "Paris 4e",
+   "postcode": "75004",
+   "dept": "75",
+   "start": "2026-12-12",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://www.preventionroutiere.asso.fr/lumiere-et-vision/",
+   "registrationUrl": "https://course.preventionroutiere.asso.fr/lumiere-et-vision/",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "Corrida de Rambouillet",
+   "city": "Rambouillet",
+   "postcode": "78120",
+   "dept": "78",
+   "start": "2026-12-19",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    11
+   ],
+   "url": "https://rambouillet.fr/evenements/corrida-de-rambouillet/",
+   "registrationUrl": "https://corrida-de-rambouillet.fr",
+   "verifiedAt": "2026-12-04",
+   "lon": 1.905,
+   "lat": 48.6172
+  },
+  {
+   "name": "10K Montmartre AG2R La Mondiale",
+   "city": "Paris 18e",
+   "postcode": "75018",
+   "dept": "75",
+   "start": "2027-01-24",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://www.10kmontmartreag2rlamondiale.fr/fr",
+   "registrationUrl": "https://www.10kmontmartreag2rlamondiale.fr/fr/s-inscrire",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "La Sagittaire",
+   "city": "Sucy-en-Brie",
+   "postcode": "94370",
+   "dept": "94",
+   "start": "2027-01-31",
+   "activities": [
+    "Trail",
+    "Course à pied"
+   ],
+   "distances": [
+    21
+   ],
+   "url": "https://athletisme.ess-sucy.fr/31-janvier-2027-la-sagittaire-2027/",
+   "registrationUrl": "https://athle.live/challenge/6acdeed298915b6db0b52b69",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.5374,
+   "lat": 48.7688
+  },
+  {
+   "name": "10 km des Champs-Élysées",
+   "city": "Paris 8e",
+   "postcode": "75008",
+   "dept": "75",
+   "start": "2027-02-07",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10
+   ],
+   "url": "https://www.10kmchampselysees.fr/",
+   "registrationUrl": "https://www.klikego.com/inscription/10km-des-champs-elysees-fulfil-2027/course-a-pied-running/1665608501151-7",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "Course de la Saint-Valentin (Front Runners Paris)",
+   "city": "Paris 19e",
+   "postcode": "75019",
+   "dept": "75",
+   "start": "2027-02-13",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://frontrunnersparis.org/course-saint-valentin/",
+   "registrationUrl": "https://frontrunnersparis.org/course-saint-valentin/inscriptions/",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "Les Foulées Charentonnaises",
+   "city": "Charenton-le-Pont",
+   "postcode": "94220",
+   "dept": "94",
+   "start": "2027-02-21",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    0.75,
+    1.5,
+    1.6,
+    2.4,
+    5,
+    15
+   ],
+   "url": "https://www.lesfouleescharentonnaises.fr/",
+   "registrationUrl": "https://protiming.fr/events/8501-les-foulees-charentonnaises",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.405,
+   "lat": 48.8229
+  },
+  {
+   "name": "Tempo Urban Trail La Villette",
+   "city": "Paris 19e",
+   "postcode": "75019",
+   "dept": "75",
+   "start": "2027-02-27",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    9
+   ],
+   "url": "https://tempo-urban-trail.com/evenement",
+   "registrationUrl": "https://in.finishers-registrations.com/tempo-urban-trail-20271790236349490?currentPage=select-competition",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "10 km de Neuilly-sur-Marne",
+   "city": "Neuilly-sur-Marne",
+   "postcode": "93330",
+   "dept": "93",
+   "start": "2027-03-07",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    1,
+    5,
+    10
+   ],
+   "url": "https://www.neuillysurmarne.fr/les-10-km-de-neuilly/",
+   "registrationUrl": "https://protiming.fr/events/8558-10km-de-neuilly-sur-marne",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.5419,
+   "lat": 48.8645
+  },
+  {
+   "name": "Muco'Trail du Pays de Nemours",
+   "city": "Bagneaux-sur-Loing",
+   "postcode": "77167",
+   "dept": "77",
+   "start": "2027-03-07",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    11,
+    22
+   ],
+   "url": "https://www.pays-nemours-running-trail.fr/muco-trail/",
+   "registrationUrl": "https://protiming.fr/events/8577-muco-trail-du-pays-de-nemours",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.708,
+   "lat": 48.2206
+  },
+  {
+   "name": "Semi-Marathon des Lions",
+   "city": "Rueil-Malmaison",
+   "postcode": "92500",
+   "dept": "92",
+   "start": "2027-03-07",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    21.1
+   ],
+   "url": "https://www.semimarathondeslions.com/",
+   "registrationUrl": "https://protiming.fr/events/8568-semi-marathon-des-lions",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.1806,
+   "lat": 48.8717
+  },
+  {
+   "name": "Courir pour Toit",
+   "city": "Paris 16e",
+   "postcode": "75016",
+   "dept": "75",
+   "start": "2027-03-13",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://www.toitamoi.net/fr/courir-pour-toit-course-paris",
+   "registrationUrl": "https://www.toitamoi.net/fr/courir-pour-toit-course-paris",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "La Forest'Yerres",
+   "city": "Yerres",
+   "postcode": "91330",
+   "dept": "91",
+   "start": "2027-03-14",
+   "activities": [
+    "Trail",
+    "Marche nordique",
+    "Course enfant"
+   ],
+   "distances": [
+    1,
+    2,
+    8,
+    15
+   ],
+   "url": "https://www.yerres-ac.com/en-savoir-plus/accueil-6963",
+   "registrationUrl": "https://www.protiming.fr/events/8744-la-forest-yerres",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.4932,
+   "lat": 48.7129
+  },
+  {
+   "name": "Pi Marathon",
+   "city": "Paris 8e",
+   "postcode": "75008",
+   "dept": "75",
+   "start": "2027-03-14",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    42
+   ],
+   "url": "https://www.pimarathon.com",
+   "registrationUrl": "https://in.chronoconsult-inscriptions.fr/pi-marathon-2027?currentPage=select-competition",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "Urban Trail de Sèvres",
+   "city": "Sèvres",
+   "postcode": "92310",
+   "dept": "92",
+   "start": "2027-03-14",
+   "activities": [
+    "Course à pied",
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    1,
+    2,
+    7.7,
+    15.4
+   ],
+   "url": "https://www.sevres.fr/",
+   "registrationUrl": "https://www.protiming.fr/events/8630-urban-trail-de-sevres",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.2056,
+   "lat": 48.8223
+  },
+  {
+   "name": "Salomon EcoTrail Paris Printemps",
+   "city": "Versailles",
+   "postcode": "78000",
+   "dept": "78",
+   "start": "2027-03-20",
+   "end": "2027-03-21",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    10,
+    20,
+    30,
+    35,
+    45,
+    80,
+    120
+   ],
+   "url": "https://www.ecotrailparis.com",
+   "registrationUrl": "https://in.njuko.com/salomon-ecotrail-paris-printemps-2027/w/6a2a7802cf28658c122c7df7/?campaign=6a427371d8574029e6358c12",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.1191,
+   "lat": 48.8039
+  },
+  {
+   "name": "La Foulée d'Aubergenville",
+   "city": "Aubergenville",
+   "postcode": "78410",
+   "dept": "78",
+   "start": "2027-03-21",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    1.1,
+    2.1,
+    5,
+    10
+   ],
+   "url": "https://www.c2a-athletisme.com/",
+   "registrationUrl": "https://www.protiming.fr/events/8567-la-foulee-d-aubergenville",
+   "verifiedAt": "2026-12-04",
+   "lon": 1.844,
+   "lat": 48.9609
+  },
+  {
+   "name": "Les Arcades de l'Aqueduc",
+   "city": "Milly-la-Forêt",
+   "postcode": "91490",
+   "dept": "91",
+   "start": "2027-03-21",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    1.2,
+    13,
+    23
+   ],
+   "url": "https://www.sadmilly.fr",
+   "registrationUrl": "https://protiming.fr/events/8689-les-arcades-de-l-aqueduc",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.4838,
+   "lat": 48.4409
+  },
+  {
+   "name": "Les Foulées de Bussy",
+   "city": "Bussy-Saint-Georges",
+   "postcode": "77600",
+   "dept": "77",
+   "start": "2027-03-21",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    1,
+    5,
+    10
+   ],
+   "url": "https://www.klikego.com/inscription/les-foulees-de-bussy-2027/course-a-pied-running/1643406100102-6",
+   "registrationUrl": "https://www.klikego.com/inscription/les-foulees-de-bussy-2027/course-a-pied-running/1643406100102-6",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.7091,
+   "lat": 48.8297
+  },
+  {
+   "name": "Lions Paris 9 Run",
+   "city": "Paris 9e",
+   "postcode": "75009",
+   "dept": "75",
+   "start": "2027-03-21",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    5,
+    10
+   ],
+   "url": "https://lionsparis9run.com",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "Semi-Marathon de Joinville",
+   "city": "Joinville-le-Pont",
+   "postcode": "94340",
+   "dept": "94",
+   "start": "2027-03-21",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    21.1
+   ],
+   "url": "https://protiming.fr/events/8657-semi-marathon-de-joinville",
+   "registrationUrl": "https://protiming.fr/events/8657-semi-marathon-de-joinville",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.4685,
+   "lat": 48.8199
+  },
+  {
+   "name": "Soli'Run",
+   "city": "Paris 16e",
+   "postcode": "75016",
+   "dept": "75",
+   "start": "2027-03-21",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    1,
+    2,
+    5,
+    10
+   ],
+   "url": "https://solirun.com/",
+   "registrationUrl": "https://solirun.com/inscription/",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "Défi 24H Back-Yard JSP Marcoussis",
+   "city": "Marcoussis",
+   "postcode": "91460",
+   "dept": "91",
+   "start": "2027-03-27",
+   "end": "2027-03-28",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    6.7
+   ],
+   "url": "https://protiming.fr/events/8593-defi-24h-back-yard-jsp-marcoussis",
+   "registrationUrl": "https://protiming.fr/events/8593-defi-24h-back-yard-jsp-marcoussis",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.2078,
+   "lat": 48.6491
+  },
+  {
+   "name": "Sine Qua Non Run",
+   "city": "Paris 3e",
+   "postcode": "75003",
+   "dept": "75",
+   "start": "2027-03-27",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5.5,
+    10
+   ],
+   "url": "https://assosinequanon.org/",
+   "registrationUrl": "https://www.finishers.com/book/event/RtNuf",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "La Diag78 (Diagonale des Yvelines)",
+   "city": "Rochefort-en-Yvelines",
+   "postcode": "78730",
+   "dept": "78",
+   "start": "2027-04-03",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    12,
+    20,
+    55,
+    85,
+    105
+   ],
+   "url": "https://ladiag78.fr/",
+   "registrationUrl": "https://diag78-2027.onsinscrit.com/?lang=fr",
+   "verifiedAt": "2026-12-04",
+   "lon": 1.9969,
+   "lat": 48.5781
+  },
+  {
+   "name": "Trail des Coteaux de Guerville",
+   "city": "Guerville",
+   "postcode": "78930",
+   "dept": "78",
+   "start": "2027-04-03",
+   "end": "2027-04-04",
+   "activities": [
+    "Trail",
+    "Marche nordique",
+    "Course enfant"
+   ],
+   "distances": [
+    1,
+    2,
+    3,
+    14,
+    15,
+    31,
+    43
+   ],
+   "url": "https://www.traildescoteauxdeguerville.net/",
+   "registrationUrl": "https://trail-des-coteaux-de-guerville.adeorun.com/",
+   "verifiedAt": "2026-12-04",
+   "lon": 1.7057,
+   "lat": 48.9543
+  },
+  {
+   "name": "Marathon Médiéval de Seine-et-Marne",
+   "city": "Provins",
+   "postcode": "77160",
+   "dept": "77",
+   "start": "2027-05-15",
+   "end": "2027-05-16",
+   "activities": [
+    "Course à pied",
+    "Course enfant"
+   ],
+   "distances": [
+    5,
+    21.1,
+    42.195
+   ],
+   "url": "https://marathon-medieval.seine-et-marne.fr",
+   "registrationUrl": "https://in.njuko.com/marathon-medieval-2027",
+   "verifiedAt": "2026-12-04",
+   "lon": 3.3068,
+   "lat": 48.5288
+  }
+ ],
+ "updatedAt": "2026-12-04"
+}

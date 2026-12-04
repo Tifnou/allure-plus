@@ -56,12 +56,38 @@ function fromTrailHorizon(r) {
   };
 }
 
+// Régions par code de département (« 78 » → Île-de-France), pour les courses saisies à la main.
+const DEPT_REGION = new Map();
+Object.entries(REGIONS).forEach(([region, list]) => list.split(',').forEach(item => DEPT_REGION.set(item.slice(0, item.indexOf(' ')), region)));
+
+const lastDay = ym => { const [y, m] = ym.split('-').map(Number); return `${ym}-${String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, '0')}`; };
+
+/** Course du fichier de courses vérifiées (curated_races.json). Date au mois seulement (« 2027-05 ») → période du mois + dateApprox. */
+function fromCurated(r) {
+  if (!r || !r.name || !r.start) return null;
+  const month = /^\d{4}-\d{2}$/.test(r.start);
+  if (!month && !/^\d{4}-\d{2}-\d{2}$/.test(r.start)) return null;
+  const dept = String(r.dept || '');
+  return {
+    id: 'cur:' + norm(r.name).replace(/ /g, '-') + ':' + r.start, source: 'curated',
+    name: r.name, city: r.city || '', postcode: r.postcode || '', dept, region: r.region || DEPT_REGION.get(dept) || '',
+    start: month ? r.start + '-01' : r.start,
+    end: month ? lastDay(r.start) : (r.end || r.start),
+    dateApprox: month,
+    lat: typeof r.lat === 'number' ? r.lat : null, lon: typeof r.lon === 'number' ? r.lon : null,
+    activities: Array.isArray(r.activities) && r.activities.length ? r.activities : ['Course à pied'],
+    distances: (r.distances || []).filter(d => d > 0).sort((a, b) => a - b),
+    url: r.url || null, registrationUrl: r.registrationUrl || null, siteUrl: null, verifiedAt: r.verifiedAt || null,
+  };
+}
+
 // Doublon : même jour (±1), et même ville OU noms qui se contiennent / très proches. Trail Horizon l'emporte (données plus riches).
 const dayDiff = (a, b) => Math.abs((Date.parse(a + 'T00:00:00Z') - Date.parse(b + 'T00:00:00Z')) / 86400000);
 const STOP = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'trail', 'course', 'run', 'semi', 'marathon', 'et', 'en', 'sur', 'a']);
 const words = s => norm(s).split(' ').filter(w => w.length > 1 && !STOP.has(w));
 function sameRace(a, b) {
-  if (dayDiff(a.start, b.start) > 1) return false;
+  if (a.dateApprox || b.dateApprox) { if (a.start.slice(0, 7) !== b.start.slice(0, 7) && !(a.dateApprox && b.dateApprox ? false : (a.dateApprox ? (b.start >= a.start && b.start <= a.end) : (a.start >= b.start && a.start <= b.end)))) return false; }
+  else if (dayDiff(a.start, b.start) > 1) return false;
   const na = norm(a.name), nb = norm(b.name);
   if (na === nb || na.includes(nb) || nb.includes(na)) return true;
   const wa = words(a.name), wb = words(b.name);
@@ -71,11 +97,15 @@ function sameRace(a, b) {
   return shared / Math.min(wa.length, wb.length) >= (sameCity ? 0.5 : 0.8);
 }
 
-/** Fusionne les deux listes : les courses Trail Horizon remplacent leur doublon Localrun. */
-function mergeCalendars(localrun, trail) {
+/** Fusionne les sources : Trail Horizon et les courses vérifiées (curated) remplacent leur doublon Localrun. */
+function mergeCalendars(localrun, trail, curated) {
   const th = (trail || []).map(fromTrailHorizon).filter(Boolean);
-  const kept = (localrun || []).filter(l => !th.some(t => sameRace(l, t)));
-  return { courses: kept.concat(th), duplicates: (localrun || []).length - kept.length, trailCount: th.length };
+  const cu = (curated || []).map(fromCurated).filter(Boolean);
+  const better = th.concat(cu);
+  const kept = (localrun || []).filter(l => !better.some(t => sameRace(l, t)));
+  // une course vérifiée déjà couverte par Trail Horizon n'est pas ajoutée deux fois
+  const cuKept = cu.filter(c => !th.some(t => sameRace(c, t)));
+  return { courses: kept.concat(th, cuKept), duplicates: (localrun || []).length - kept.length, trailCount: th.length, curatedCount: cuKept.length };
 }
 
-module.exports = { resolveRegion, fromTrailHorizon, sameRace, mergeCalendars };
+module.exports = { resolveRegion, fromTrailHorizon, fromCurated, sameRace, mergeCalendars };

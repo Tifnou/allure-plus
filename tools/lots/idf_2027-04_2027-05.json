@@ -1,0 +1,5 @@
+[
+{"name":"La Diag78 (Diagonale des Yvelines)","city":"Rochefort-en-Yvelines","postcode":"78730","dept":"78","start":"2027-04-03","activities":["Trail"],"distances":[12,20,55,85,105],"url":"https://ladiag78.fr/","registrationUrl":"https://diag78-2027.onsinscrit.com/?lang=fr"},
+{"name":"Trail des Coteaux de Guerville","city":"Guerville","postcode":"78930","dept":"78","start":"2027-04-03","end":"2027-04-04","activities":["Trail","Marche nordique","Course enfant"],"distances":[1,2,3,14,15,31,43],"url":"https://www.traildescoteauxdeguerville.net/","registrationUrl":"https://trail-des-coteaux-de-guerville.adeorun.com/"},
+{"name":"Marathon Médiéval de Seine-et-Marne","city":"Provins","postcode":"77160","dept":"77","start":"2027-05-15","end":"2027-05-16","activities":["Course à pied","Course enfant"],"distances":[5,21.1,42.195],"url":"https://marathon-medieval.seine-et-marne.fr","registrationUrl":"https://in.njuko.com/marathon-medieval-2027"}
+]
