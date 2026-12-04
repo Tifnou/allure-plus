@@ -984,3 +984,17 @@ html[data-ui="pro"] .scmp-sec > summary { background: var(--pro-head); border-bo
 html[data-ui="pro"] .scmp-sec[open] > summary { border-bottom-color: var(--border); }
 html[data-ui="pro"] .scmp-summary { background: var(--bg-white); }
 html[data-ui="pro"] .scmp-select, html[data-ui="pro"] .scmp-btn, html[data-ui="pro"] .scmp-toggle, html[data-ui="pro"] .scmp-pill { border-radius: 8px; }
+
+/* Calendrier des courses (Pro) */
+html[data-ui="pro"] #page-calendar .rcal-filters{padding:0;overflow:clip;gap:0;}
+html[data-ui="pro"] #page-calendar .rcal-row{padding:11px 22px;border-bottom:1px solid var(--border);}
+html[data-ui="pro"] #page-calendar .rcal-row:last-child{border-bottom:none;}
+html[data-ui="pro"] #page-calendar .rcal-lbl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-primary);}
+html[data-ui="pro"] #page-calendar .rcal-chip{border-radius:8px;background:var(--bg-white);}
+html[data-ui="pro"] #page-calendar .rcal-chip.on{background:var(--pro-ink);border-color:var(--pro-ink);color:var(--bg-white);}
+html[data-ui="pro"] #page-calendar .rcal-list{padding:0;overflow:clip;}
+html[data-ui="pro"] #page-calendar .rcal-date{border-radius:8px;background:var(--pro-head);}
+html[data-ui="pro"] #page-calendar .rcal-tag{border-radius:6px;background:var(--pro-head);color:var(--text-primary);}
+html[data-ui="pro"] .rcal-btn{border-radius:8px;}
+html[data-ui="pro"] .rcal-btn.primary{background:var(--pro-ink);border-color:var(--pro-ink);color:var(--bg-white);}
+html[data-ui="pro"] .rcal-modal{max-height:90vh;}

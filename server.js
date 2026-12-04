@@ -1689,6 +1689,53 @@ app.get('/api/weather/race', requireSession, async (req, res) => {
   } catch (err) { handleError(res, err); }
 });
 
+// Calendrier des courses (page « Calendrier des courses »). Jeu de données OUVERT de Localrun.fr
+// (data.gouv.fr, Licence Ouverte 2.0 — la mention « Localrun.fr » est obligatoire et affichée par la page).
+// Aucune donnée personnelle ne sort : on ne fait que télécharger un fichier public. Cache mémoire 1 h + copie
+// disque (hors-ligne) ; en cas d'échec réseau on sert la dernière copie connue.
+const RACE_CAL_URL = 'https://localrun.fr/donnees/courses-a-venir.json';
+const RACE_CAL_FILE = path.join(DATA_DIR, 'races_calendar_cache.json');
+let _raceCalCache = null; // { at, payload }
+function normalizeRaceCalendar(raw) {
+  const decode = s => String(s == null ? '' : s).replace(/&amp;/g, '&').replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+  const courses = (Array.isArray(raw && raw.courses) ? raw.courses : []).map(c => ({
+    id: c.id,
+    name: decode(c.nom),
+    city: decode(c.commune),
+    postcode: decode(c.code_postal),
+    dept: decode(c.departement),
+    region: decode(c.region),
+    start: String(c.date_debut || '').slice(0, 10),
+    end: String(c.date_fin || c.date_debut || '').slice(0, 10),
+    lat: typeof c.latitude === 'number' ? c.latitude : null,
+    lon: typeof c.longitude === 'number' ? c.longitude : null,
+    activities: decode(c.activites).split('|').map(s => s.trim()).filter(Boolean),
+    distances: String(c.distances_km || '').split('|').map(s => parseFloat(s)).filter(n => isFinite(n) && n > 0),
+    url: /^https:\/\/localrun\.fr\//.test(c.url || '') ? c.url : null,
+  })).filter(c => c.name && /^\d{4}-\d{2}-\d{2}$/.test(c.start));
+  return { source: 'Localrun.fr', sourceUrl: 'https://localrun.fr/calendrier-des-courses/', licence: 'Licence Ouverte 2.0', generatedAt: raw && raw.genere_le || null, courses };
+}
+app.get('/api/races/calendar', requireSession, async (req, res) => {
+  try {
+    const fresh = _raceCalCache && Date.now() - _raceCalCache.at < 3600 * 1000;
+    if (!fresh) {
+      try {
+        const r = await fetch(RACE_CAL_URL, { signal: AbortSignal.timeout(20000) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const payload = normalizeRaceCalendar(await r.json());
+        if (!payload.courses.length) throw new Error('fichier vide');
+        _raceCalCache = { at: Date.now(), payload };
+        try { fs.writeFileSync(RACE_CAL_FILE, JSON.stringify(_raceCalCache)); } catch (_) {}
+      } catch (e) {
+        if (!_raceCalCache) { try { _raceCalCache = JSON.parse(fs.readFileSync(RACE_CAL_FILE, 'utf8')); } catch (_) {} }
+        if (!_raceCalCache) return res.status(502).json({ error: 'Calendrier indisponible pour le moment (' + e.message + ')' });
+        _raceCalCache.stale = true;
+      }
+    }
+    res.json({ ..._raceCalCache.payload, fetchedAt: _raceCalCache.at, stale: !!_raceCalCache.stale });
+  } catch (err) { handleError(res, err); }
+});
+
 app.get('/api/routes/geocode', requireSession, async (req, res) => {
   try {
     const address = (req.query.address || '').trim();

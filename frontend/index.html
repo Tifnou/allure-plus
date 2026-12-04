@@ -16,13 +16,13 @@
   <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/';</script>
   <script src="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Cesium.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="css/style.css?v=1797000000001" />
+  <link rel="stylesheet" href="css/style.css?v=1797000000002" />
   <link rel="stylesheet" href="css/seasons.css?v=1790700000002" />
   <link rel="stylesheet" href="css/season_halloween.css?v=1790800000015" />
   <link rel="stylesheet" href="css/season_noel.css?v=1790700000001" />
   <link rel="stylesheet" href="css/season_valentin.css?v=1790700000007" />
   <link rel="stylesheet" href="css/skins.css?v=1790200000011" />
-  <link rel="stylesheet" href="css/skin_pro.css?v=1790300000078" />
+  <link rel="stylesheet" href="css/skin_pro.css?v=1790300000079" />
   <script src="js/skins.js?v=1790200000013"></script>
   <script src="js/ui_mode.js?v=1790300000005"></script>
   <link rel="stylesheet" href="css/plans.css?v=1787132767395" />
@@ -110,6 +110,12 @@
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
         </svg>
         Records et courses
+      </a>
+      <a class="nav-item" data-page="calendar" id="nav-calendar" onclick="initCalendarPage()">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Calendrier des courses
       </a>
       <div class="nav-divider"></div>
       <a class="nav-item" data-page="training" id="nav-training">
@@ -934,6 +940,17 @@
       </div>
     </div>
 
+    <!-- PAGE : CALENDRIER DES COURSES (Localrun.fr, données ouvertes) -->
+    <div class="page" id="page-calendar">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Calendrier des courses</h1>
+          <div class="page-subtitle">Trouvez une course à venir par région, période, type ou distance</div>
+        </div>
+      </div>
+      <div id="calendar-content"><div class="table-loading">Chargement…</div></div>
+    </div>
+
     <!-- PAGE : FOULÉE (profil de foulée, cahier « Analyse de la foulée ») -->
     <div class="page" id="page-gait">
       <div class="page-header">
@@ -1671,6 +1688,8 @@
   <script src="js/free_analysis_ui.js?v=1794870000004"></script>
   <script src="js/age_grade.js?v=1795000000001"></script>
   <script src="js/records.js?v=1794816709001"></script>
+  <script src="js/race_calendar_calc.js?v=1797000000001"></script>
+  <script src="js/race_calendar.js?v=1797000000001"></script>
   <script src="js/age_grade_ui.js?v=1795000000003"></script>
   <script src="js/health.js?v=1787710000003"></script>
   <script src="js/gait.js?v=1795000000004"></script>

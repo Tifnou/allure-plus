@@ -1,0 +1,198 @@
+// ============================================================================
+// race_calendar.js — page « Calendrier des courses »
+// ----------------------------------------------------------------------------
+// Recherche dans les courses à venir (région, période, type, distance, texte) puis modale de détail
+// avec le lien vers la fiche de la course. Aucune inscription gérée ici (choix de l'utilisateur).
+// Données : /api/races/calendar (Localrun.fr, Licence Ouverte 2.0 → mention de la source affichée).
+// Calculs purs dans race_calendar_calc.js.
+// ============================================================================
+const _rcal = { data: null, loading: false, error: '', criteria: { regions: [], from: '', to: '', activities: [], bands: [], text: '' }, preset: 'all', limit: 60 };
+
+function rcEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function rcTodayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function rcAddDays(str, n) { const [y, m, d] = str.split('-').map(Number); const x = new Date(y, m - 1, d + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; }
+
+async function initCalendarPage() {
+  const root = document.getElementById('calendar-content');
+  if (!root) return;
+  if (!root.dataset.wired) {
+    root.dataset.wired = '1';
+    root.addEventListener('click', rcOnClick);
+    root.addEventListener('change', rcOnChange);
+    root.addEventListener('input', rcOnInput);
+  }
+  if (_rcal.data || _rcal.loading) { rcRender(); return; }
+  _rcal.loading = true; _rcal.error = '';
+  rcRender();
+  try {
+    const r = await fetch(`${API}/api/races/calendar`);
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Erreur');
+    _rcal.data = j;
+  } catch (e) {
+    _rcal.error = e.message || 'Calendrier indisponible';
+  }
+  _rcal.loading = false;
+  rcRender();
+}
+
+function rcResults() {
+  if (!_rcal.data) return [];
+  return RaceCalendarCalc.filterRaces(_rcal.data.courses, _rcal.criteria, rcTodayStr());
+}
+
+function rcRender() {
+  const root = document.getElementById('calendar-content');
+  if (!root) return;
+  if (_rcal.loading) { root.innerHTML = '<div class="table-loading">Chargement du calendrier…</div>'; return; }
+  if (_rcal.error || !_rcal.data) {
+    root.innerHTML = `<div class="card rcal-empty"><p>${rcEsc(_rcal.error || 'Calendrier indisponible')}</p><button class="rcal-btn primary" data-act="retry">Réessayer</button></div>`;
+    return;
+  }
+  const keepFocus = document.activeElement && document.activeElement.id === 'rcal-text';
+  const caret = keepFocus ? document.activeElement.selectionStart : 0;
+  const results = rcResults();
+  root.innerHTML = `${rcFilters()}${rcList(results)}${rcFooter()}`;
+  if (keepFocus) { const t = document.getElementById('rcal-text'); if (t) { t.focus(); t.setSelectionRange(caret, caret); } }
+}
+
+function rcFilters() {
+  const c = _rcal.criteria, today = rcTodayStr();
+  const upcoming = _rcal.data.courses.filter(r => r.end >= today);
+  const f = RaceCalendarCalc.facets(upcoming);
+  const presets = [['all', 'Tout'], ['30', '30 jours'], ['90', '3 mois'], ['180', '6 mois']];
+  const chip = (act, val, label, on, n) => `<button type="button" class="rcal-chip${on ? ' on' : ''}" data-act="${act}" data-val="${rcEsc(val)}" aria-pressed="${on}">${rcEsc(label)}${n != null ? ` <span class="rcal-n">${n}</span>` : ''}</button>`;
+  return `<div class="card rcal-filters">
+    <div class="rcal-row">
+      <label class="rcal-lbl" for="rcal-text">Recherche</label>
+      <input id="rcal-text" class="form-input rcal-text" type="search" placeholder="Nom, ville, code postal ou département…" value="${rcEsc(c.text)}" autocomplete="off">
+    </div>
+    <div class="rcal-row">
+      <label class="rcal-lbl" for="rcal-region">Région</label>
+      <select id="rcal-region" class="form-input">
+        <option value="">Toutes les régions (${upcoming.length})</option>
+        ${f.regions.map(r => `<option value="${rcEsc(r.value)}"${c.regions[0] === r.value ? ' selected' : ''}>${rcEsc(r.value)} (${r.n})</option>`).join('')}
+      </select>
+    </div>
+    <div class="rcal-row">
+      <span class="rcal-lbl">Période</span>
+      <div class="rcal-chips">${presets.map(([k, l]) => chip('preset', k, l, _rcal.preset === k)).join('')}</div>
+      <div class="rcal-dates">
+        <input id="rcal-from" class="form-input" type="date" value="${rcEsc(c.from)}" min="${today}" aria-label="Du">
+        <span>→</span>
+        <input id="rcal-to" class="form-input" type="date" value="${rcEsc(c.to)}" min="${c.from || today}" aria-label="Au">
+      </div>
+    </div>
+    <div class="rcal-row">
+      <span class="rcal-lbl">Type</span>
+      <div class="rcal-chips">${f.activities.slice(0, 10).map(a => chip('act', a.value, a.value, c.activities.includes(a.value), a.n)).join('')}</div>
+    </div>
+    <div class="rcal-row">
+      <span class="rcal-lbl">Distance</span>
+      <div class="rcal-chips">${RaceCalendarCalc.DISTANCE_BANDS.map(b => chip('band', b.key, b.label, c.bands.includes(b.key))).join('')}</div>
+    </div>
+  </div>`;
+}
+
+function rcList(results) {
+  const shown = results.slice(0, _rcal.limit);
+  const head = `<div class="rcal-head"><strong>${results.length}</strong> course${results.length > 1 ? 's' : ''} trouvée${results.length > 1 ? 's' : ''}
+    ${rcHasFilters() ? '<button type="button" class="rcal-reset" data-act="reset">Réinitialiser les filtres</button>' : ''}</div>`;
+  if (!results.length) return `${head}<div class="card rcal-empty"><p>Aucune course ne correspond à ces critères. Élargissez la période ou retirez un filtre.</p></div>`;
+  const items = shown.map(r => {
+    const d = new Date(r.start + 'T00:00:00');
+    const dist = RaceCalendarCalc.formatDistances(r.distances);
+    return `<button type="button" class="rcal-item" data-act="open" data-id="${rcEsc(r.id)}">
+      <span class="rcal-date"><span class="rcal-day">${d.getDate()}</span><span class="rcal-mon">${rcEsc(d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', ''))}</span></span>
+      <span class="rcal-main">
+        <span class="rcal-name">${rcEsc(r.name)}</span>
+        <span class="rcal-where">${rcEsc(r.city)}${r.dept ? ` (${rcEsc(r.dept)})` : ''}${r.region ? ' · ' + rcEsc(r.region) : ''}</span>
+      </span>
+      <span class="rcal-tags">${r.activities.slice(0, 2).map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join('')}${dist.length ? `<span class="rcal-dist">${rcEsc(dist.slice(0, 4).join(' · '))}${dist.length > 4 ? ' …' : ''}</span>` : ''}</span>
+    </button>`;
+  }).join('');
+  const more = results.length > shown.length ? `<button type="button" class="rcal-btn rcal-more" data-act="more">Afficher plus (${results.length - shown.length} restantes)</button>` : '';
+  return `${head}<div class="card rcal-list">${items}</div>${more}`;
+}
+
+function rcHasFilters() {
+  const c = _rcal.criteria;
+  return !!(c.regions.length || c.from || c.to || c.activities.length || c.bands.length || c.text);
+}
+
+function rcFooter() {
+  const d = _rcal.data;
+  const when = d.generatedAt ? new Date(d.generatedAt).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+  return `<p class="rcal-source">Source : <a href="${rcEsc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">Localrun.fr</a> — ${rcEsc(d.licence)}${when ? ` · données du ${rcEsc(when)}` : ''}${d.stale ? ' · hors ligne (dernière copie connue)' : ''}.
+    Les informations (dates, distances, tarifs, inscriptions) sont à vérifier sur la fiche de la course.</p>`;
+}
+
+function rcToggle(arr, v) { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
+
+function rcOnClick(e) {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act, c = _rcal.criteria;
+  if (act === 'retry') { _rcal.data = null; initCalendarPage(); return; }
+  if (act === 'open') { rcOpenModal(b.dataset.id); return; }
+  if (act === 'more') { _rcal.limit += 60; rcRender(); return; }
+  if (act === 'reset') { _rcal.criteria = { regions: [], from: '', to: '', activities: [], bands: [], text: '' }; _rcal.preset = 'all'; _rcal.limit = 60; rcRender(); return; }
+  if (act === 'preset') {
+    _rcal.preset = b.dataset.val;
+    c.from = ''; c.to = b.dataset.val === 'all' ? '' : rcAddDays(rcTodayStr(), parseInt(b.dataset.val, 10));
+  } else if (act === 'act') rcToggle(c.activities, b.dataset.val);
+  else if (act === 'band') rcToggle(c.bands, b.dataset.val);
+  else return;
+  _rcal.limit = 60;
+  rcRender();
+}
+
+function rcOnChange(e) {
+  const t = e.target, c = _rcal.criteria;
+  if (t.id === 'rcal-region') c.regions = t.value ? [t.value] : [];
+  else if (t.id === 'rcal-from') { c.from = t.value; _rcal.preset = ''; if (c.to && c.from && c.to < c.from) c.to = ''; }
+  else if (t.id === 'rcal-to') { c.to = t.value; _rcal.preset = ''; }
+  else return;
+  _rcal.limit = 60;
+  rcRender();
+}
+
+let _rcalTextTimer = null;
+function rcOnInput(e) {
+  if (e.target.id !== 'rcal-text') return;
+  clearTimeout(_rcalTextTimer);
+  const v = e.target.value;
+  _rcalTextTimer = setTimeout(() => { _rcal.criteria.text = v; _rcal.limit = 60; rcRender(); }, 250);
+}
+
+// ── Modale de détail ───────────────────────────────────────────────────
+function rcOpenModal(id) {
+  const r = _rcal.data && _rcal.data.courses.find(x => String(x.id) === String(id));
+  if (!r || document.getElementById('rcal-modal')) return;
+  const dist = RaceCalendarCalc.formatDistances(r.distances);
+  const mapUrl = r.lat != null ? `https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lon}#map=12/${r.lat}/${r.lon}` : '';
+  const row = (k, v) => v ? `<div class="rcal-m-row"><span class="rcal-m-k">${k}</span><span class="rcal-m-v">${v}</span></div>` : '';
+  const bd = document.createElement('div');
+  bd.className = 'stats-modal-backdrop';
+  bd.id = 'rcal-modal';
+  bd.innerHTML = `<div class="stats-modal rcal-modal" role="dialog" aria-modal="true" aria-label="${rcEsc(r.name)}" onclick="event.stopPropagation()">
+    <div class="stats-modal-header"><h2>${rcEsc(r.name)}</h2><button class="stats-modal-close" id="rcal-close" aria-label="Fermer">&times;</button></div>
+    <div class="rcal-m-body">
+      ${row('Date', rcEsc(RaceCalendarCalc.formatDateRange(r.start, r.end)))}
+      ${row('Lieu', `${rcEsc(r.city)}${r.postcode ? ' (' + rcEsc(r.postcode) + ')' : ''}${r.region ? '<br><span class="rcal-m-sub">' + rcEsc(r.region) + '</span>' : ''}`)}
+      ${row('Type', r.activities.map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join(' '))}
+      ${row('Distances', dist.length ? dist.map(d => `<span class="rcal-dist-chip">${rcEsc(d)}</span>`).join(' ') : '<span class="rcal-m-sub">Non communiquées</span>')}
+    </div>
+    <div class="rcal-m-actions">
+      ${r.url ? `<a class="rcal-btn primary rcal-link" href="${rcEsc(r.url)}" target="_blank" rel="noopener noreferrer">Voir la fiche de la course ↗</a>` : ''}
+      ${mapUrl ? `<a class="rcal-btn rcal-link" href="${rcEsc(mapUrl)}" target="_blank" rel="noopener noreferrer">Voir sur la carte ↗</a>` : ''}
+    </div>
+    <p class="rcal-m-note">Fiche fournie par Localrun.fr : dénivelé, tarifs et inscriptions sont à consulter sur le site de la course.</p>
+  </div>`;
+  document.body.appendChild(bd);
+  const close = () => { bd.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = ev => { if (ev.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  attachBackdropClose(bd, close);
+  document.getElementById('rcal-close').addEventListener('click', close);
+}
