@@ -43,7 +43,7 @@ function initToolsPage() {
       <div class="tl-tabs" role="tablist">${TOOL_TABS.map(t => `<button type="button" role="tab" class="rcal-chip tl-tab" data-tab="${t.id}">${t.label}</button>`).join('')}</div>
 
       <section class="card tl-panel" data-panel="pace">
-        <h2 class="tl-h">Allure & vitesse</h2>
+        <div class="tl-head"><h2 class="tl-h">Allure & vitesse</h2><button type="button" class="rcal-reset" data-reset>Réinitialiser</button></div>
         <p class="tl-help">Saisissez une allure <em>ou</em> une vitesse : l’autre se met à jour, avec les temps sur chaque distance.</p>
         <div class="tl-form">
           <label class="tl-f"><span>Allure (min/km)</span><input id="tl-pace" class="form-input" type="text" inputmode="numeric" placeholder="4:27" autocomplete="off"></label>
@@ -59,7 +59,7 @@ function initToolsPage() {
       </section>
 
       <section class="card tl-panel" data-panel="equiv" hidden>
-        <h2 class="tl-h">Équivalences de performances</h2>
+        <div class="tl-head"><h2 class="tl-h">Équivalences de performances</h2><button type="button" class="rcal-reset" data-reset>Réinitialiser</button></div>
         <p class="tl-help">À partir d’un chrono réalisé, estime ce que donnerait la même forme sur d’autres distances (loi de Riegel, exposant ${ToolsCalc.RIEGEL_EXPONENT}).</p>
         <div class="tl-form">
           <label class="tl-f"><span>Distance courue</span>${toolsDistPicker('tl-eq-dist', '10k')}</label>
@@ -71,7 +71,7 @@ function initToolsPage() {
       </section>
 
       <section class="card tl-panel" data-panel="splits" hidden>
-        <h2 class="tl-h">Plan de passages</h2>
+        <div class="tl-head"><h2 class="tl-h">Plan de passages</h2><button type="button" class="rcal-reset" data-reset>Réinitialiser</button></div>
         <p class="tl-help">Répartissez un temps cible sur la distance : allure et temps de passage à chaque repère.</p>
         <div class="tl-form">
           <label class="tl-f"><span>Distance</span>${toolsDistPicker('tl-sp-dist', 'semi')}</label>
@@ -88,7 +88,7 @@ function initToolsPage() {
       </section>
 
       <section class="card tl-panel" data-panel="age" hidden>
-        <h2 class="tl-h">Indice d’âge</h2>
+        <div class="tl-head"><h2 class="tl-h">Indice d’âge</h2><button type="button" class="rcal-reset" data-reset>Réinitialiser</button></div>
         <p class="tl-help">Compare un chrono à la référence de votre âge et de votre sexe (courses sur route, de 1 mile à 200 km). C’est un repère de comparaison, jamais une note.</p>
         <div class="tl-form">
           <label class="tl-f"><span>Sexe</span><select id="tl-ag-sex" class="form-input"><option value="M"${p.sex !== 'F' ? ' selected' : ''}>Homme</option><option value="F"${p.sex === 'F' ? ' selected' : ''}>Femme</option></select></label>
@@ -117,6 +117,17 @@ function toolsRenderTab(id) { ({ pace: toolsRenderPace, equiv: toolsRenderEquiv,
 function toolsOnClick(e) {
   const tab = e.target.closest('.tl-tab'); if (tab) { toolsShowTab(tab.dataset.tab); return; }
   const copy = e.target.closest('[data-copy]'); if (copy) toolsCopySplits(copy);
+  if (e.target.closest('[data-reset]')) toolsReset();
+}
+
+// Remet les champs de l'outil affiché à leur valeur de départ (celle posée à la construction : vide, ou sexe/âge du profil).
+function toolsReset() {
+  const panel = document.querySelector(`#tools-content .tl-panel[data-panel="${_tools.tab}"]`);
+  if (!panel) return;
+  panel.querySelectorAll('input').forEach(i => { i.value = i.defaultValue; });
+  panel.querySelectorAll('select').forEach(sel => { const o = [...sel.options].find(x => x.defaultSelected) || sel.options[0]; sel.value = o.value; });
+  panel.querySelectorAll('.tl-other').forEach(o => { o.style.display = 'none'; });
+  toolsRenderTab(_tools.tab);
 }
 
 // Champs saisis en chiffres seuls : les « : » sont placés automatiquement (allure = 2 groupes, temps = 3)

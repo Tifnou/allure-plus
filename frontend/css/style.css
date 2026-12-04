@@ -6258,3 +6258,4 @@ button.rcal-month:hover{background:color-mix(in srgb,var(--accent) 8%,var(--bg-h
 @media (max-width:520px){.rcal-hero{flex-direction:column}.rcal-hero-date{flex-basis:auto;flex-direction:row;gap:10px;justify-content:flex-start;padding:10px 14px}.rcal-hd-day{font-size:34px}}
 html[data-theme="dark"] .rcal-hero-date{background:#2563eb;}
 .rcal-hd-wd{opacity:.95;}
+.tl-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
