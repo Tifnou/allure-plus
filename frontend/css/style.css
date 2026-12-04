@@ -6187,3 +6187,5 @@ body { background: var(--bg) !important; }
 .tl-age-pct{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);}
 .tl-age-txt{font-size:13.5px;line-height:1.6;}
 @media (max-width:800px){.tl-f .form-input{width:100%;}.tl-f{flex:1 1 150px;}}
+.rcal-map{height:230px;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin:0 0 16px;z-index:0;}
+.rcal-modal .leaflet-container{font-family:var(--font-body);}

@@ -170,6 +170,7 @@ function rcOpenModal(id) {
   const r = _rcal.data && _rcal.data.courses.find(x => String(x.id) === String(id));
   if (!r || document.getElementById('rcal-modal')) return;
   const dist = RaceCalendarCalc.formatDistances(r.distances);
+  const hasMap = r.lat != null && r.lon != null && typeof L !== 'undefined';
   const mapUrl = r.lat != null ? `https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lon}#map=12/${r.lat}/${r.lon}` : '';
   const row = (k, v) => v ? `<div class="rcal-m-row"><span class="rcal-m-k">${k}</span><span class="rcal-m-v">${v}</span></div>` : '';
   const bd = document.createElement('div');
@@ -183,16 +184,24 @@ function rcOpenModal(id) {
       ${row('Type', r.activities.map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join(' '))}
       ${row('Distances', dist.length ? dist.map(d => `<span class="rcal-dist-chip">${rcEsc(d)}</span>`).join(' ') : '<span class="rcal-m-sub">Non communiquées</span>')}
     </div>
+    ${hasMap ? '<div id="rcal-map" class="rcal-map" aria-label="Lieu de la course"></div>' : ''}
     <div class="rcal-m-actions">
       ${r.url ? `<a class="rcal-btn primary rcal-link" href="${rcEsc(r.url)}" target="_blank" rel="noopener noreferrer">Voir la fiche de la course ↗</a>` : ''}
-      ${mapUrl ? `<a class="rcal-btn rcal-link" href="${rcEsc(mapUrl)}" target="_blank" rel="noopener noreferrer">Voir sur la carte ↗</a>` : ''}
+      ${mapUrl ? `<a class="rcal-btn rcal-link" href="${rcEsc(mapUrl)}" target="_blank" rel="noopener noreferrer">Agrandir la carte ↗</a>` : ''}
     </div>
     <p class="rcal-m-note">Fiche fournie par Localrun.fr : dénivelé, tarifs et inscriptions sont à consulter sur le site de la course.</p>
   </div>`;
   document.body.appendChild(bd);
-  const close = () => { bd.remove(); document.removeEventListener('keydown', onKey); };
+  let map = null;
+  const close = () => { if (map) { map.remove(); map = null; } bd.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = ev => { if (ev.key === 'Escape') close(); };
   document.addEventListener('keydown', onKey);
   attachBackdropClose(bd, close);
   document.getElementById('rcal-close').addEventListener('click', close);
+  if (hasMap) {
+    map = L.map('rcal-map', { scrollWheelZoom: false }).setView([r.lat, r.lon], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://openstreetmap.org">OSM</a>' }).addTo(map);
+    L.circleMarker([r.lat, r.lon], { radius: 9, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).addTo(map);
+    setTimeout(() => { if (map) map.invalidateSize(); }, 50);
+  }
 }
