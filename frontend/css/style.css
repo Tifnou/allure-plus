@@ -6234,3 +6234,25 @@ button.rcal-month:hover{background:color-mix(in srgb,var(--accent) 8%,var(--bg-h
 .rcal-ftable td{padding:7px 8px;border-bottom:1px solid var(--border-light);}
 .rcal-freg{display:block;font-size:11px;color:var(--text-secondary);}
 .rcal-m-note a{color:var(--accent);}
+/* Modale d'une course : bloc date en grand */
+.rcal-hero{display:flex;gap:18px;align-items:stretch;margin:4px 0 16px;}
+.rcal-hero-date{flex:0 0 132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 8px;border-radius:16px;background:var(--accent);color:#fff;text-align:center;}
+.rcal-hd-wd{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;}
+.rcal-hd-day{font:800 46px/1 var(--font-display, var(--font-body));font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+.rcal-hd-day.rcal-hd-multi{font-size:30px;padding:8px 0 6px;}
+.rcal-hd-mon{font-size:13px;font-weight:700;text-transform:capitalize;}
+.rcal-hd-approx{background:var(--bg);color:var(--text-primary);border:2px dashed var(--border);}
+.rcal-hero-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+.rcal-when{align-self:flex-start;font-size:12px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:3px 10px;border-radius:999px;}
+.rcal-hero-where{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:700;color:var(--text-primary);line-height:1.25;}
+.rcal-hero-where svg{flex:none;color:var(--accent);}
+.rcal-hero-cp{font-size:13px;font-weight:600;color:var(--text-secondary);}
+.rcal-hero-region{margin-top:-3px;padding-left:24px;}
+.rcal-hero-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;}
+.rcal-tag-warn{background:color-mix(in srgb,#d97706 14%,transparent);color:#b45309;}
+.rcal-dist-block{margin:0 0 18px;}
+.rcal-dist-block .rcal-m-k{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px;}
+.rcal-dist-row{display:flex;flex-wrap:wrap;gap:8px;}
+.rcal-dist-block .rcal-dist-chip{font-size:16px;padding:5px 14px;border-radius:10px;margin:0;border-color:color-mix(in srgb,var(--accent) 30%,var(--border));background:color-mix(in srgb,var(--accent) 6%,transparent);}
+.rcal-m-actions .rcal-btn.primary{padding:11px 20px;font-size:14px;}
+@media (max-width:520px){.rcal-hero{flex-direction:column}.rcal-hero-date{flex-basis:auto;flex-direction:row;gap:10px;justify-content:flex-start;padding:10px 14px}.rcal-hd-day{font-size:34px}}

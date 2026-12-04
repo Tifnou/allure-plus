@@ -270,6 +270,32 @@ function rcFormatsTable(r) {
       <td>${x.price > 0 ? rcMoney(x.price, x.currency) : '—'}</td><td>${hour(x) || '—'}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
+// Grande pastille de date de la modale : jour en gros, mois/année dessous, jour de la semaine au-dessus ; plage sur plusieurs jours.
+function rcHeroDate(r) {
+  const p = x => new Date(x + 'T00:00:00');
+  const s = p(r.start), e = p(r.end || r.start);
+  const mon = d => d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '');
+  if (r.dateApprox) return `<div class="rcal-hero-date rcal-hd-approx"><span class="rcal-hd-wd">date à confirmer</span><span class="rcal-hd-day">?</span><span class="rcal-hd-mon">${rcEsc(s.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }))}</span></div>`;
+  const multi = r.end && r.end !== r.start;
+  const sameMonth = multi && s.getMonth() === e.getMonth();
+  const day = multi ? `${s.getDate()}${sameMonth ? '' : ' ' + mon(s)}–${e.getDate()}` : String(s.getDate());
+  const wd = s.toLocaleDateString('fr-FR', { weekday: 'long' }) + (multi ? ' → ' + e.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', '') : '');
+  return `<div class="rcal-hero-date"><span class="rcal-hd-wd">${rcEsc(wd)}</span><span class="rcal-hd-day${multi ? ' rcal-hd-multi' : ''}">${rcEsc(day)}</span><span class="rcal-hd-mon">${rcEsc((multi ? mon(e) : mon(s)) + ' ' + e.getFullYear())}</span></div>`;
+}
+// « Dans 24 jours », « Demain », « En cours »… (jours calendaires, heure locale)
+function rcCountdown(r) {
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  const s = new Date(r.start + 'T00:00:00'), e = new Date((r.end || r.start) + 'T00:00:00');
+  if (r.dateApprox) return '';
+  if (t >= s && t <= e) return t.getTime() === s.getTime() && s.getTime() === e.getTime() ? 'Aujourd’hui' : 'En cours';
+  const d = Math.round((s - t) / 86400000);
+  if (d < 0) return '';
+  if (d === 1) return 'Demain';
+  if (d < 14) return `Dans ${d} jours`;
+  if (d < 60) return `Dans ${Math.round(d / 7)} semaines`;
+  return `Dans ${Math.round(d / 30.4)} mois`;
+}
+
 function rcOpenModal(id) {
   const r = _rcal.data && _rcal.data.courses.find(x => String(x.id) === String(id));
   if (!r || document.getElementById('rcal-modal')) return;
@@ -284,13 +310,16 @@ function rcOpenModal(id) {
   bd.id = 'rcal-modal';
   bd.innerHTML = `<div class="stats-modal rcal-modal" role="dialog" aria-modal="true" aria-label="${rcEsc(r.name)}" onclick="event.stopPropagation()">
     <div class="stats-modal-header"><h2>${rcEsc(r.name)}</h2><button class="stats-modal-close" id="rcal-close" aria-label="Fermer">&times;</button></div>
-    <div class="rcal-m-body">
-      ${row('Date', r.dateApprox ? rcEsc(new Date(r.start + 'T00:00:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })) + ' <span class="rcal-m-sub">(jour à confirmer)</span>' : rcEsc(RaceCalendarCalc.formatDateRange(r.start, r.end)))}
-      ${row('Lieu', `${rcEsc(r.city)}${r.postcode ? ' (' + rcEsc(r.postcode) + ')' : ''}${r.region ? '<br><span class="rcal-m-sub">' + rcEsc(r.region) + '</span>' : ''}`)}
-      ${row('Type', r.activities.map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join(' '))}
-      ${th ? '' : row('Distances', dist.length ? dist.map(d => `<span class="rcal-dist-chip">${rcEsc(d)}</span>`).join(' ') : '<span class="rcal-m-sub">Non communiquées</span>')}
-      ${th && r.rating ? row('Note', `${String(r.rating).replace('.', ',')} / 5`) : ''}
+    <div class="rcal-hero">
+      ${rcHeroDate(r)}
+      <div class="rcal-hero-info">
+        ${rcCountdown(r) ? `<span class="rcal-when">${rcEsc(rcCountdown(r))}</span>` : ''}
+        <div class="rcal-hero-where"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>${rcEsc(r.city)}${r.postcode ? ` <span class="rcal-hero-cp">${rcEsc(r.postcode)}</span>` : ''}</span></div>
+        ${r.region ? `<div class="rcal-m-sub rcal-hero-region">${rcEsc(r.region)}</div>` : ''}
+        <div class="rcal-hero-tags">${r.activities.map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join('')}${(r.unconfirmed || r.dateApprox) ? '<span class="rcal-tag rcal-tag-warn">À confirmer</span>' : ''}${th && r.rating ? `<span class="rcal-tag">★ ${String(r.rating).replace('.', ',')} / 5</span>` : ''}</div>
+      </div>
     </div>
+    ${th ? '' : `<div class="rcal-dist-block"><span class="rcal-m-k">Distances</span><div class="rcal-dist-row">${dist.length ? dist.map(d => `<span class="rcal-dist-chip">${rcEsc(d)}</span>`).join('') : '<span class="rcal-m-sub">Non communiquées</span>'}</div></div>`}
     ${th ? rcFormatsTable(r) : ''}
     ${hasMap ? '<div id="rcal-map" class="rcal-map" aria-label="Lieu de la course"></div>' : ''}
     <div class="rcal-m-actions">
