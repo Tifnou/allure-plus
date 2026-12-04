@@ -92,6 +92,7 @@ async function renderStatsAgeGrade() {
   const med = recent.length ? recent[Math.floor(recent.length / 2)] : null;
   const explain = `<div class="stats-age-explain">
       <p><strong>C'est quoi ?</strong> L'indice d'âge compare ton chrono à celui du <em>meilleur niveau mondial pour ton âge et ton sexe</em> sur la même distance. <strong>100 %</strong> = le record du monde de ta catégorie. Il permet de comparer des courses de distances et d'années différentes, même si tu as vieilli entre-temps : un chrono plus lent à 45 ans peut valoir autant qu'un plus rapide à 35 ans.</p>
+      <p class="stats-age-me">Calcul pour : <strong>${prof.sex === 'F' ? 'une femme' : 'un homme'}</strong>, <strong>${AgeGrade.ageAt(prof.birthDate, new Date().toISOString().slice(0, 10))} ans</strong> aujourd'hui (l'âge pris en compte pour chaque course est celui du jour de la course).</p>
       <div class="stats-age-levels">${AGE_GRADE_LEVELS.map(l => `<span class="stats-age-level" style="background:${l.tint.replace(/0\.\d+\)/, '0.22)')}"><b>${l.min ? l.min + ' %+' : '< 50 %'}</b> ${l.label}</span>`).join('')}</div>
       ${med != null ? `<p class="stats-age-me">Sur les 12 derniers mois, ton indice médian est de <strong>${String(Math.round(med * 10) / 10).replace('.', ',')} %</strong> : <strong>${ageGradeLevelOf(med).label.toLowerCase()}</strong>. Une hausse d'un point d'un trimestre à l'autre est déjà une vraie progression.</p>` : ''}
     </div>`;
@@ -109,19 +110,19 @@ async function renderStatsAgeGrade() {
       ...base, responsive: true, maintainAspectRatio: false,
       interaction: { mode: 'nearest', intersect: true },
       plugins: { ...base.plugins, legend: { display: true, position: 'bottom' },
-        tooltip: { callbacks: {
+        tooltip: { padding: 12, bodySpacing: 7, titleMarginBottom: 8, callbacks: {
           title: items => { const p = items[0].raw; return (p.name || 'Course') + ' — ' + new Date(p.x).toLocaleDateString('fr-FR'); },
           label: item => { const p = item.raw; const lv = ageGradeLevelOf(p.y);
             const T = sec => (fmtRaceTime ? fmtRaceTime(sec) : sec + ' s');
             const g = groupOf(p.dist), same = pts.filter(q => groupOf(q.dist) === g && Math.abs(q.dist - p.dist) / p.dist < 0.05);
             const pr = same.reduce((a, b) => (b.sec < a.sec ? b : a), p);
             const std = AgeGrade.ageStandard(_ageGradeData, { sex: prof.sex, age: p.age, distKm: p.dist });
-            const nowAge = AgeGrade.ageAt(prof.birthDate, new Date().toISOString().slice(0, 10));
-            const lines = [`${String(p.y).replace('.', ',')} % · ${lv.label}`,
-              `${p.dist.toFixed(1).replace('.', ',')} km en ${T(p.sec)} (${p.age} ans à la course)`,
-              `${prof.sex === 'F' ? 'Femme' : 'Homme'}, ${nowAge} ans aujourd’hui`];
-            if (std) lines.push(`Référence (100 %, record de ta catégorie à ${p.age} ans) : ${T(std)}`);
-            if (same.length > 1) lines.push(`Ton meilleur chrono sur cette distance : ${T(pr.sec)}${pr === p ? ' (celui-ci)' : ''}`);
+            const pct = String(p.y).replace('.', ',');
+            const lines = [`Indice d’âge : ${pct} %  (${lv.label})`,
+              `Distance : ${p.dist.toFixed(1).replace('.', ',')} km`,
+              `Chrono : ${T(p.sec)}  (à ${p.age} ans)`];
+            if (std) lines.push(`Référence à ${p.age} ans : ${T(std)}  (= 100 %)`);
+            if (same.length > 1) lines.push(`Meilleur chrono sur cette distance : ${T(pr.sec)}${pr === p ? '  (celui-ci)' : ''}`);
             return lines; },
           labelColor: item => { const c = ageGradeLevelOf(item.raw.y).color; return { borderColor: c, backgroundColor: c, borderWidth: 2 }; },
         } } },
