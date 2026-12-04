@@ -120,7 +120,7 @@ async function renderStatsAgeGrade() {
             const lines = [`${String(p.y).replace('.', ',')} % · ${lv.label}`,
               `${p.dist.toFixed(1).replace('.', ',')} km en ${T(p.sec)} (${p.age} ans à la course)`,
               `${prof.sex === 'F' ? 'Femme' : 'Homme'}, ${nowAge} ans aujourd’hui`];
-            if (std) lines.push(`Record de ta catégorie à ${p.age} ans : ${T(std)}`);
+            if (std) lines.push(`Référence (100 %, record de ta catégorie à ${p.age} ans) : ${T(std)}`);
             if (same.length > 1) lines.push(`Ton meilleur chrono sur cette distance : ${T(pr.sec)}${pr === p ? ' (celui-ci)' : ''}`);
             return lines; },
           labelColor: item => { const c = ageGradeLevelOf(item.raw.y).color; return { borderColor: c, backgroundColor: c, borderWidth: 2 }; },
