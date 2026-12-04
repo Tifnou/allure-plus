@@ -50,6 +50,10 @@ function initToolsPage() {
           <label class="tl-f"><span>Vitesse (km/h)</span><input id="tl-speed" class="form-input" type="text" inputmode="decimal" placeholder="13,5" autocomplete="off"></label>
           <label class="tl-f"><span>Distance libre (km)</span><input id="tl-free" class="form-input" type="text" inputmode="decimal" placeholder="ex. 12,5" autocomplete="off"></label>
         </div>
+        <div class="tl-slider">
+          <input id="tl-slider" type="range" min="6" max="22" step="0.1" value="12" aria-label="Vitesse">
+          <div class="tl-slider-scale"><span>6 km/h · 10:00/km</span><span id="tl-slider-val"></span><span>22 km/h · 2:44/km</span></div>
+        </div>
         <div id="tl-pace-zone" class="tl-zone"></div>
         <div id="tl-pace-out"></div>
       </section>
@@ -125,6 +129,12 @@ function toolsOnInput(e) {
     if (masked !== t.value) t.value = masked;
   }
   if (t.tagName === 'SELECT' && t.id && /-dist$/.test(t.id)) { const o = document.getElementById(t.id + '-other'); if (o) o.style.display = t.value === 'other' ? '' : 'none'; }
+  // curseur : fixe la vitesse, l'allure suit (et inversement quand on tape dans l'un des champs)
+  if (t.id === 'tl-slider') {
+    const k = parseFloat(t.value);
+    document.getElementById('tl-speed').value = k.toFixed(1).replace('.', ',');
+    document.getElementById('tl-pace').value = ToolsCalc.fmtTime(ToolsCalc.paceFromSpeed(k));
+  }
   // allure ↔ vitesse (l'autre champ suit seulement quand on tape dans l'un des deux)
   if (t.id === 'tl-pace') { const s = ToolsCalc.parseDuration(t.value); document.getElementById('tl-speed').value = s ? ToolsCalc.speedFromPace(s).toFixed(2).replace('.', ',') : ''; }
   if (t.id === 'tl-speed') { const k = toolsNum('tl-speed'); document.getElementById('tl-pace').value = k ? ToolsCalc.fmtTime(ToolsCalc.paceFromSpeed(k)) : ''; }
@@ -143,6 +153,10 @@ const toolsHint = msg => `<div class="tl-hint">${msg}</div>`;
 function toolsRenderPace() {
   const out = document.getElementById('tl-pace-out'), zoneEl = document.getElementById('tl-pace-zone');
   const pace = toolsDur('tl-pace');
+  // le curseur suit l'allure saisie (borné à sa plage) ; vide : il reste où il est
+  const sl = document.getElementById('tl-slider'), slVal = document.getElementById('tl-slider-val');
+  if (sl && pace) sl.value = Math.min(22, Math.max(6, ToolsCalc.speedFromPace(pace)));
+  if (slVal) slVal.textContent = pace ? `${ToolsCalc.fmtPace(pace)} · ${ToolsCalc.speedFromPace(pace).toFixed(1).replace('.', ',')} km/h` : 'Déplacez le curseur';
   if (!pace) { out.innerHTML = toolsHint('Saisissez une allure (ex. 4:27) ou une vitesse (ex. 13,5).'); zoneEl.innerHTML = ''; return; }
   const free = toolsNum('tl-free');
   const rows = ToolsCalc.timesAtPace(pace, free);

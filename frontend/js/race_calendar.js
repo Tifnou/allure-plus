@@ -6,7 +6,7 @@
 // Données : /api/races/calendar (Localrun.fr, Licence Ouverte 2.0 → mention de la source affichée).
 // Calculs purs dans race_calendar_calc.js.
 // ============================================================================
-const _rcal = { data: null, loading: false, error: '', criteria: { regions: [], from: '', to: '', activities: [], bands: [], text: '', near: null }, place: null, radius: 30, suggest: [], preset: 'all', limit: 60 };
+const _rcal = { data: null, loading: false, error: '', criteria: { regions: [], from: '', to: '', activities: [], bands: [], text: '', near: null }, place: null, radius: 30, suggest: [], preset: 'all', openMonths: null, closedYears: new Set() };
 
 function rcEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function rcTodayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
@@ -102,24 +102,32 @@ function rcFilters() {
 }
 
 function rcList(results) {
-  const shown = results.slice(0, _rcal.limit);
   const head = `<div class="rcal-head"><strong>${results.length}</strong> course${results.length > 1 ? 's' : ''} trouvée${results.length > 1 ? 's' : ''}
+    ${results.length ? '<button type="button" class="rcal-reset" data-act="unfold">Tout déplier</button><button type="button" class="rcal-reset" data-act="fold">Tout replier</button>' : ''}
     ${rcHasFilters() ? '<button type="button" class="rcal-reset" data-act="reset">Réinitialiser les filtres</button>' : ''}</div>`;
   if (!results.length) return `${head}<div class="card rcal-empty"><p>Aucune course ne correspond à ces critères. Élargissez la période ou retirez un filtre.</p></div>`;
-  // Effectifs par mois sur TOUS les résultats (pas seulement les lignes affichées)
-  const perMonth = {};
-  results.forEach(r => { const k = r.start.slice(0, 7); perMonth[k] = (perMonth[k] || 0) + 1; });
-  let lastYear = '', lastMonth = '';
-  const items = shown.map(r => {
-    const year = r.start.slice(0, 4), month = r.start.slice(0, 7);
-    let sep = '';
-    if (year !== lastYear) sep += `<div class="rcal-year" role="heading" aria-level="2">${year}</div>`;
-    if (month !== lastMonth) {
-      const label = new Date(+year, +r.start.slice(5, 7) - 1, 1).toLocaleDateString('fr-FR', { month: 'long' });
-      sep += `<div class="rcal-month" role="heading" aria-level="3"><span>${rcEsc(label)}</span><span class="rcal-month-n">${perMonth[month]} course${perMonth[month] > 1 ? 's' : ''}</span></div>`;
-    }
-    lastYear = year; lastMonth = month;
-    return sep + rcItem(r);
+  // Regroupement année → mois (les résultats sont déjà triés par date)
+  const years = [];
+  results.forEach(r => {
+    const y = r.start.slice(0, 4), m = r.start.slice(0, 7);
+    let Y = years[years.length - 1];
+    if (!Y || Y.key !== y) { Y = { key: y, n: 0, months: [] }; years.push(Y); }
+    let M = Y.months[Y.months.length - 1];
+    if (!M || M.key !== m) { M = { key: m, races: [] }; Y.months.push(M); }
+    M.races.push(r); Y.n++;
+  });
+  // Par défaut : seul le premier mois de la période est déplié
+  if (!_rcal.openMonths) _rcal.openMonths = new Set([years[0].months[0].key]);
+  const plural = n => `${n} course${n > 1 ? 's' : ''}`;
+  const html = years.map(Y => {
+    const yClosed = _rcal.closedYears.has(Y.key);
+    const monthsHtml = yClosed ? '' : Y.months.map(M => {
+      const open = _rcal.openMonths.has(M.key);
+      const label = new Date(+Y.key, +M.key.slice(5, 7) - 1, 1).toLocaleDateString('fr-FR', { month: 'long' });
+      return `<button type="button" class="rcal-month" data-act="toggle-month" data-key="${M.key}" aria-expanded="${open}"><span><span class="rcal-chev" aria-hidden="true">▾</span>${rcEsc(label)}</span><span class="rcal-month-n">${plural(M.races.length)}</span></button>`
+        + (open ? M.races.map(rcItem).join('') : '');
+    }).join('');
+    return `<button type="button" class="rcal-year" data-act="toggle-year" data-key="${Y.key}" aria-expanded="${!yClosed}"><span class="rcal-chev" aria-hidden="true">▾</span>${Y.key}<span class="rcal-year-n">${plural(Y.n)}</span></button>${monthsHtml}`;
   }).join('');
   function rcItem(r) {
     const d = new Date(r.start + 'T00:00:00');
@@ -134,9 +142,10 @@ function rcList(results) {
       <span class="rcal-tags">${r.activities.slice(0, 2).map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join('')}${dist.length ? `<span class="rcal-dist">${rcEsc(dist.slice(0, 4).join(' · '))}${dist.length > 4 ? ' …' : ''}</span>` : ''}</span>
     </button>`;
   }
-  const more = results.length > shown.length ? `<button type="button" class="rcal-btn rcal-more" data-act="more">Afficher plus (${results.length - shown.length} restantes)</button>` : '';
-  return `${head}<div class="card rcal-list">${items}</div>${more}`;
+  return `${head}<div class="card rcal-list">${html}</div>`;
 }
+
+function rcResetFold() { _rcal.openMonths = null; _rcal.closedYears = new Set(); }
 
 function rcHasFilters() {
   const c = _rcal.criteria;
@@ -158,17 +167,20 @@ function rcOnClick(e) {
   const act = b.dataset.act, c = _rcal.criteria;
   if (act === 'retry') { _rcal.data = null; initCalendarPage(); return; }
   if (act === 'open') { rcOpenModal(b.dataset.id); return; }
-  if (act === 'place-clear') { _rcal.place = null; c.near = null; _rcal.suggest = []; _rcal.limit = 60; rcRender(); return; }
+  if (act === 'place-clear') { _rcal.place = null; c.near = null; _rcal.suggest = []; rcResetFold(); rcRender(); return; }
   if (act === 'place-pick') { rcPickPlace(parseInt(b.dataset.i, 10)); return; }
-  if (act === 'more') { _rcal.limit += 60; rcRender(); return; }
-  if (act === 'reset') { _rcal.criteria = { regions: [], from: '', to: '', activities: [], bands: [], text: '', near: null }; _rcal.place = null; _rcal.suggest = []; _rcal.preset = 'all'; _rcal.limit = 60; rcRender(); return; }
+  if (act === 'toggle-month') { if (_rcal.openMonths.has(b.dataset.key)) _rcal.openMonths.delete(b.dataset.key); else _rcal.openMonths.add(b.dataset.key); rcRender(); return; }
+  if (act === 'toggle-year') { if (_rcal.closedYears.has(b.dataset.key)) _rcal.closedYears.delete(b.dataset.key); else _rcal.closedYears.add(b.dataset.key); rcRender(); return; }
+  if (act === 'unfold') { _rcal.closedYears = new Set(); _rcal.openMonths = new Set(rcResults().map(r => r.start.slice(0, 7))); rcRender(); return; }
+  if (act === 'fold') { _rcal.openMonths = new Set(); rcRender(); return; }
+  if (act === 'reset') { _rcal.criteria = { regions: [], from: '', to: '', activities: [], bands: [], text: '', near: null }; _rcal.place = null; _rcal.suggest = []; _rcal.preset = 'all'; rcResetFold(); rcRender(); return; }
   if (act === 'preset') {
     _rcal.preset = b.dataset.val;
     c.from = ''; c.to = b.dataset.val === 'all' ? '' : rcAddDays(rcTodayStr(), parseInt(b.dataset.val, 10));
   } else if (act === 'act') rcToggle(c.activities, b.dataset.val);
   else if (act === 'band') rcToggle(c.bands, b.dataset.val);
   else return;
-  _rcal.limit = 60;
+  rcResetFold();
   rcRender();
 }
 
@@ -179,7 +191,7 @@ function rcOnChange(e) {
   else if (t.id === 'rcal-from') { c.from = t.value; _rcal.preset = ''; if (c.to && c.from && c.to < c.from) c.to = ''; }
   else if (t.id === 'rcal-to') { c.to = t.value; _rcal.preset = ''; }
   else return;
-  _rcal.limit = 60;
+  rcResetFold();
   rcRender();
 }
 
@@ -198,7 +210,7 @@ function rcPickPlace(i) {
   const p = _rcal.suggest[i]; if (!p) return;
   _rcal.place = p; _rcal.suggest = []; _rcal.suggestMsg = '';
   _rcal.criteria.near = { lat: p.lat, lon: p.lon, radiusKm: _rcal.radius };
-  _rcal.limit = 60;
+  rcResetFold();
   rcRender();
 }
 function rcOnInput(e) {
@@ -221,7 +233,7 @@ function rcOnInput(e) {
   if (e.target.id !== 'rcal-text') return;
   clearTimeout(_rcalTextTimer);
   const v = e.target.value;
-  _rcalTextTimer = setTimeout(() => { _rcal.criteria.text = v; _rcal.limit = 60; rcRender(); }, 250);
+  _rcalTextTimer = setTimeout(() => { _rcal.criteria.text = v; rcResetFold(); rcRender(); }, 250);
 }
 
 // ── Modale de détail ───────────────────────────────────────────────────
