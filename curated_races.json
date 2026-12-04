@@ -3146,6 +3146,31 @@
    "lat": 47.3943
   },
   {
+   "name": "EcoTrail Paris (édition printemps 2027)",
+   "city": "Paris",
+   "postcode": "75001",
+   "dept": "75",
+   "start": "2027-03-20",
+   "end": "2027-03-21",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    120,
+    80,
+    45,
+    35,
+    30,
+    20,
+    10
+   ],
+   "url": "https://www.ecotrailparis.com",
+   "registrationUrl": "https://in.njuko.com/salomon-ecotrail-paris-printemps-2027/w/6a2a7802cf28658c122c7df7/",
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
    "name": "Foulées Vichyssoises",
    "city": "Vichy",
    "postcode": "03200",
@@ -3188,15 +3213,16 @@
    "lat": 48.0327
   },
   {
-   "name": "Marathon du Mont-Saint-Michel (Trail de la Baie, Ultra Trail, Semi du Rivage, Boucle de Cancale)",
-   "city": "Le Mont-Saint-Michel",
-   "postcode": "50170",
-   "dept": "50",
+   "name": "Marathon du Mont-Saint-Michel",
+   "city": "Cancale",
+   "postcode": "35260",
+   "dept": "35",
    "start": "2027-03-20",
    "end": "2027-03-21",
    "activities": [
     "Course à pied",
-    "Trail"
+    "Trail",
+    "Course enfant"
    ],
    "distances": [
     90,
@@ -3206,7 +3232,7 @@
     10
    ],
    "url": "https://marathon-montsaintmichel.com",
-   "registrationUrl": null,
+   "registrationUrl": "https://in.njuko.com/marathon-du-mont-saint-michel-2027?currentPage=select-competition",
    "verifiedAt": "2026-12-04",
    "lon": -1.5278,
    "lat": 48.6245
@@ -4760,12 +4786,10 @@
     "Course à pied"
    ],
    "distances": [
-    42.195,
-    21.097,
-    10
+    42.195
    ],
-   "url": "https://www.marathondenantes.com/marathon",
-   "registrationUrl": "https://in.njuko.com/abalonemarathondenantes2027",
+   "url": "https://www.marathondenantes.com",
+   "registrationUrl": null,
    "verifiedAt": "2026-12-04",
    "lon": -1.5603,
    "lat": 47.2382
@@ -5755,30 +5779,6 @@
    "lat": 47.7939
   },
   {
-   "name": "Adidas Terrex Maxi-Race",
-   "city": "Annecy",
-   "postcode": "74000",
-   "dept": "74",
-   "start": "2027-05-28",
-   "end": "2027-05-30",
-   "activities": [
-    "Trail"
-   ],
-   "distances": [
-    19,
-    42,
-    55,
-    100,
-    105
-   ],
-   "url": "https://www.maxi-race.org/fr/france/",
-   "registrationUrl": null,
-   "verifiedAt": "2026-12-04",
-   "unconfirmed": true,
-   "lon": 6.1264,
-   "lat": 45.9024
-  },
-  {
    "name": "Le Havre Urban Trail (LHUT) 2027",
    "city": "Le Havre",
    "postcode": "76600",
@@ -5800,6 +5800,30 @@
    "verifiedAt": "2026-12-04",
    "lon": 0.1312,
    "lat": 49.4958
+  },
+  {
+   "name": "Maxi-Race Annecy (tOur du Lac)",
+   "city": "Annecy",
+   "postcode": "74000",
+   "dept": "74",
+   "start": "2027-05-28",
+   "end": "2027-05-30",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    103,
+    58,
+    42,
+    20
+   ],
+   "url": "https://www.maxi-race.org/",
+   "registrationUrl": "https://www.maxi-race.org/inscriptions/",
+   "verifiedAt": "2026-12-04",
+   "unconfirmed": true,
+   "lon": 6.1264,
+   "lat": 45.9024
   },
   {
    "name": "La Brizeuse",
@@ -6471,6 +6495,47 @@
    "lat": 42.9925
   },
   {
+   "name": "UTMB Mont-Blanc",
+   "city": "Chamonix-Mont-Blanc",
+   "postcode": "74400",
+   "dept": "74",
+   "start": "2027-08-22",
+   "end": "2027-08-28",
+   "activities": [
+    "Trail",
+    "Course enfant"
+   ],
+   "distances": [
+    160.9,
+    100,
+    50,
+    20
+   ],
+   "url": "https://montblanc.utmb.world/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": 6.9291,
+   "lat": 45.9296
+  },
+  {
+   "name": "Marathon du Médoc",
+   "city": "Pauillac",
+   "postcode": "33250",
+   "dept": "33",
+   "start": "2027-09-04",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    42.195
+   ],
+   "url": "https://www.marathondumedoc.com",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": -0.755,
+   "lat": 45.1983
+  },
+  {
    "name": "Paris-Versailles",
    "city": "Paris",
    "postcode": "75007",
@@ -6489,9 +6554,47 @@
    "lat": 48.8589
   },
   {
+   "name": "Odysséa Paris",
+   "city": "Paris",
+   "postcode": "75001",
+   "dept": "75",
+   "start": "2027-10-02",
+   "end": "2027-10-03",
+   "activities": [
+    "Course à pied",
+    "Marche nordique"
+   ],
+   "distances": [],
+   "url": "https://odyssea.info/courses/odyssea-paris/",
+   "registrationUrl": null,
+   "verifiedAt": "2026-12-04",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
+   "name": "Run in Lyon",
+   "city": "Lyon",
+   "postcode": "69001",
+   "dept": "69",
+   "start": "2027-10-03",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    42.195,
+    21.1,
+    10
+   ],
+   "url": "https://www.runinlyon.com",
+   "registrationUrl": "https://www.runinlyon.com/fr/participer/s-inscrire",
+   "verifiedAt": "2026-12-04",
+   "lon": 4.8351,
+   "lat": 45.758
+  },
+  {
    "name": "Harmonie Mutuelle 20 km de Paris",
    "city": "Paris",
-   "postcode": "75016",
+   "postcode": "75000",
    "dept": "75",
    "start": "2027-10-10",
    "activities": [
@@ -6505,6 +6608,41 @@
    "verifiedAt": "2026-12-04",
    "lon": 2.347,
    "lat": 48.8589
+  },
+  {
+   "name": "Grand Raid de la Réunion (Diagonale des Fous)",
+   "city": "Saint-Pierre",
+   "postcode": "97410",
+   "dept": "974",
+   "start": "2027-10-14",
+   "end": "2027-10-17",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [],
+   "url": "https://www.grandraid-reunion.com",
+   "registrationUrl": "https://www.grandraid-reunion.com/fr/inscriptions/",
+   "verifiedAt": "2026-12-04",
+   "lon": 55.5044,
+   "lat": -21.309
+  },
+  {
+   "name": "Marseille-Cassis",
+   "city": "Marseille",
+   "postcode": "13001",
+   "dept": "13",
+   "start": "2027-10-31",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    20
+   ],
+   "url": "https://www.marseille-cassis.com",
+   "registrationUrl": "https://www.marseille-cassis.com/fr/inscriptions",
+   "verifiedAt": "2026-12-04",
+   "lon": 5.3806,
+   "lat": 43.2803
   }
  ],
  "updatedAt": "2026-12-04"
