@@ -6158,3 +6158,32 @@ body { background: var(--bg) !important; }
   .rcal-item{grid-template-columns:50px minmax(0,1fr);}
   .rcal-tags{grid-column:2;justify-content:flex-start;}
 }
+
+/* ═══ Page Outils ═══ */
+.tl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.tl-panel{padding:18px 20px;}
+.tl-panel[hidden]{display:none;}
+.tl-h{font-size:16px;font-weight:700;margin:0 0 4px;color:var(--text-primary);}
+.tl-help{font-size:13px;color:var(--text-secondary);margin:0 0 14px;line-height:1.5;}
+.tl-form{display:flex;gap:14px 18px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px;}
+.tl-f{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:700;color:var(--text-secondary);}
+.tl-f .form-input{max-width:none;width:190px;}
+.tl-dist{display:flex;gap:8px;}
+.tl-dist .tl-other{width:90px;}
+.tl-zone{font-size:13.5px;margin:2px 0 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tl-zone-dot{width:11px;height:11px;border-radius:50%;display:inline-block;}
+.tl-muted{color:var(--text-secondary);font-size:12.5px;}
+.tl-hint{padding:18px;border:1px dashed var(--border);border-radius:12px;color:var(--text-secondary);font-size:13px;text-align:center;}
+.tl-table{width:100%;max-width:560px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;}
+.tl-table th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);padding:7px 12px;border-bottom:1px solid var(--border);}
+.tl-table td{padding:8px 12px;border-bottom:1px solid var(--border-light);}
+.tl-table tbody tr:hover{background:var(--bg-hover);}
+.tl-table tr.tl-same td{font-weight:700;color:var(--accent);}
+.tl-table tr.tl-free td{font-style:italic;}
+.tl-note{font-size:12px;color:var(--text-secondary);margin:14px 0 0;max-width:640px;line-height:1.5;}
+.tl-sum{font-size:13.5px;margin-bottom:10px;}
+.tl-copy{margin-top:12px;}
+.tl-age{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);}
+.tl-age-pct{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);}
+.tl-age-txt{font-size:13.5px;line-height:1.6;}
+@media (max-width:800px){.tl-f .form-input{width:100%;}.tl-f{flex:1 1 150px;}}

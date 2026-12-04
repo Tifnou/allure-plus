@@ -16,13 +16,13 @@
   <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/';</script>
   <script src="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Cesium.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="css/style.css?v=1797000000002" />
+  <link rel="stylesheet" href="css/style.css?v=1797000000003" />
   <link rel="stylesheet" href="css/seasons.css?v=1790700000002" />
   <link rel="stylesheet" href="css/season_halloween.css?v=1790800000015" />
   <link rel="stylesheet" href="css/season_noel.css?v=1790700000001" />
   <link rel="stylesheet" href="css/season_valentin.css?v=1790700000007" />
   <link rel="stylesheet" href="css/skins.css?v=1790200000011" />
-  <link rel="stylesheet" href="css/skin_pro.css?v=1790300000079" />
+  <link rel="stylesheet" href="css/skin_pro.css?v=1790300000080" />
   <script src="js/skins.js?v=1790200000013"></script>
   <script src="js/ui_mode.js?v=1790300000005"></script>
   <link rel="stylesheet" href="css/plans.css?v=1787132767395" />
@@ -116,6 +116,12 @@
           <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
         </svg>
         Calendrier des courses
+      </a>
+      <a class="nav-item" data-page="tools" id="nav-tools" onclick="initToolsPage()">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+        Outils
       </a>
       <div class="nav-divider"></div>
       <a class="nav-item" data-page="training" id="nav-training">
@@ -951,6 +957,17 @@
       <div id="calendar-content"><div class="table-loading">Chargement…</div></div>
     </div>
 
+    <!-- PAGE : OUTILS (calculateur d'allure, équivalences, plan de passages, indice d'âge) -->
+    <div class="page" id="page-tools">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Outils</h1>
+          <div class="page-subtitle">Allures, équivalences de chronos, plan de passages et indice d’âge</div>
+        </div>
+      </div>
+      <div id="tools-content"><div class="table-loading">Chargement…</div></div>
+    </div>
+
     <!-- PAGE : FOULÉE (profil de foulée, cahier « Analyse de la foulée ») -->
     <div class="page" id="page-gait">
       <div class="page-header">
@@ -1690,6 +1707,8 @@
   <script src="js/records.js?v=1794816709001"></script>
   <script src="js/race_calendar_calc.js?v=1797000000001"></script>
   <script src="js/race_calendar.js?v=1797000000001"></script>
+  <script src="js/tools_calc.js?v=1797000000001"></script>
+  <script src="js/tools.js?v=1797000000002"></script>
   <script src="js/age_grade_ui.js?v=1795000000003"></script>
   <script src="js/health.js?v=1787710000003"></script>
   <script src="js/gait.js?v=1795000000004"></script>
