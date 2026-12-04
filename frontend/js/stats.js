@@ -2,7 +2,7 @@
    PAGE STATISTIQUES
    Une ligne par année (dépliable), filtres par type
    d'activité (comme la page Activités), et une modale
-   de comparaison pour 2-3 années cochées.
+   de comparaison (stats_compare.js) pour les années cochées.
    Données depuis _allActivities / _fullyLoadedYears
    (même cache que la page Activités).
 ═══════════════════════════════════════════════ */
@@ -28,7 +28,6 @@ const STATS_YEARS_PAGE_SIZE = 10;
 let _statsSportFilter = ['all'];
 let _statsExpandedYear = null;
 let _statsCompareYears = new Set();
-let _statsModalDistance = '10km';
 let _statsShowOlderYears = false;
 
 let statsRowKmChart = null;
@@ -36,8 +35,6 @@ let statsRowDplusChart = null;
 let statsRowVo2Chart = null;
 let statsRowSportChart = null;
 let statsRowWeekdayChart = null;
-let statsModalComparisonChart = null;
-let statsModalProgressionChart = null;
 
 // ─── Filtre par type d'activité (même logique que renderAllActivities) ──
 // filter : 'all', une seule cle, ou un tableau de cles cumulees (pastilles
@@ -490,9 +487,9 @@ async function toggleStatsYearRow(year) {
 async function toggleStatsCompareYear(year, checkbox) {
   let didFetch = false;
   if (checkbox.checked) {
-    if (_statsCompareYears.size >= 3) {
+    if (_statsCompareYears.size >= 6) {
       checkbox.checked = false;
-      if (typeof showToast === 'function') showToast('Maximum 3 années à comparer', 'info');
+      if (typeof showToast === 'function') showToast('Maximum 6 années à comparer', 'info');
       return;
     }
     if (!_fullyLoadedYears.has(year)) {
@@ -653,248 +650,4 @@ function statsTileChartOptions() {
   };
 }
 
-// ─── Modale de comparaison ───────────────────────────────────────────────
-function isStatsModalOpen() { return !!document.getElementById('stats-compare-modal'); }
-
-function openStatsCompareModal() {
-  if (_statsCompareYears.size < 2) return;
-  if (isStatsModalOpen()) return;
-  const backdrop = document.createElement('div');
-  backdrop.className = 'stats-modal-backdrop';
-  backdrop.id = 'stats-compare-modal';
-  backdrop.innerHTML = `
-    <div class="stats-modal" onclick="event.stopPropagation()">
-      <div class="stats-modal-header">
-        <h2>Comparaison entre années</h2>
-        <button class="stats-modal-close" id="stats-modal-close-btn">&times;</button>
-      </div>
-      <div class="stats-modal-chips" id="stats-modal-chips"></div>
-      <div id="stats-modal-content"></div>
-    </div>
-  `;
-  document.body.appendChild(backdrop);
-  attachBackdropClose(backdrop, closeStatsCompareModal);
-  document.getElementById('stats-modal-close-btn').addEventListener('click', closeStatsCompareModal);
-  renderStatsCompareModalContent();
-}
-
-function closeStatsCompareModal() {
-  if (statsModalComparisonChart) { statsModalComparisonChart.destroy(); statsModalComparisonChart = null; }
-  if (statsModalProgressionChart) { statsModalProgressionChart.destroy(); statsModalProgressionChart = null; }
-  const modal = document.getElementById('stats-compare-modal');
-  if (modal) modal.remove();
-}
-
-// Ligne de tableau comparatif avec fleches (vert = meilleure valeur, rouge =
-// moins bonne) - ne s'affiche que s'il y a un ecart reel entre les annees.
-function buildCompareRow(label, values) {
-  const nums = values.map(v => v.raw);
-  const valid = nums.filter(v => typeof v === 'number' && !isNaN(v));
-  const max = valid.length ? Math.max(...valid) : null;
-  const min = valid.length ? Math.min(...valid) : null;
-  const showArrows = valid.length >= 2 && max !== min;
-  const cells = values.map(v => {
-    let arrow = '';
-    if (showArrows && typeof v.raw === 'number') {
-      if (v.raw === max) arrow = '<span class="stats-arrow stats-arrow--up">&#x25B2;</span>';
-      else if (v.raw === min) arrow = '<span class="stats-arrow stats-arrow--down">&#x25BC;</span>';
-    }
-    return `<div>${arrow}${v.display}</div>`;
-  });
-  return `<div class="stats-compare-row"><div>${label}</div>${cells.join('')}</div>`;
-}
-
-function buildCompareTable(years, statsPerYear) {
-  return `
-    <div class="stats-compare-row stats-compare-row--head"><div></div>${years.map(y => `<div>${y}</div>`).join('')}</div>
-    ${buildCompareRow('Km', statsPerYear.map(s => ({ raw: s.totals.km, display: s.totals.km.toFixed(1) })))}
-    ${buildCompareRow('D+ (m)', statsPerYear.map(s => ({ raw: s.totals.elevation, display: Math.round(s.totals.elevation).toLocaleString('fr-FR') })))}
-    ${buildCompareRow('Activités', statsPerYear.map(s => ({ raw: s.totals.activities, display: String(s.totals.activities) })))}
-    ${buildCompareRow('Heures', statsPerYear.map(s => ({ raw: s.totals.hours, display: s.totals.hours.toFixed(1) })))}
-    ${buildCompareRow('VO&#x2082;max moy.', statsPerYear.map(s => ({ raw: s.totals.vo2maxAvg, display: s.totals.vo2maxAvg ?? '—' })))}
-  `;
-}
-
-// Restreint les activites d'une annee a la meme fenetre "1er janvier -
-// cutoffDate" qu'une autre annee, pour comparer equitablement une annee
-// en cours (incomplete) a une annee complete.
-function computeSamePeriodStats(year, filter, cutoffDate) {
-  const cutoffInYear = new Date(year, cutoffDate.getMonth(), cutoffDate.getDate(), 23, 59, 59, 999);
-  const activities = getActivitiesForYearLocal(year, filter).filter(a => {
-    const d = new Date(a.date || a.startTimeLocal || '');
-    return !isNaN(d) && d <= cutoffInYear;
-  });
-  return computeYearStats(activities, year);
-}
-
-function renderStatsCompareModalContent() {
-  if (_statsCompareYears.size < 2) { closeStatsCompareModal(); return; }
-  const years = Array.from(_statsCompareYears).sort((a,b) => a - b);
-
-  const chips = document.getElementById('stats-modal-chips');
-  if (chips) {
-    chips.innerHTML = years.map(y => `
-      <span class="stats-remove-chip">${y}<button type="button" data-year="${y}" aria-label="Retirer ${y}">&times;</button></span>
-    `).join('');
-    chips.querySelectorAll('button').forEach(b => b.addEventListener('click', async () => {
-      const y = parseInt(b.dataset.year);
-      _statsCompareYears.delete(y);
-      renderStatsCompareBar();
-      await renderStatsYearsList();
-      renderStatsCompareModalContent();
-    }));
-  }
-
-  const content = document.getElementById('stats-modal-content');
-  if (!content) return;
-  if (years.length < 2) { closeStatsCompareModal(); return; }
-
-  const statsPerYear = years.map(y => computeYearStats(getActivitiesForYearLocal(y, _statsSportFilter), y));
-
-  const today = new Date();
-  const currentYear = today.getFullYear();
-  const hasIncompleteYear = years.includes(currentYear) && years.some(y => y !== currentYear);
-  const cutoffLabel = today.toLocaleDateString('fr-FR', { day:'numeric', month:'long' });
-
-  content.innerHTML = `
-    <div class="stats-modal-section">
-      <div class="stats-modal-section-title">Vue d'ensemble</div>
-      <div class="stats-compare-table" id="stats-modal-table"></div>
-      <div class="chart-container" style="height:220px;margin-top:12px"><canvas id="stats-modal-comparison-chart"></canvas></div>
-    </div>
-    ${hasIncompleteYear ? `
-    <div class="stats-modal-section">
-      <div class="stats-modal-section-title">Sur la même période (1er janvier – ${cutoffLabel})</div>
-      <div class="stats-compare-table" id="stats-modal-same-period-table"></div>
-      <div class="stats-note">${currentYear} n'est pas terminée : comparaison équitable sur la même fenêtre de dates.</div>
-    </div>` : ''}
-    <div class="stats-modal-section">
-      <div class="stats-modal-section-title">Progression de l'allure</div>
-      <div class="stats-distance-pills" id="stats-modal-distance-pills"></div>
-      <div class="chart-container" style="height:220px;margin-top:12px"><canvas id="stats-modal-progression-chart"></canvas></div>
-      <div class="stats-note" id="stats-modal-progression-note"></div>
-    </div>
-    <div class="stats-modal-section">
-      <div class="stats-modal-section-title">Cumul sur ces années</div>
-      <div class="stats-funfacts-grid" id="stats-modal-funfacts"></div>
-    </div>
-  `;
-
-  const table = document.getElementById('stats-modal-table');
-  if (table) table.innerHTML = buildCompareTable(years, statsPerYear);
-
-  if (hasIncompleteYear) {
-    const samePeriodStats = years.map(y => computeSamePeriodStats(y, _statsSportFilter, today));
-    const spTable = document.getElementById('stats-modal-same-period-table');
-    if (spTable) spTable.innerHTML = buildCompareTable(years, samePeriodStats);
-  }
-
-  if (statsModalComparisonChart) { statsModalComparisonChart.destroy(); statsModalComparisonChart = null; }
-  const compCanvas = document.getElementById('stats-modal-comparison-chart');
-  if (compCanvas) {
-    statsModalComparisonChart = new Chart(compCanvas.getContext('2d'), {
-      type: 'bar',
-      data: {
-        labels: ['Km', 'D+ (÷10, m)', 'Activités'],
-        datasets: years.map((y, i) => ({
-          label: String(y),
-          data: [statsPerYear[i].totals.km, statsPerYear[i].totals.elevation / 10, statsPerYear[i].totals.activities],
-          backgroundColor: SPORT_TYPE_COLORS[i % SPORT_TYPE_COLORS.length],
-          borderRadius: 4,
-        })),
-      },
-      options: { ...chartOptions(), plugins: { ...chartOptions().plugins, legend: { display: true, position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } },
-    });
-  }
-
-  renderStatsModalDistancePills(years);
-  renderStatsModalProgression(years);
-  renderStatsModalFunFacts(years, statsPerYear);
-}
-
-function renderStatsModalDistancePills(years) {
-  const wrap = document.getElementById('stats-modal-distance-pills');
-  if (!wrap) return;
-  wrap.innerHTML = Object.entries(STATS_DISTANCE_BANDS).map(([key, band]) => `
-    <button type="button" class="stats-pill ${_statsModalDistance === key ? 'stats-pill--active' : ''}" data-distance="${key}">${band.label}</button>
-  `).join('');
-  wrap.querySelectorAll('.stats-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      _statsModalDistance = btn.dataset.distance;
-      renderStatsModalDistancePills(years);
-      renderStatsModalProgression(years);
-    });
-  });
-}
-
-// Allure = temps/km, exprimée en secondes/km. Le graphique affiche le
-// format "M:SS/km" (via formatPace, comme partout ailleurs dans l'appli) —
-// PAS une valeur décimale de minutes (ex: "5.8"), qui ne veut rien dire.
-function renderStatsModalProgression(years) {
-  const band = STATS_DISTANCE_BANDS[_statsModalDistance];
-  const canvas = document.getElementById('stats-modal-progression-chart');
-  const note = document.getElementById('stats-modal-progression-note');
-  if (!canvas) return;
-
-  const byMonth = {};
-  years.forEach(y => {
-    getActivitiesForYearLocal(y, _statsSportFilter).forEach(a => {
-      if (!isRunOrTrail(a)) return;
-      const dist = (a.distanceKm || 0) * 1000;
-      if (dist < band.threshold || dist > band.max) return;
-      const d = new Date(a.date || a.startTimeLocal || '');
-      if (isNaN(d)) return;
-      const key = d.toISOString().slice(0,7);
-      const pace = a.durationSec / (dist / 1000); // secondes/km
-      if (!byMonth[key] || pace < byMonth[key]) byMonth[key] = pace;
-    });
-  });
-
-  const labels = Object.keys(byMonth).sort();
-  const values = labels.map(k => byMonth[k]);
-
-  if (statsModalProgressionChart) { statsModalProgressionChart.destroy(); statsModalProgressionChart = null; }
-  const base = chartOptions();
-  statsModalProgressionChart = new Chart(canvas.getContext('2d'), {
-    type: 'line',
-    data: { labels, datasets: [{ label: `Allure ${band.label}`, data: values,
-      borderColor:'#2563EB', backgroundColor:'rgba(37,99,235,0.07)', borderWidth:2,
-      pointBackgroundColor:'#2563EB', pointRadius:4, tension:0.4, fill:true, spanGaps:true }] },
-    options: {
-      ...base,
-      scales: {
-        x: base.scales.x,
-        y: { ...base.scales.y, reverse: true, ticks: { ...base.scales.y.ticks, callback: (v) => formatPace(v) } },
-      },
-      plugins: { ...base.plugins, tooltip: { ...base.plugins.tooltip, callbacks: { label: (ctx) => formatPace(ctx.parsed.y) } } },
-    },
-  });
-
-  if (note) {
-    note.textContent = labels.length === 0
-      ? `Aucune sortie ${band.label} trouvée sur ${years.join(', ')}.`
-      : `Basé sur les années comparées : ${years.join(', ')}.`;
-  }
-}
-
-function renderStatsModalFunFacts(years, statsPerYear) {
-  const grid = document.getElementById('stats-modal-funfacts');
-  if (!grid) return;
-  const totalKm = statsPerYear.reduce((s, y) => s + y.totals.km, 0);
-  const totalElevation = statsPerYear.reduce((s, y) => s + y.totals.elevation, 0);
-  const earthPct = (totalKm / EARTH_CIRCUMFERENCE_KM) * 100;
-  const everestCount = totalElevation / EVEREST_HEIGHT_M;
-
-  grid.innerHTML = `
-    <div class="stats-funfact-card">
-      <div class="stats-funfact-value">${Math.round(totalKm).toLocaleString('fr-FR')} km</div>
-      <div class="stats-funfact-label">Distance cumulée (${years.join(', ')})</div>
-      <div class="stats-funfact-sub">${earthPct.toFixed(1)}% du tour de la Terre (${EARTH_CIRCUMFERENCE_KM.toLocaleString('fr-FR')} km)</div>
-    </div>
-    <div class="stats-funfact-card">
-      <div class="stats-funfact-value">${Math.round(totalElevation).toLocaleString('fr-FR')} m</div>
-      <div class="stats-funfact-label">D+ cumulé (${years.join(', ')})</div>
-      <div class="stats-funfact-sub">${everestCount.toFixed(1)}x l'Everest (${EVEREST_HEIGHT_M.toLocaleString('fr-FR')} m)</div>
-    </div>
-  `;
-}
+// ─── Modale de comparaison : voir stats_compare.js (interface) et stats_compare_calc.js (calculs) ───
