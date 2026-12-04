@@ -32,11 +32,11 @@ let _statsAgeChart = null;
 // Repères usuels de lecture d'un indice d'âge (classes d'âge-grade de la littérature master/USATF-WMA) :
 // ce ne sont pas des seuils officiels de la table, juste des paliers pour se situer.
 const AGE_GRADE_LEVELS = [
-  { min: 80, label: 'Niveau national', tint: 'rgba(124,58,237,0.10)' },
-  { min: 70, label: 'Niveau régional', tint: 'rgba(37,99,235,0.09)' },
-  { min: 60, label: 'Bon niveau de club', tint: 'rgba(22,163,74,0.09)' },
-  { min: 50, label: 'Coureur régulier', tint: 'rgba(245,158,11,0.08)' },
-  { min: 0, label: 'Course plaisir / reprise', tint: 'rgba(100,116,139,0.07)' },
+  { min: 80, label: 'Niveau national', color: '#7c3aed', tint: 'rgba(124,58,237,0.10)' },
+  { min: 70, label: 'Niveau régional', color: '#2563eb', tint: 'rgba(37,99,235,0.09)' },
+  { min: 60, label: 'Bon niveau de club', color: '#16a34a', tint: 'rgba(22,163,74,0.09)' },
+  { min: 50, label: 'Coureur régulier', color: '#f59e0b', tint: 'rgba(245,158,11,0.08)' },
+  { min: 0, label: 'Course plaisir / reprise', color: '#64748b', tint: 'rgba(100,116,139,0.07)' },
 ];
 function ageGradeLevelOf(pct) { return AGE_GRADE_LEVELS.find(l => pct >= l.min) || AGE_GRADE_LEVELS[AGE_GRADE_LEVELS.length - 1]; }
 const ageGradeBandsPlugin = {
@@ -111,7 +111,9 @@ async function renderStatsAgeGrade() {
       plugins: { ...base.plugins, legend: { display: true, position: 'bottom' },
         tooltip: { callbacks: {
           title: items => { const p = items[0].raw; return (p.name || 'Course') + ' — ' + new Date(p.x).toLocaleDateString('fr-FR'); },
-          label: item => { const p = item.raw; return `${String(p.y).replace('.', ',')} % · ${p.dist.toFixed(1).replace('.', ',')} km en ${fmtRaceTime ? fmtRaceTime(p.sec) : p.sec + ' s'} (${p.age} ans)`; },
+          label: item => { const p = item.raw; const lv = ageGradeLevelOf(p.y);
+            return [`${String(p.y).replace('.', ',')} % · ${lv.label}`, `${p.dist.toFixed(1).replace('.', ',')} km en ${fmtRaceTime ? fmtRaceTime(p.sec) : p.sec + ' s'} (${p.age} ans)`]; },
+          labelColor: item => { const c = ageGradeLevelOf(item.raw.y).color; return { borderColor: c, backgroundColor: c, borderWidth: 2 }; },
         } } },
       scales: {
         x: { ...(base.scales && base.scales.x), type: 'linear', ticks: { ...((base.scales && base.scales.x && base.scales.x.ticks) || {}), callback: v => new Date(v).getFullYear(), maxTicksLimit: 8 } },
