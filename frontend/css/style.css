@@ -6201,3 +6201,8 @@ body { background: var(--bg) !important; }
 .rcal-place-chip{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font:600 13px var(--font-body);padding:6px 6px 6px 14px;border-radius:20px;}
 .rcal-place-chip button{border:none;background:rgba(255,255,255,.25);color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;line-height:1;font-size:14px;}
 .rcal-radius{width:auto !important;}
+.rcal-year{display:flex;align-items:center;gap:14px;padding:16px 18px 6px;font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--text-primary);font-variant-numeric:tabular-nums;}
+.rcal-year::after{content:"";flex:1;height:2px;background:var(--accent);opacity:.35;border-radius:2px;}
+.rcal-list > .rcal-year:first-child{padding-top:10px;}
+.rcal-month{display:flex;justify-content:space-between;align-items:baseline;padding:8px 18px;margin-top:4px;background:var(--bg-hover);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
+.rcal-month-n{font-weight:500;text-transform:none;letter-spacing:0;font-size:12px;}

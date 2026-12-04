@@ -1013,3 +1013,6 @@ html[data-ui="pro"] #page-tools .tl-age{border-radius:10px;}
 html[data-ui="pro"] #page-calendar .rcal-place-chip{background:var(--pro-ink);border-radius:8px;color:var(--bg-white);}
 html[data-ui="pro"] #page-calendar .rcal-filters{overflow:visible;}
 html[data-ui="pro"] #page-calendar .rcal-filters .rcal-row:first-child{border-radius:12px 12px 0 0;}
+html[data-ui="pro"] #page-calendar .rcal-year{padding:16px 22px 8px;font-size:20px;}
+html[data-ui="pro"] #page-calendar .rcal-year::after{background:var(--pro-ink);opacity:.2;height:1px;}
+html[data-ui="pro"] #page-calendar .rcal-month{padding:8px 22px;background:var(--pro-head);color:var(--text-primary);}

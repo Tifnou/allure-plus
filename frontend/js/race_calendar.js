@@ -106,7 +106,22 @@ function rcList(results) {
   const head = `<div class="rcal-head"><strong>${results.length}</strong> course${results.length > 1 ? 's' : ''} trouvée${results.length > 1 ? 's' : ''}
     ${rcHasFilters() ? '<button type="button" class="rcal-reset" data-act="reset">Réinitialiser les filtres</button>' : ''}</div>`;
   if (!results.length) return `${head}<div class="card rcal-empty"><p>Aucune course ne correspond à ces critères. Élargissez la période ou retirez un filtre.</p></div>`;
+  // Effectifs par mois sur TOUS les résultats (pas seulement les lignes affichées)
+  const perMonth = {};
+  results.forEach(r => { const k = r.start.slice(0, 7); perMonth[k] = (perMonth[k] || 0) + 1; });
+  let lastYear = '', lastMonth = '';
   const items = shown.map(r => {
+    const year = r.start.slice(0, 4), month = r.start.slice(0, 7);
+    let sep = '';
+    if (year !== lastYear) sep += `<div class="rcal-year" role="heading" aria-level="2">${year}</div>`;
+    if (month !== lastMonth) {
+      const label = new Date(+year, +r.start.slice(5, 7) - 1, 1).toLocaleDateString('fr-FR', { month: 'long' });
+      sep += `<div class="rcal-month" role="heading" aria-level="3"><span>${rcEsc(label)}</span><span class="rcal-month-n">${perMonth[month]} course${perMonth[month] > 1 ? 's' : ''}</span></div>`;
+    }
+    lastYear = year; lastMonth = month;
+    return sep + rcItem(r);
+  }).join('');
+  function rcItem(r) {
     const d = new Date(r.start + 'T00:00:00');
     const dist = RaceCalendarCalc.formatDistances(r.distances);
     const away = (_rcal.criteria.near && r.lat != null) ? Math.round(RaceCalendarCalc.distanceKm(_rcal.criteria.near.lat, _rcal.criteria.near.lon, r.lat, r.lon)) : null;
@@ -118,7 +133,7 @@ function rcList(results) {
       </span>
       <span class="rcal-tags">${r.activities.slice(0, 2).map(a => `<span class="rcal-tag">${rcEsc(a)}</span>`).join('')}${dist.length ? `<span class="rcal-dist">${rcEsc(dist.slice(0, 4).join(' · '))}${dist.length > 4 ? ' …' : ''}</span>` : ''}</span>
     </button>`;
-  }).join('');
+  }
   const more = results.length > shown.length ? `<button type="button" class="rcal-btn rcal-more" data-act="more">Afficher plus (${results.length - shown.length} restantes)</button>` : '';
   return `${head}<div class="card rcal-list">${items}</div>${more}`;
 }
