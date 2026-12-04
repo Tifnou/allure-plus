@@ -61,3 +61,15 @@ test('zone d\'allure d\'après les zones fournies', () => {
   assert.strictEqual(T.zoneForPace(3600 / (15 * 0.5), 15, zones).key, null);
   assert.strictEqual(T.zoneForPace(300, null, zones), null);
 });
+
+test('masque de saisie des durées', () => {
+  assert.strictEqual(T.maskTime('4', 2), '4');
+  assert.strictEqual(T.maskTime('427', 2), '4:27');
+  assert.strictEqual(T.maskTime('4:27', 2), '4:27');
+  assert.strictEqual(T.maskTime('4527', 3), '45:27');
+  assert.strictEqual(T.maskTime('14500', 3), '1:45:00');
+  assert.strictEqual(T.maskTime('1h45\'00', 3), '1:45:00');
+  assert.strictEqual(T.maskTime('1234567', 2), '45:67');
+  assert.strictEqual(T.maskTime('abc', 3), '');
+  assert.strictEqual(T.parseDuration(T.maskTime('14500', 3)), 6300);
+});

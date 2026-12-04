@@ -115,8 +115,15 @@ function toolsOnClick(e) {
   const copy = e.target.closest('[data-copy]'); if (copy) toolsCopySplits(copy);
 }
 
+// Champs saisis en chiffres seuls : les « : » sont placés automatiquement (allure = 2 groupes, temps = 3)
+const TOOLS_MASKED = { 'tl-pace': 2, 'tl-sp-pace': 2, 'tl-eq-time': 3, 'tl-sp-time': 3, 'tl-ag-time': 3 };
+
 function toolsOnInput(e) {
   const t = e.target;
+  if (TOOLS_MASKED[t.id] && e.type === 'input') {
+    const masked = ToolsCalc.maskTime(t.value, TOOLS_MASKED[t.id]);
+    if (masked !== t.value) t.value = masked;
+  }
   if (t.tagName === 'SELECT' && t.id && /-dist$/.test(t.id)) { const o = document.getElementById(t.id + '-other'); if (o) o.style.display = t.value === 'other' ? '' : 'none'; }
   // allure ↔ vitesse (l'autre champ suit seulement quand on tape dans l'un des deux)
   if (t.id === 'tl-pace') { const s = ToolsCalc.parseDuration(t.value); document.getElementById('tl-speed').value = s ? ToolsCalc.speedFromPace(s).toFixed(2).replace('.', ',') : ''; }

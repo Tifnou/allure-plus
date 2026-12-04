@@ -30,6 +30,18 @@
     return sec > 0 ? sec : null;
   }
 
+  // Masque de saisie : ne garde que les chiffres et place les « : » en partant de la droite (secondes, minutes, heures).
+  // « 427 » → « 4:27 » ; « 14500 » → « 1:45:00 ». maxGroups : 2 pour une allure (mm:ss), 3 pour un temps (h:mm:ss).
+  function maskTime(value, maxGroups) {
+    const max = (maxGroups || 3) * 2;
+    let d = String(value == null ? '' : value).replace(/\D/g, '').slice(-max).replace(/^0+(?=\d{3,})/, '');
+    if (!d) return '';
+    const groups = [];
+    while (d.length > 2) { groups.unshift(d.slice(-2)); d = d.slice(0, -2); }
+    groups.unshift(d);
+    return groups.join(':');
+  }
+
   const pad = n => String(n).padStart(2, '0');
   // 3725 → « 1:02:05 » ; 267 → « 4:27 »
   function fmtTime(sec) {
@@ -91,7 +103,7 @@
     return { pct, key: null, label: pct < list[0].pctLow ? 'Plus lent que l’endurance fondamentale' : '', color: '#94a3b8', between: false };
   }
 
-  const api = { STANDARD_DISTANCES, RIEGEL_EXPONENT, parseDuration, fmtTime, fmtPace, speedFromPace, paceFromSpeed, timesAtPace, equivalences, splitsPlan, zoneForPace };
+  const api = { maskTime, STANDARD_DISTANCES, RIEGEL_EXPONENT, parseDuration, fmtTime, fmtPace, speedFromPace, paceFromSpeed, timesAtPace, equivalences, splitsPlan, zoneForPace };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ToolsCalc = api;
 })(typeof window !== 'undefined' ? window : globalThis);
