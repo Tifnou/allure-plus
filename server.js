@@ -2893,7 +2893,47 @@ async function backfillGearKm(gear, firstUseDate, session) {
   if (changed) writeScoped(ACTIVITY_GEAR_FILE, session.email, activityGear);
 }
 
-app.get('/api/gear', requireSession, (req, res) => {
+// Paire PAR DEFAUT : jusqu'ici elle n'etait assignee a une activite que
+// lorsque l'utilisateur ouvrait le detail de celle-ci (gear.js) — les sorties
+// jamais ouvertes (et toutes les nouvelles) ne comptaient donc aucun km.
+// Rattrapage automatique : chaque paire par defaut (route/trail) est assignee
+// aux activites du meme type, encore sans paire, depuis sa date de premiere
+// utilisation (ou, a defaut, sa date de creation). Jamais d'ecrasement d'une
+// assignation existante. Limite a une fois / 10 min / compte (appel Garmin).
+const _gearAutoAssignAt = new Map();
+async function autoAssignDefaultGear(session) {
+  const last = _gearAutoAssignAt.get(session.email) || 0;
+  if (Date.now() - last < 10 * 60 * 1000) return;
+  const gear = readScoped(GEAR_FILE, session.email, []);
+  const defaults = gear.filter(g => g.isDefault);
+  if (!defaults.length) return;
+  _gearAutoAssignAt.set(session.email, Date.now());
+  try {
+    const mapped = getRecentActivities(await session.fns.getActivities(300), 300);
+    const activityGear = readScoped(ACTIVITY_GEAR_FILE, session.email, {});
+    let changed = false;
+    for (const g of defaults) {
+      const since = new Date(g.firstUseDate || g.createdAt).getTime();
+      if (!Number.isFinite(since)) continue;
+      // createdAt est un instant : on remonte au debut de la journee
+      const sinceDay = g.firstUseDate ? since : new Date(new Date(since).setHours(0, 0, 0, 0)).getTime();
+      for (const a of mapped) {
+        if (!a.id || !a.distanceKm || activityGear[a.id]) continue;
+        if (activityGearType(a.activityType) !== g.type) continue;
+        if (new Date(a.date).getTime() < sinceDay) continue;
+        activityGear[a.id] = { gearId: g.id, distanceKm: a.distanceKm, date: a.date };
+        changed = true;
+        scheduleSync('activity_gear', a.id, session.email);
+      }
+    }
+    if (changed) writeScoped(ACTIVITY_GEAR_FILE, session.email, activityGear);
+  } catch (e) {
+    _gearAutoAssignAt.delete(session.email); // reessayer au prochain appel
+  }
+}
+
+app.get('/api/gear', requireSession, async (req, res) => {
+  await autoAssignDefaultGear(req.session);
   const gear = readScoped(GEAR_FILE, req.session.email, []);
   const activityGear = readScoped(ACTIVITY_GEAR_FILE, req.session.email, {});
   const withKm = gear.map(g => ({ ...g, currentKm: Math.round(computeGearKm(g.id, activityGear) * 10) / 10 }));
@@ -2926,6 +2966,7 @@ app.post('/api/gear', requireSession, async (req, res) => {
     scheduleSync('gear', item.id, req.session.email);
     demoted.forEach(id => scheduleSync('gear', id, req.session.email));
     if (item.firstUseDate) await backfillGearKm(item, item.firstUseDate, req.session);
+    _gearAutoAssignAt.delete(req.session.email);
     res.json({ success: true, gear: item });
   } catch (err) { handleError(res, err); }
 });
@@ -2959,6 +3000,7 @@ app.put('/api/gear/:id', requireSession, async (req, res) => {
     if (gear[idx].firstUseDate && gear[idx].firstUseDate !== previousFirstUseDate) {
       await backfillGearKm(gear[idx], gear[idx].firstUseDate, req.session);
     }
+    _gearAutoAssignAt.delete(req.session.email);
     res.json({ success: true, gear: gear[idx] });
   } catch (err) { handleError(res, err); }
 });
