@@ -362,6 +362,8 @@ function approxHRBandForPaceZone(zoneKey, hrZones) {
 // ═══════════════════════════════════════════════════════
 // SCORING — fonctions de conversion ecart -> score 0-100
 // ═══════════════════════════════════════════════════════
+// Depassement de la borne haute de FC visee : tolere puis penalise progressivement.
+const HR_OVER_TOL_BPM = 2, HR_OVER_ZERO_BPM = 10;
 function scoreFromDeltaPct(deltaPct, tolerance, hardLimit) {
   if (deltaPct == null) return null;
   const abs = Math.abs(deltaPct);
@@ -1097,20 +1099,31 @@ async function buildSessionAnalysis(session, week, activity) {
     // bonne forme, jamais un defaut a sanctionner comme une FC trop haute
     // (coherent avec hrVerdict 'basse', deja traite en positif ailleurs).
     let pctTimeNotOverBand = null;
+    // hrScore : score PROGRESSIF (0-100) du depassement de la borne haute,
+    // pondere par la duree de chaque tour — 100 jusqu'a HR_OVER_TOL_BPM au-dessus
+    // de la borne, 0 a HR_OVER_ZERO_BPM. Remplace le tout-ou-rien par tour
+    // (4 bpm de trop sur tous les tours donnait 0 %, retour utilisateur 05/12).
+    let hrScore = null, overBandBpm = null;
     if (approxBand && zoneRelevantLaps.length) {
-      let inTime = 0, notOverTime = 0, totalTime = 0;
+      let inTime = 0, notOverTime = 0, totalTime = 0, scoreTime = 0, overTime = 0;
       zoneRelevantLaps.forEach(l => {
         const dur = l.elapsedDuration || l.movingDuration || l.duration || 0;
         totalTime += dur;
         if (l.averageHR && l.averageHR >= approxBand.low && l.averageHR <= approxBand.high) inTime += dur;
         if (l.averageHR && l.averageHR <= approxBand.high) notOverTime += dur;
+        if (l.averageHR) {
+          const over = Math.max(0, l.averageHR - approxBand.high);
+          scoreTime += dur * Math.max(0, Math.min(1, 1 - (over - HR_OVER_TOL_BPM) / (HR_OVER_ZERO_BPM - HR_OVER_TOL_BPM)));
+          overTime += dur * over;
+        }
       });
+      if (totalTime > 0) { hrScore = Math.round((scoreTime / totalTime) * 100); overBandBpm = Math.round((overTime / totalTime) * 10) / 10; }
       pctTimeInTargetZone = totalTime > 0 ? Math.round((inTime / totalTime) * 100) : null;
       pctTimeNotOverBand = totalTime > 0 ? Math.round((notOverTime / totalTime) * 100) : null;
     }
     hr = {
       avgHR: Math.round((stepsMode && stepWorkHR) ? stepWorkHR : activity.avgHR), maxHR: activity.maxHR ? Math.round(activity.maxHR) : null,
-      approxTargetBand: approxBand, pctTimeInTargetZone, pctTimeNotOverBand,
+      approxTargetBand: approxBand, pctTimeInTargetZone, pctTimeNotOverBand, hrScore, overBandBpm,
       trendAcrossReps: (useRepsPath && mainGroup) ? plannedWorkSteps.filter(st => st.lapIdx != null).map(st => laps[st.lapIdx]).map(l => l.averageHR ? Math.round(l.averageHR) : null) : [],
       hrRecoveryBetweenReps: recoveryLaps.map(l => l.averageHR ? Math.round(l.averageHR) : null),
     };
@@ -1268,7 +1281,7 @@ async function buildSessionAnalysis(session, week, activity) {
     duration: scoreFromDeltaPct(durDeltaPct, 10, 50),
     distance: scoreFromDeltaPct(distDeltaPct, 10, 50),
     pace: (paceLenient && rawPaceScore != null) ? Math.max(rawPaceScore, 75) : rawPaceScore,
-    hr: hr && hr.pctTimeNotOverBand != null ? hr.pctTimeNotOverBand : null,
+    hr: hr && hr.hrScore != null ? hr.hrScore : (hr && hr.pctTimeNotOverBand != null ? hr.pctTimeNotOverBand : null),
     drift: cardiacDrift ? scoreFromBand(cardiacDrift.driftPct, 4, 18) : null,
     regularity: scoreFromBand(regularity.maxEcartSecKm, 8, 40),
     structure: scoreFromStructureReps(plannedMainReps, structure.actualMainReps),
@@ -2697,7 +2710,7 @@ const SCORE_COMPONENT_LABELS = {
   duration:   'Durée',
   distance:   'Distance',
   pace:       'Allure',
-  hr:         'Fréquence cardiaque (% du temps sans dépassement de la zone cible)',
+  hr:         'Fréquence cardiaque (écart à la zone cible)',
   drift:      'Dérive cardiaque',
   regularity: 'Régularité entre répétitions',
   structure:  'Répétitions réalisées',
@@ -2759,6 +2772,9 @@ function componentNarrative(key, record) {
       // score en tient rigueur, ce qui contredirait le pourcentage affiche.
       if (band && hr.avgHR < band.low) {
         return `FC moyenne de ${hr.avgHR} bpm, en dessous de la zone visée${bandTxt} — effort bien maîtrisé, ne pénalise pas le score.`;
+      }
+      if (hr.overBandBpm > 0 && hr.hrScore != null) {
+        return `FC moyenne ${hr.avgHR} bpm${bandTxt} : en moyenne ${hr.overBandBpm} bpm au-dessus de la borne haute (sans pénalité jusqu'à ${HR_OVER_TOL_BPM} bpm, score nul à +${HR_OVER_ZERO_BPM} bpm).`;
       }
       return hr.pctTimeInTargetZone != null
         ? `${hr.pctTimeInTargetZone}% du temps dans la zone de FC visée${bandTxt} — FC moyenne ${hr.avgHR} bpm.`
