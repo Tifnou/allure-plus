@@ -39,3 +39,15 @@ test('3 conseils au maximum, masqués retirés, rien à signaler', () => {
   assert.deepStrictEqual(W.buildAdvice({ ...input, hidden: ['race', 'load'] }).map(a => a.id), ['nutrition', 'gear', 'regularity']);
   assert.deepStrictEqual(W.buildAdvice({ now: NOW }), []);
 });
+
+test('sommeil : bilan bon / insuffisant, hors limite des 3, masquable', () => {
+  const nights = (h, score) => Array.from({ length: 6 }, (_, i) => ({ date: ago(i), sec: h * 3600, score }));
+  assert.strictEqual(W.sleepRule(nights(7.8, 82), NOW).level, 'good');
+  assert.strictEqual(W.sleepRule(nights(6.5, 72), NOW).level, 'short');
+  assert.strictEqual(W.sleepRule(nights(7.5, 72), NOW).level, 'fair');
+  assert.strictEqual(W.sleepRule(nights(5.5, 55), NOW).level, 'bad');
+  assert.strictEqual(W.sleepRule(nights(7.8, 82).slice(0, 3), NOW), null);
+  assert.deepStrictEqual(W.buildAdvice({ now: NOW, nights: nights(7.8, 82) }).map(a => a.id), ['sleep']);
+  assert.deepStrictEqual(W.buildAdvice({ now: NOW, nights: nights(5, 50), raceDate: ago(-5), raceDurationSec: 6000 }).map(a => a.id), ['race', 'sleep', 'nutrition']);
+  assert.deepStrictEqual(W.buildAdvice({ now: NOW, nights: nights(5, 50), hidden: ['sleep'] }), []);
+});

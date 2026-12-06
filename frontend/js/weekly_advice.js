@@ -61,7 +61,7 @@ async function renderWeeklyAdvice() {
   const token = ++_adviceToken;
   const get = url => fetch(`${API}${url}`).then(r => r.ok ? r.json() : null).catch(() => null);
   const [gear, hr, sleep] = await Promise.all([
-    get('/api/gear'), get('/api/heartrate?days=35'), get('/api/sleep?days=1'),
+    get('/api/gear'), get('/api/heartrate?days=35'), get('/api/sleep?days=35'),
     typeof preloadPlanState === 'function' ? preloadPlanState().catch(() => {}) : null,
   ]);
   if (token !== _adviceToken) return;
@@ -71,6 +71,7 @@ async function renderWeeklyAdvice() {
     gear: Array.isArray(gear) ? gear : [],
     restingHr: ((hr && hr.data) || []).map(d => ({ date: d.data?.calendarDate || d.date, bpm: d.data?.restingHeartRate })),
     sleepScore: nights.length ? nights[nights.length - 1].sleepScore : null,
+    nights: nights.map(n => ({ date: n.calendarDate || n.date, sec: n.sleepTimeSeconds, score: n.sleepScore })),
     planSessions: advicePlanSessions(),
     ...adviceRaceInfo(),
   };
@@ -87,6 +88,7 @@ function drawWeeklyAdvice(box, input) {
           <span class="wa-tag">${a.tag}</span>
           <div>
             <p class="wa-title">${esc(a.title)}</p>
+            ${a.summary ? `<p class="wa-todo"><b>${esc(a.summary)}.</b></p>` : ''}
             <p class="wa-todo">${esc(a.todo)}</p>
             <details class="wa-why"><summary>Pourquoi ce conseil ?</summary>
               <div class="wa-facts">${a.facts.map(f => `<span>${esc(f[0])}<b>${esc(f[1])}</b></span>`).join('')}</div>${esc(a.rule)}</details>

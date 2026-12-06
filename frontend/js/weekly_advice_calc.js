@@ -15,6 +15,9 @@
     nutritionMinSec: 75 * 60,
     regularityRatio: 0.85,
     regularityMinSessions: 3,
+    sleepMinNights: 4,          // sur les 7 dernières
+    sleepBadSec: 6 * 3600, sleepShortSec: 7 * 3600,
+    sleepBadScore: 60, sleepFairScore: 70, sleepGoodScore: 75,
   };
 
   const time = d => new Date(String(d).replace(' ', 'T')).getTime();
@@ -69,7 +72,46 @@
     return done / total >= CFG.regularityRatio ? { done, total } : null;
   }
 
-  /** Renvoie les conseils déclenchés, par priorité, sans les masqués, au plus CFG.max. */
+  const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const hm = sec => { const m = Math.round(sec / 60); return Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); };
+
+  // nights : [{ date: 'AAAA-MM-JJ', sec, score }] — bilan des 7 dernières nuits, comparées aux précédentes
+  function sleepRule(nights, now) {
+    const all = (nights || []).filter(n => n.sec > 0 && n.date);
+    const limit = dayStart(now) - 6 * DAY;
+    const recent = all.filter(n => time(n.date + ' 00:00') >= limit);
+    if (recent.length < CFG.sleepMinNights) return null;
+    const older = all.filter(n => time(n.date + ' 00:00') < limit);
+    const sec = mean(recent.map(n => n.sec));
+    const scores = recent.map(n => n.score).filter(s => s > 0);
+    const score = scores.length ? Math.round(mean(scores)) : null;
+    const level = (sec < CFG.sleepBadSec || (score != null && score < CFG.sleepBadScore)) ? 'bad'
+      : (sec < CFG.sleepShortSec || (score != null && score < CFG.sleepFairScore)) ? 'short'
+      : (score == null || score >= CFG.sleepGoodScore) ? 'good' : 'fair';
+    return { level, sec, score, nights: recent.length,
+      shortNights: recent.filter(n => n.sec < CFG.sleepBadSec).length,
+      deltaMin: older.length >= 10 ? Math.round((sec - mean(older.map(n => n.sec))) / 60) : null };
+  }
+
+  const SLEEP_TEXT = {
+    bad:   { kind: 'warn', title: 'Sommeil insuffisant ces derniers jours', todo: 'Avancez le coucher de 30 minutes plusieurs soirs de suite et n’ajoutez pas d’intensité tant que cela dure.' },
+    short: { kind: 'info', title: 'Sommeil un peu juste', todo: 'Visez au moins 7 h : un coucher un peu plus tôt et un réveil à heure régulière suffisent souvent.' },
+    fair:  { kind: 'info', title: 'Sommeil correct, qualité moyenne', todo: 'La durée y est. Essayez une chambre plus fraîche et moins d’écrans avant de dormir.' },
+    good:  { kind: 'ok',   title: 'Bon sommeil cette semaine', todo: 'Gardez ce rythme : c’est votre meilleure récupération.' },
+  };
+
+  function sleepAdvice(s) {
+    const t = SLEEP_TEXT[s.level];
+    const facts = [['Durée moyenne', hm(s.sec)]];
+    if (s.score != null) facts.push(['Score Garmin moyen', s.score + ' / 100']);
+    facts.push(['Nuits de moins de 6 h', s.shortNights + ' sur ' + s.nights]);
+    if (s.deltaMin != null) facts.push(['Face à vos semaines précédentes', (s.deltaMin > 0 ? '+' : s.deltaMin < 0 ? '−' : '') + Math.abs(s.deltaMin) + ' min']);
+    return { id: 'sleep', kind: t.kind, tag: 'Sommeil', title: t.title, todo: t.todo, facts,
+      summary: hm(s.sec) + ' par nuit en moyenne' + (s.score != null ? ', score ' + s.score + ' / 100' : ''),
+      rule: `Moyenne de vos ${s.nights} dernières nuits mesurées par la montre (repère : 7 h au moins).`, page: 'health', go: 'Voir mon sommeil' };
+  }
+
+  /** Renvoie les conseils déclenchés, par priorité, sans les masqués, au plus CFG.max, plus le bilan sommeil (toujours présent s'il y a assez de nuits). */
   function buildAdvice(input) {
     const now = input.now || Date.now();
     const out = [];
@@ -112,10 +154,17 @@
       rule: `Au moins ${Math.round(CFG.regularityRatio * 100)} % des séances prévues réalisées.`, page: 'training', go: 'Voir le plan' });
 
     const hidden = new Set(input.hidden || []);
-    return out.filter(a => !hidden.has(a.id)).slice(0, CFG.max);
+    const list = out.filter(a => !hidden.has(a.id)).slice(0, CFG.max);
+    const sleep = sleepRule(input.nights, now);
+    if (sleep && !hidden.has('sleep')) {
+      // mauvais sommeil : juste après la course ; sinon en fin de liste
+      const at = sleep.level === 'bad' ? (list[0] && list[0].id === 'race' ? 1 : 0) : list.length;
+      list.splice(at, 0, sleepAdvice(sleep));
+    }
+    return list;
   }
 
-  const api = { CFG, buildAdvice, loadRule, restingHrRule, gearRule, daysToRace, regularityRule };
+  const api = { CFG, buildAdvice, loadRule, restingHrRule, gearRule, daysToRace, regularityRule, sleepRule };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.WeeklyAdvice = api;
 })(typeof window !== 'undefined' ? window : globalThis);
