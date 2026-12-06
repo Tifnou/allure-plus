@@ -802,6 +802,8 @@ async function loadDashboard() {
     renderHeatmap(stats.heatmap || {});
     renderSportsChart(stats.sportBreakdown || {});
     renderVO2MaxChart(stats.vo2maxSeries || []);
+    // Non bloquant : conseils de la semaine (weekly_advice.js)
+    if (typeof renderWeeklyAdvice === 'function') renderWeeklyAdvice();
 
     // Date du jour dans tous les headers
     const now = new Date();
@@ -3810,7 +3812,6 @@ function renderProfile() {
   }
 
   // Conseils personnalis\u00e9s
-  renderProfileAdvice();
 
   // Applications connect\u00e9es
   renderProfileApps();
@@ -3866,149 +3867,6 @@ function initProfileForm() {
       setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1500);
     });
   }
-}
-
-// ─── Conseils personnalisés ────────────────────
-function renderProfileAdvice() {
-  const section = el('profile-advice-section');
-  if (!section) return;
-  const p = loadProfileData();
-  const { sex = 'M', age, height, weight, hrmax } = p;
-  const vo2 = _latestVO2Max;
-  const hrRest = _avgRestingHR ? Math.round(_avgRestingHR) : null;
-  const hrMax  = hrmax || (age ? Math.round(208 - 0.7 * age) : null);
-
-  // ─ Calcul BMR (Mifflin-St Jeor) ─
-  let bmr = null, tdee = null, hydro = null, hydroRest = null, hydroActive = null;
-  if (weight && height && age) {
-    bmr  = sex === 'F'
-      ? 10 * weight + 6.25 * height - 5 * age - 161
-      : 10 * weight + 6.25 * height - 5 * age + 5;
-    tdee = Math.round(bmr * 1.6);  // facteur actif (sport 4-5x/sem)
-  }
-  // Hydratation : besoin repos vs entraînement (poids seul suffit)
-  if (weight) {
-    hydroRest   = Math.round(weight * 33 / 100) * 100;
-    hydroActive = hydroRest + 600;
-    hydro = hydroActive;
-  }
-
-  // ─ Macros recommandés pour endurance ─
-  const protMin = weight ? Math.round(weight * 1.6) : null;
-  const protMax = weight ? Math.round(weight * 2.0) : null;
-
-  // ─ Sommeil : 7-9h selon OMS/sportif ─
-  const sleepH = age && age > 45 ? '7–8h30' : '7–9h';
-
-  // ─ Volume hebdo VMA ─
-  let weeklyKm = null;
-  if (vo2) {
-    if      (vo2 < 42) weeklyKm = '20–35';
-    else if (vo2 < 50) weeklyKm = '35–55';
-    else if (vo2 < 58) weeklyKm = '55–75';
-    else               weeklyKm = '75–100+';
-  }
-
-  // ─ Temps de récupération entre séances intenses ─
-  const recovDays = age && age > 45 ? '48–72h' : '36–48h';
-
-  function tip(icon, text) {
-    return `<div class="advice-tip"><span class="advice-tip-icon">${icon}</span><span>${text}</span></div>`;
-  }
-  function card(cls, icon, title, tips, highlight) {
-    return `
-      <div class="advice-card advice-card--${cls}">
-        <div class="advice-card-header">
-          <span class="advice-card-icon">${icon}</span>
-          <span class="advice-card-title">${title}</span>
-        </div>
-        <div class="advice-card-body">
-          ${tips.join('')}
-          ${highlight ? `<div class="advice-highlight">${highlight}</div>` : ''}
-        </div>
-      </div>`;
-  }
-
-  // ── 1. NUTRITION ──────────────────────────────
-  const nutritionCard = card('nutrition', '️', 'Nutrition',
-    [
-      tip('', `<strong>Protéines&nbsp;:</strong> ${protMin && protMax ? `${protMin}–${protMax} g/jour` : '1.6–2.0 g/kg'} — priorité aux sources complètes (œufs, poulet, poisson, légumineuses)`),
-      tip('', '<strong>Glucides complexes</strong> en pré-sortie&nbsp;: avoine, riz complet, patate douce — 2–3h avant l\'effort'),
-      tip('', '<strong>Anti-inflammatoires</strong> quotidiens&nbsp;: fruits rouges, curcuma, oméga-3 (sardines, maquereau, noix)'),
-      tip('⏰', '<strong>Fenêtre anabolique</strong>&nbsp;: protéines + glucides dans les 30–45 min post-effort pour optimiser la récupération'),
-      tip('', 'Limiter sucres rapides, alcool et ultra-transformés — ils augmentent l\'inflammation et ralentissent la récupération'),
-    ],
-    tdee ? ` Votre besoin calorique estimé&nbsp;: <strong>${tdee} kcal/jour</strong> (sportif actif — base ${Math.round(bmr)} kcal)` : null
-  );
-
-  // ── 2. HYDRATATION ────────────────────────────
-    const hydroCard = card('hydration', '', 'Hydratation',
-    [
-      tip('', hydroRest
-        ? 'Jour de repos&nbsp;: <strong>' + (hydroRest/1000).toFixed(1) + ' L</strong>&nbsp;&middot;&nbsp;Jour d\'entraînement&nbsp;: <strong>' + (hydroActive/1000).toFixed(1) + ' L</strong>'
-        : 'Renseignez votre <strong>poids</strong> dans le profil pour une estimation personnalisée'),
-      tip('', '<strong>Pendant l\'effort&nbsp;:</strong> 500–750&nbsp;mL/heure — commencer à boire dès les premières minutes, ne pas attendre la soif'),
-      tip('⚡', '<strong>Électrolytes</strong> si sortie > 1h&nbsp;: sodium, magnésium, potassium (boisson isotonique maison ou sel&nbsp;+&nbsp;citron)'),
-      tip('☕', '<strong>Caféine avec modération</strong>&nbsp;: 1–2 cafés/jour max — effet diurétique, compensez +200&nbsp;mL/café'),
-      tip('️', 'En chaleur&nbsp;: augmenter de 500&nbsp;mL à 1&nbsp;L — surveiller couleur des urines (jaune paille&nbsp;= hydraté)'),
-    ],
-    hydroActive ? ' Après une sortie, boire <strong>500&nbsp;mL dans les 30&nbsp;min</strong> qui suivent — besoin journalier&nbsp;: <strong>~' + (hydroActive/1000).toFixed(1) + '&nbsp;L</strong>' : null
-  );
-
-  // ── 3. SOMMEIL
-  const sleepCard = card('sleep', '', 'Sommeil',
-    [
-      tip('\u23F1\uFE0F', `<strong>Durée recommandée&nbsp;:</strong> <strong>${sleepH}</strong>${age && age > 45 ? ' — après 45 ans, la qualité prime sur la quantité' : ''}`),
-      tip('', '<strong>Écrans off 1h avant</strong> le coucher — la lumière bleue bloque la mélatonine et retarde l\'endormissement de 45–90 min'),
-      tip('', '<strong>Chambre fraîche (17–19°C)</strong>&nbsp;: le corps doit baisser sa température centrale pour entrer dans le sommeil profond'),
-      tip('\u26A1', '<strong>Éviter l\'effort intense</strong> après 19h — le cortisol et l\'adrénaline restent élevés 2–3h post-séance'),
-      tip('', '<strong>Heure de réveil fixe</strong> 7j/7 — la régularité du cycle circadien améliore la qualité du sommeil profond (récupération musculaire)'),
-    ],
-    ` Le sommeil profond est où 80% de la <strong>production de GH</strong> (hormone de croissance = réparation musculaire) se produit`
-  );
-
-  // ── 4. RÉCUPÉRATION & STRESS
-  const recovCard = card('recovery', '', 'Récupération & Stress',
-    [
-      tip('\u2764\uFE0F', `<strong>Cohérence cardiaque</strong> 3×5 min/jour (méthode 365)&nbsp;: 6 respirations/min pendant 5 min — réduit le cortisol de ~20%`),
-      tip('', '<strong>Douche froide/contraste</strong> post-effort (chaud 3 min → froid 30 sec, ×3) — réduit l\'inflammation et les courbatures'),
-      tip('', '<strong>Étirements passifs</strong> 15 min après chaque séance — prioriser ischio-jambiers, mollets, psoas (les zones les plus sollicitées en course)'),
-      tip('', `<strong>Repos actif</strong> entre séances intenses&nbsp;: marche, vélo léger, natation à très faible intensité — ${recovDays} minimum`),
-      tip('', '<strong>Magnésium bisglycinate</strong> le soir&nbsp;: 300–400 mg — réduit les crampes, améliore la qualité du sommeil, souvent déficitaire chez les sportifs'),
-    ],
-    ` Avec FC repos à <strong>${hrRest || '?'} bpm</strong>, surveillez toute élévation > 5 bpm le matin — signe de fatigue ou début de maladie`
-  );
-
-  // ── 5. ENTRAÎNEMENT OPTIMAL
-  const trainingCard = card('training', '', 'Entraînement optimal',
-    [
-      tip('', '<strong>Règle 80/20</strong>&nbsp;: 80% de vos séances en Zone 2 (endurance fondamentale), 20% en haute intensité — les coureurs élites appliquent cette répartition'),
-      tip('', `<strong>Volume hebdo</strong> recommandé selon votre VO₂max&nbsp;: ${weeklyKm ? '<strong>' + weeklyKm + ' km</strong>' : 'à définir selon forme actuelle'}`),
-      tip('\u2B06\uFE0F', '<strong>Progression&nbsp;:</strong> ne pas augmenter le volume total de plus de <strong>10% par semaine</strong> — règle de base pour éviter les blessures'),
-      tip('', '<strong>Musculation 2x/sem</strong>&nbsp;: gainage, squats, fentes — renforce les tendons et prévient les blessures du coureur (genou du coureur, tendinite)'),
-      tip('', '<strong>Semaine de décharge</strong> toutes les 4 semaines&nbsp;: -30% de volume — permet la supercompensation et les gains réels'),
-    ],
-    vo2 ? ` Avec VO₂max <strong>${vo2.toFixed(1)}</strong>, votre potentiel de progression est <strong>${vo2 < 50 ? 'significatif' : vo2 < 58 ? 'bon' : 'excellent'}</strong> — la constance prime sur l'intensité` : null
-  );
-
-  // ── 6. SANTÉ CARDIOVASCULAIRE ─────────────────
-  const cardioCard = card('cardio', '❤️', 'Santé cardiovasculaire',
-    [
-      tip('', `<strong>FC repos cible</strong>&nbsp;: ${hrRest ? `vous êtes à <strong>${hrRest} bpm</strong> — objectif progressif <strong>&lt;50 bpm</strong> pour un sportif entraîné` : 'viser < 55 bpm par l\'entraînement régulier en Z2'}`),
-      tip('️', '<strong>Séances Z2 longues</strong> (1h30+) développent le réseau capillaire cardiaque et améliorent la VO₂max sur 3–6 mois'),
-      tip('', '<strong>Bilan lipidique</strong> annuel&nbsp;: cholestérol, triglycérides, CRP — les sportifs ont souvent un profil favorable mais la surveillance reste importante'),
-      tip('', '<strong>Variabilité FC (HRV)</strong>&nbsp;: indicateur de récupération — disponible sur Garmin. HRV élevée = bonne forme. HRV basse = récupérer'),
-      tip('', '<strong>Sodium</strong>&nbsp;: important pour les coureurs longue distance mais surveiller la pression artérielle si antécédents familiaux'),
-    ],
-    vo2 && age ? ` Pour votre âge (${age} ans), un VO₂max de <strong>${vo2.toFixed(1)}</strong> vous classe <strong>${vo2 > 48 ? 'au-dessus' : 'dans'} la moyenne</strong> des sportifs de votre tranche` : null
-  );
-
-  section.innerHTML = `
-    <div class="advice-section-title"> Conseils personnalisés${(!weight || !age) ? ' <span style="font-size:12px;font-weight:400;color:var(--text-muted)">(complétez votre profil pour personnaliser)</span>' : ''}</div>
-    <div class="advice-grid">
-      ${nutritionCard}${hydroCard}${sleepCard}${recovCard}${trainingCard}${cardioCard}
-    </div>
-  `;
 }
 
 // ─── Applications connectée

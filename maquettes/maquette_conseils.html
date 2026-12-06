@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — À retenir cette semaine</title>
+<style>
+  :root{--bg:#f3f5f9;--card:#fff;--soft:#f6f8fb;--text:#17202e;--muted:#5d6879;--line:#e2e7ef;--accent:#2563eb;
+        --warn:#b45309;--warn-bg:#fef3e2;--info:#1d4ed8;--info-bg:#e8effd;--ok:#15803d;--ok-bg:#e7f6ec}
+  @media (prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2230;--soft:#202a3a;--text:#e8edf6;--muted:#9aa6b8;--line:#2c374a;--accent:#6c98ff;
+        --warn:#fbbf6a;--warn-bg:#3a2c17;--info:#9dbcff;--info-bg:#1e2b4a;--ok:#6fd694;--ok-bg:#173423}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;padding:24px 20px 48px}
+  main{max-width:1080px;margin:0 auto}
+  .demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;margin-bottom:24px;color:var(--muted);font-size:12px}
+  button{font:inherit;cursor:pointer}
+  button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .demo button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .demo button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  h1{font-size:19px;margin:0}
+  .sub{color:var(--muted);font-size:12px}
+  .list{list-style:none;margin:8px 0 0;padding:0}
+  .item{display:grid;grid-template-columns:104px 1fr auto;gap:16px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+  .item:first-child{border-top:0}
+  .tag{justify-self:start;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+  .warn .tag{background:var(--warn-bg);color:var(--warn)}
+  .info .tag{background:var(--info-bg);color:var(--info)}
+  .ok .tag{background:var(--ok-bg);color:var(--ok)}
+  .title{font-weight:600;font-size:15px;margin:0 0 2px}
+  .todo{margin:0;max-width:68ch}
+  details.why{margin-top:6px;color:var(--muted);font-size:12px}
+  details.why summary{cursor:pointer;width:max-content}
+  .facts{display:flex;gap:24px;flex-wrap:wrap;margin:8px 0 2px}
+  .facts b{display:block;color:var(--text);font-size:15px;font-variant-numeric:tabular-nums}
+  .actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .go{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;white-space:nowrap}
+  .hide{background:none;border:0;color:var(--muted);font-size:12px;padding:2px}
+  .empty{display:flex;gap:12px;align-items:center;padding:16px 0 2px}
+  .bases{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .bases>summary{cursor:pointer;padding:14px 22px;font-weight:600}
+  .bases>summary span{font-weight:400;color:var(--muted);font-size:12px;margin-left:8px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 28px;padding:0 22px 18px}
+  .cols h3{font-size:15px;margin:8px 0 4px}
+  .cols ul{margin:0;padding-left:18px;color:var(--muted)}
+  .note{color:var(--muted);font-size:12px;margin-top:14px}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:8px;font-size:12px}
+  @media (max-width:680px){.item{grid-template-columns:1fr}.actions{flex-direction:row;align-items:center;justify-content:space-between}}
+</style>
+</head>
+<body>
+<main>
+  <div class="demo" id="demo">Maquette, données inventées. Situation :
+    <button data-s="load">Semaine chargée</button>
+    <button data-s="race">Course proche</button>
+    <button data-s="calm">Rien à signaler</button>
+  </div>
+
+  <section class="block">
+    <div class="head">
+      <h1>À retenir cette semaine</h1>
+      <span class="sub">Synthèse · d'après vos 4 dernières semaines · 3 points au maximum</span>
+    </div>
+    <div id="content" aria-live="polite"></div>
+  </section>
+
+  <details class="bases">
+    <summary>Les bases <span>repères généraux, repliés par défaut</span></summary>
+    <div class="cols">
+      <div><h3>Entraînement</h3><ul><li>Environ 80 % du temps en endurance facile</li><li>Une semaine allégée toutes les 3 à 4 semaines</li><li>Renforcement 2 fois par semaine</li></ul></div>
+      <div><h3>Alimentation et eau</h3><ul><li>Protéines : 117 à 146 g par jour (selon votre poids)</li><li>Glucides avant les séances longues ou intenses</li><li>Boire à sa soif, davantage par forte chaleur</li></ul></div>
+      <div><h3>Récupération</h3><ul><li>7 à 9 h de sommeil, à heures régulières</li><li>Au moins un jour sans course par semaine</li><li>Douleur qui persiste : consulter</li></ul></div>
+    </div>
+  </details>
+
+  <p class="note">Repères d'entraînement, pas un avis médical.</p>
+</main>
+<div id="toast" hidden></div>
+
+<script>
+const S = {
+  load: [
+    { k:'warn', tag:'Charge', title:'Votre volume a nettement augmenté', todo:'Gardez les prochaines sorties faciles et évitez d’ajouter une séance cette semaine.', facts:[['Cette semaine','46 km'],['Moyenne 4 semaines','32 km'],['Écart','+44 %']], rule:'Affiché quand la semaine dépasse la moyenne de plus de 30 %.', go:'Voir mes statistiques' },
+    { k:'warn', tag:'Forme', title:'Récupération en retrait avant votre séance de demain', todo:'Passez le fractionné en variante verte, ou décalez-le d’un jour.', facts:[['FC repos (3 jours)','58 bpm'],['Votre habitude','52 bpm'],['Sommeil','54 / 100']], rule:'FC repos au moins 5 bpm au-dessus de l’habitude, avec une séance intense prévue.', go:'Ouvrir la séance' },
+    { k:'info', tag:'Équipement', title:'Vos Pegasus approchent de leur limite', todo:'Prévoyez une nouvelle paire et alternez pendant la transition.', facts:[['Parcourus','642 km'],['Limite fixée','700 km']], rule:'À partir de 85 % du kilométrage maximum saisi.', go:'Voir l’équipement' },
+  ],
+  race: [
+    { k:'info', tag:'Course', title:'Semi-marathon dans 12 jours : place à l’affûtage', todo:'Réduisez le volume, gardez quelques rappels d’allure et ne testez rien de nouveau.', facts:[['Date','18 décembre'],['Temps visé','1 h 45']], rule:'Course de l’objectif à moins de 3 semaines.', go:'Voir mon objectif' },
+    { k:'info', tag:'Nutrition', title:'Préparez votre stratégie de course', todo:'Vérifiez vos prises de glucides et testez votre petit-déjeuner sur la prochaine sortie longue.', facts:[['Durée prévue','1 h 45']], rule:'Course de plus d’1 h 15 à moins de 3 semaines.', go:'Ouvrir la stratégie' },
+    { k:'ok', tag:'Régularité', title:'Préparation bien suivie', todo:'Rien à rattraper : ne compensez pas la baisse de volume.', facts:[['Séances faites','14 sur 15'],['Endurance facile','81 %']], rule:'Au moins 85 % des séances prévues réalisées.', go:'Voir le plan' },
+  ],
+  calm: []
+};
+const $ = id => document.getElementById(id);
+function toast(t){ const e=$('toast'); e.textContent=t; e.hidden=false; clearTimeout(e._t); e._t=setTimeout(()=>e.hidden=true,1800); }
+function calm(){ $('content').innerHTML='<div class="empty ok"><span class="tag">Tout va bien</span><span>Charge stable, récupération normale : continuez comme prévu.</span></div>'; }
+function show(key){
+  document.querySelectorAll('#demo button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.s===key));
+  if(!S[key].length) return calm();
+  $('content').innerHTML='<ul class="list">'+S[key].map(a=>`
+    <li class="item ${a.k}">
+      <span class="tag">${a.tag}</span>
+      <div>
+        <p class="title">${a.title}</p>
+        <p class="todo">${a.todo}</p>
+        <details class="why"><summary>Pourquoi ce conseil ?</summary>
+          <div class="facts">${a.facts.map(f=>`<span>${f[0]}<b>${f[1]}</b></span>`).join('')}</div>${a.rule}</details>
+      </div>
+      <div class="actions"><button class="go" data-go="${a.go}">${a.go}</button><button class="hide">Masquer cette semaine</button></div>
+    </li>`).join('')+'</ul>';
+}
+$('demo').addEventListener('click', e=>{ if(e.target.dataset.s) show(e.target.dataset.s); });
+$('content').addEventListener('click', e=>{
+  if(e.target.dataset.go) toast('Dans l’appli : '+e.target.dataset.go.toLowerCase());
+  if(e.target.className==='hide'){ e.target.closest('li').remove(); if(!document.querySelector('.item')) calm(); }
+});
+show('load');
+</script>
+</body>
+</html>
