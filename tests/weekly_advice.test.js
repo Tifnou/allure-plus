@@ -51,3 +51,15 @@ test('sommeil : bilan bon / insuffisant, hors limite des 3, masquable', () => {
   assert.deepStrictEqual(W.buildAdvice({ now: NOW, nights: nights(5, 50), raceDate: ago(-5), raceDurationSec: 6000 }).map(a => a.id), ['race', 'sleep', 'nutrition']);
   assert.deepStrictEqual(W.buildAdvice({ now: NOW, nights: nights(5, 50), hidden: ['sleep'] }), []);
 });
+
+test('conseils détaillés : objectif chiffré de charge, point sommeil à améliorer', () => {
+  const activities = [...[8, 15, 22, 29].map(n => run(n, 14)), run(1, 30)];
+  const [load] = W.buildAdvice({ now: NOW, activities, efPace: '6\'00-6\'30/km', nextSession: 'EF 45 min' });
+  assert.match(load.steps[0], /entre 23 et 30 km/);
+  assert.match(load.steps[1], /à 6'00-6'30\/km/);
+  assert.match(load.steps[2], /EF 45 min/);
+  const nights = Array.from({ length: 7 }, (_, i) => ({ date: ago(i), sec: (i === 0 ? 9.5 : 7.2) * 3600, score: 80 }));
+  const [sleep] = W.buildAdvice({ now: NOW, nights });
+  assert.strictEqual(sleep.steps.length, 3);
+  assert.match(sleep.steps[2], /régularité/);
+});

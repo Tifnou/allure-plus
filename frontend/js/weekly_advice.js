@@ -36,6 +36,25 @@ function advicePlanSessions() {
   return out;
 }
 
+// Allure d'endurance (zones Allure+, jamais un % recopié) et prochaine séance non faite de la semaine
+function adviceTrainingInfo() {
+  const info = {};
+  try {
+    const r = calcAllureRef('EF', getVmaFromState());
+    const f = s => Math.floor(s / 60) + "'" + String(s % 60).padStart(2, '0') + '"';
+    if (r) info.efPace = `${f(r.paceMin)}–${f(r.paceMax)}/km`;
+  } catch (e) { /* VMA inconnue : pas d'allure */ }
+  try {
+    const now = Date.now();
+    const week = (campusState.weeks || []).find(w => w.weekDate <= now && now < w.weekDate + 7 * 86400000);
+    const doneMap = JSON.parse(localStorage.getItem('suivi_local_done') || '{}');
+    const next = week && (week.sessions || []).find(s =>
+      !(typeof isStrengthSession === 'function' && isStrengthSession(s)) && (doneMap[(week._id || '') + '_' + s.trainingIndex] || s.status) !== 'done');
+    if (next) info.nextSession = next.displayName || next.name;
+  } catch (e) { /* pas de plan */ }
+  return info;
+}
+
 function adviceRaceInfo() {
   const goal = typeof campusState !== 'undefined' ? campusState.goal : null;
   if (!goal || !goal.competitionDate) return {};
@@ -71,9 +90,10 @@ async function renderWeeklyAdvice() {
     gear: Array.isArray(gear) ? gear : [],
     restingHr: ((hr && hr.data) || []).map(d => ({ date: d.data?.calendarDate || d.date, bpm: d.data?.restingHeartRate })),
     sleepScore: nights.length ? nights[nights.length - 1].sleepScore : null,
-    nights: nights.map(n => ({ date: n.calendarDate || n.date, sec: n.sleepTimeSeconds, score: n.sleepScore })),
+    nights: nights.map(n => ({ date: n.calendarDate || n.date, sec: n.sleepTimeSeconds, score: n.sleepScore, deep: n.deepSleepSeconds, rem: n.remSleepSeconds })),
     planSessions: advicePlanSessions(),
     ...adviceRaceInfo(),
+    ...adviceTrainingInfo(),
   };
   drawWeeklyAdvice(box, input);
 }
@@ -89,7 +109,7 @@ function drawWeeklyAdvice(box, input) {
           <div>
             <p class="wa-title">${esc(a.title)}</p>
             ${a.summary ? `<p class="wa-todo"><b>${esc(a.summary)}.</b></p>` : ''}
-            <p class="wa-todo">${esc(a.todo)}</p>
+            ${a.steps ? `<ul class="wa-steps">${a.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : `<p class="wa-todo">${esc(a.todo)}</p>`}
             <details class="wa-why"><summary>Pourquoi ce conseil ?</summary>
               <div class="wa-facts">${a.facts.map(f => `<span>${esc(f[0])}<b>${esc(f[1])}</b></span>`).join('')}</div>${esc(a.rule)}</details>
           </div>

@@ -15,6 +15,8 @@
 [data-theme="dark"] .wa-ok .wa-tag { color: #6fd694; }
 .wa-title { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
 .wa-todo { margin: 0; font-size: 13px; max-width: 70ch; }
+.wa-steps { margin: 6px 0 0; padding-left: 18px; font-size: 13px; max-width: 78ch; }
+.wa-steps li { margin-top: 3px; }
 .wa-why { margin-top: 6px; }
 .wa-why summary, .wa-bases summary { cursor: pointer; }
 .wa-why summary { width: max-content; }

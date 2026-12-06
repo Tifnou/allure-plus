@@ -18,6 +18,9 @@
     sleepMinNights: 4,          // sur les 7 dernières
     sleepBadSec: 6 * 3600, sleepShortSec: 7 * 3600,
     sleepBadScore: 60, sleepFairScore: 70, sleepGoodScore: 75,
+    sleepSpreadSec: 2 * 3600,   // écart entre la nuit la plus longue et la plus courte
+    sleepPhaseDropPts: 3,       // recul d’une phase (points de %) face à l’habitude
+    loadCapLow: 0.75,           // plancher conseillé : 75 % des 7 derniers jours
   };
 
   const time = d => new Date(String(d).replace(' ', 'T')).getTime();
@@ -88,17 +91,35 @@
     const level = (sec < CFG.sleepBadSec || (score != null && score < CFG.sleepBadScore)) ? 'bad'
       : (sec < CFG.sleepShortSec || (score != null && score < CFG.sleepFairScore)) ? 'short'
       : (score == null || score >= CFG.sleepGoodScore) ? 'good' : 'fair';
+    const sorted = [...recent].sort((a, b) => a.sec - b.sec);
+    // part d’une phase (% du sommeil), seulement sur les nuits qui la fournissent
+    const share = (list, key) => { const l = list.filter(n => n[key] > 0); return l.length >= 4 ? Math.round(mean(l.map(n => n[key] / n.sec)) * 100) : null; };
     return { level, sec, score, nights: recent.length,
+      best: sorted[sorted.length - 1], worst: sorted[0], spreadSec: sorted[sorted.length - 1].sec - sorted[0].sec,
+      deepPct: share(recent, 'deep'), deepHabit: older.length >= 10 ? share(older, 'deep') : null,
+      remPct: share(recent, 'rem'), remHabit: older.length >= 10 ? share(older, 'rem') : null,
       shortNights: recent.filter(n => n.sec < CFG.sleepBadSec).length,
       deltaMin: older.length >= 10 ? Math.round((sec - mean(older.map(n => n.sec))) / 60) : null };
   }
 
   const SLEEP_TEXT = {
-    bad:   { kind: 'warn', title: 'Sommeil insuffisant ces derniers jours', todo: 'Avancez le coucher de 30 minutes plusieurs soirs de suite et n’ajoutez pas d’intensité tant que cela dure.' },
-    short: { kind: 'info', title: 'Sommeil un peu juste', todo: 'Visez au moins 7 h : un coucher un peu plus tôt et un réveil à heure régulière suffisent souvent.' },
-    fair:  { kind: 'info', title: 'Sommeil correct, qualité moyenne', todo: 'La durée y est. Essayez une chambre plus fraîche et moins d’écrans avant de dormir.' },
-    good:  { kind: 'ok',   title: 'Bon sommeil cette semaine', todo: 'Gardez ce rythme : c’est votre meilleure récupération.' },
+    bad:   { kind: 'warn', title: 'Sommeil insuffisant ces derniers jours', action: 'Pas d’intensité en plus : remplacez une séance dure par de l’endurance facile tant que cela dure.' },
+    short: { kind: 'info', title: 'Sommeil un peu juste', action: 'Gardez vos séances, mais placez la plus dure après votre meilleure nuit.' },
+    fair:  { kind: 'info', title: 'Sommeil correct, qualité moyenne', action: 'Vous pouvez suivre vos séances ; surveillez vos sensations sur la plus dure.' },
+    good:  { kind: 'ok',   title: 'Bon sommeil cette semaine', action: 'Vous pouvez faire vos séances intenses normalement.' },
   };
+  const weekday = d => new Date(d + 'T00:00:00').toLocaleDateString('fr-FR', { weekday: 'long' });
+
+  // Un seul point à améliorer, le plus marquant
+  function sleepFocus(s) {
+    if (s.sec < CFG.sleepShortSec) return `À améliorer : la durée. Il manque ${Math.round((CFG.sleepShortSec - s.sec) / 60)} min pour atteindre 7 h ; avancez le coucher d’autant.`;
+    if (s.spreadSec > CFG.sleepSpreadSec) return `À améliorer : la régularité. ${hm(s.spreadSec)} d’écart entre vos nuits ; gardez la même heure de réveil, week-end compris.`;
+    if (s.deepPct != null && s.deepHabit != null && s.deepHabit - s.deepPct >= CFG.sleepPhaseDropPts)
+      return `À surveiller : sommeil profond en recul (${s.deepPct} % contre ${s.deepHabit} %). Chambre fraîche, pas d’alcool ni de gros repas tard.`;
+    if (s.remPct != null && s.remHabit != null && s.remHabit - s.remPct >= CFG.sleepPhaseDropPts)
+      return `À surveiller : sommeil paradoxal en recul (${s.remPct} % contre ${s.remHabit} %). Il se concentre en fin de nuit : évitez de raccourcir le réveil.`;
+    return 'Rien à corriger : durée, régularité et phases sont satisfaisantes.';
+  }
 
   function sleepAdvice(s) {
     const t = SLEEP_TEXT[s.level];
@@ -106,9 +127,28 @@
     if (s.score != null) facts.push(['Score Garmin moyen', s.score + ' / 100']);
     facts.push(['Nuits de moins de 6 h', s.shortNights + ' sur ' + s.nights]);
     if (s.deltaMin != null) facts.push(['Face à vos semaines précédentes', (s.deltaMin > 0 ? '+' : s.deltaMin < 0 ? '−' : '') + Math.abs(s.deltaMin) + ' min']);
-    return { id: 'sleep', kind: t.kind, tag: 'Sommeil', title: t.title, todo: t.todo, facts,
+    if (s.deepPct != null) facts.push(['Sommeil profond', s.deepPct + ' %' + (s.deepHabit != null ? ` (habitude ${s.deepHabit} %)` : '')]);
+    if (s.remPct != null) facts.push(['Sommeil paradoxal', s.remPct + ' %' + (s.remHabit != null ? ` (habitude ${s.remHabit} %)` : '')]);
+    const steps = [t.action,
+      `Meilleure nuit : réveil de ${weekday(s.best.date)}, ${hm(s.best.sec)}. La plus courte : ${weekday(s.worst.date)}, ${hm(s.worst.sec)}.`,
+      sleepFocus(s)];
+    return { id: 'sleep', kind: t.kind, tag: 'Sommeil', title: t.title, steps, facts,
       summary: hm(s.sec) + ' par nuit en moyenne' + (s.score != null ? ', score ' + s.score + ' / 100' : ''),
       rule: `Moyenne de vos ${s.nights} dernières nuits mesurées par la montre (repère : 7 h au moins).`, page: 'health', go: 'Voir mon sommeil' };
+  }
+
+  function loadAdvice(load, input) {
+    const low = Math.round(Math.max(load.avgKm, load.lastKm * CFG.loadCapLow));
+    const steps = [
+      `Les 7 prochains jours : entre ${low} et ${load.lastKm} km, sans dépasser la semaine écoulée.`,
+      `Sorties faciles${input.efPace ? ` à ${input.efPace}` : ''}, en pouvant parler ; au plus une séance intense, suivie d’un jour sans course.`,
+    ];
+    if (input.nextSession) steps.push(`Prochaine séance du plan : « ${input.nextSession} ». Si les jambes sont lourdes, raccourcissez-la.`);
+    return { id: 'load', kind: 'warn', tag: 'Charge', title: 'Votre volume a nettement augmenté',
+      summary: `De ${load.avgKm} km par semaine en moyenne à ${load.lastKm} km sur les 7 derniers jours`, steps,
+      facts: [['7 derniers jours', load.lastKm + ' km'], ['Moyenne des 4 semaines avant', load.avgKm + ' km'], ['Écart', '+' + load.pct + ' %']],
+      rule: `Affiché quand les 7 derniers jours dépassent cette moyenne de plus de ${Math.round((CFG.loadRatio - 1) * 100)} %. À surveiller : douleur aux tendons, aux tibias ou aux genoux.`,
+      page: 'stats', go: 'Voir mes statistiques' };
   }
 
   /** Renvoie les conseils déclenchés, par priorité, sans les masqués, au plus CFG.max, plus le bilan sommeil (toujours présent s'il y a assez de nuits). */
@@ -129,10 +169,7 @@
       rule: `Affiché quand la FC de repos dépasse votre habitude d'au moins ${CFG.hrDeltaBpm} bpm.`, page: 'health', go: 'Voir mes indicateurs' });
 
     const load = loadRule(input.activities, now);
-    if (load) out.push({ id: 'load', kind: 'warn', tag: 'Charge', title: 'Votre volume a nettement augmenté',
-      todo: 'Gardez les prochaines sorties faciles et évitez d\'ajouter une séance.',
-      facts: [['7 derniers jours', load.lastKm + ' km'], ['Moyenne des 4 semaines avant', load.avgKm + ' km'], ['Écart', '+' + load.pct + ' %']],
-      rule: `Affiché quand les 7 derniers jours dépassent cette moyenne de plus de ${Math.round((CFG.loadRatio - 1) * 100)} %.`, page: 'stats', go: 'Voir mes statistiques' });
+    if (load) out.push(loadAdvice(load, input));
 
     if (days != null && input.raceDurationSec > CFG.nutritionMinSec) out.push({ id: 'nutrition', kind: 'info', tag: 'Nutrition',
       title: 'Préparez votre stratégie de course',
