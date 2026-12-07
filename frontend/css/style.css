@@ -790,6 +790,12 @@ button.nav-item{background:none;border:none;width:100%;text-align:left;font-fami
 .race-group-count{font-family:var(--font-body);font-size:11.5px;color:var(--text-muted);}
 .race-group-best{margin-left:auto;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--accent-text);}
 .race-group-body{border-top:1px solid var(--border);background:var(--card-bg);}
+/* Categorie depliee : bandeau plein dans la couleur d'accent et cadre assorti,
+   pour la distinguer de ses courses (":root" pour passer devant skin_pro.css). */
+:root #page-records .race-group-card:has(.race-group-chevron--open){border:2px solid color-mix(in srgb,var(--accent) 78%,#000);}
+:root #page-records .race-group-header:has(.race-group-chevron--open){background:color-mix(in srgb,var(--accent) 78%,#000);}
+:root #page-records .race-group-header:has(.race-group-chevron--open):hover{background:color-mix(in srgb,var(--accent) 68%,#000);}
+:root #page-records .race-group-header:has(.race-group-chevron--open) > span{color:#fff;}
 
 /* ═══════════════════════════════════════════════
    PAGE SANTÉ/PERFORMANCE
