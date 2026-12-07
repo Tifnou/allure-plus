@@ -2548,6 +2548,24 @@
    "lat": 47.2321
   },
   {
+   "name": "HOKA Semi de Paris",
+   "city": "Paris",
+   "postcode": "75008",
+   "dept": "75",
+   "start": "2027-03-07",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    21.1
+   ],
+   "url": "https://www.ouest-france.fr/sport/running/marathon/marathon-de-paris/le-semi-marathon-de-paris-change-completement-de-decor-en-2027-voici-le-parcours-avec-toutes-ses-nouveautes-et-une-arrivee-spectaculaire-7df74816-e9e0-11f1-86c1-70195b4d2e52",
+   "verifiedAt": "2026-12-07",
+   "unconfirmed": true,
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
    "name": "Les Foulées Guinoises",
    "city": "Guînes",
    "postcode": "62340",
@@ -4061,6 +4079,23 @@
    "lat": 50.7651
   },
   {
+   "name": "ASICS Marathon de Paris",
+   "city": "Paris",
+   "postcode": "75008",
+   "dept": "75",
+   "start": "2027-04-04",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    42.195
+   ],
+   "url": "https://www.asicsmarathondeparis.com/",
+   "verifiedAt": "2026-12-07",
+   "lon": 2.347,
+   "lat": 48.8589
+  },
+  {
    "name": "Entrelacs Run and Trail",
    "city": "Albens",
    "postcode": "73410",
@@ -4782,6 +4817,27 @@
    "lat": 47.2382
   },
   {
+   "name": "Marathon du Lac d'Annecy",
+   "city": "Annecy",
+   "postcode": "74000",
+   "dept": "74",
+   "start": "2027-04-24",
+   "end": "2027-04-25",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10,
+    21.1,
+    42.195
+   ],
+   "url": "https://www.hautesavoiemontblanc-tourisme.com/offres/marathon-international-du-lac-dannecy-annecy-fr-6378014/",
+   "verifiedAt": "2026-12-07",
+   "lon": 6.1264,
+   "lat": 45.9024
+  },
+  {
    "name": "Marathon International de Biarritz Pays Basque",
    "city": "Biarritz",
    "postcode": "64200",
@@ -5121,6 +5177,26 @@
    "lat": 45.8647
   },
   {
+   "name": "Courses de Strasbourg Eurométropole",
+   "city": "Strasbourg",
+   "postcode": "67000",
+   "dept": "67",
+   "start": "2027-05-07",
+   "end": "2027-05-09",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    5,
+    10,
+    21.1
+   ],
+   "url": "https://www.coursesdestrasbourg.eu/",
+   "verifiedAt": "2026-12-07",
+   "lon": 7.7621,
+   "lat": 48.5691
+  },
+  {
    "name": "La Houle en cavale",
    "city": "Cancale",
    "postcode": "35260",
@@ -5283,6 +5359,27 @@
    "verifiedAt": "2026-12-04",
    "lon": 3.3462,
    "lat": 44.4549
+  },
+  {
+   "name": "Marathon de la Loire",
+   "city": "Saumur",
+   "postcode": "49400",
+   "dept": "49",
+   "start": "2027-05-15",
+   "end": "2027-05-16",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    21.1,
+    42.195
+   ],
+   "url": "https://www.ouest-france.fr/sport/running/marathon/marathon-de-la-loire-2027-les-inscriptions-sont-lancees-une-nouvelle-course-de-10-km-fait-son-apparition-32617f98-a089-11f1-a9be-af36b8f2f435",
+   "verifiedAt": "2026-12-07",
+   "unconfirmed": true,
+   "lon": -0.0837,
+   "lat": 47.2645
   },
   {
    "name": "Marathon du Clair de Lune (Moonlight Marathon)",
@@ -5571,6 +5668,27 @@
    "unconfirmed": true,
    "lon": 6.7507,
    "lat": 45.9579
+  },
+  {
+   "name": "Marathon Royan U Côte de Beauté",
+   "city": "Royan",
+   "postcode": "17200",
+   "dept": "17",
+   "start": "2027-05-22",
+   "end": "2027-05-23",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    10,
+    21.1,
+    42.195
+   ],
+   "url": "https://www.marathonroyancotedebeaute.fr/",
+   "registrationUrl": "https://www.klikego.com/inscription/10eme-edition-du-marathon-royan-u-cote-de-beaute-2027/running-course-a-pied/1446588740963-17",
+   "verifiedAt": "2026-12-07",
+   "lon": -1.0127,
+   "lat": 45.6343
   },
   {
    "name": "Trail du Cap Orne / Ultra Trail du Cap Orne",
@@ -6607,6 +6725,30 @@
    "lat": -21.309
   },
   {
+   "name": "Festival des Templiers (Grand Trail des Templiers)",
+   "city": "Millau",
+   "postcode": "12100",
+   "dept": "12",
+   "start": "2027-10-21",
+   "end": "2027-10-24",
+   "activities": [
+    "Trail"
+   ],
+   "distances": [
+    31.5,
+    33.5,
+    46.5,
+    50.5,
+    60.1,
+    80,
+    100.5
+   ],
+   "url": "https://www.festivaldestempliers.com/",
+   "verifiedAt": "2026-12-07",
+   "lon": 2.9806,
+   "lat": 44.0966
+  },
+  {
    "name": "Marseille-Cassis",
    "city": "Marseille",
    "postcode": "13001",
@@ -6623,7 +6765,25 @@
    "verifiedAt": "2026-12-04",
    "lon": 5.3806,
    "lat": 43.2803
+  },
+  {
+   "name": "Marathon des Alpes-Maritimes Nice-Cannes",
+   "city": "Nice",
+   "postcode": "06000",
+   "dept": "06",
+   "start": "2027-11-07",
+   "activities": [
+    "Course à pied"
+   ],
+   "distances": [
+    42.195
+   ],
+   "url": "https://www.marathon06.com/",
+   "registrationUrl": "https://in.inscription-sport-up.com/marathon-nice-cannes-20271107?currentPage=select-competition",
+   "verifiedAt": "2026-12-07",
+   "lon": 7.2528,
+   "lat": 43.7032
   }
  ],
- "updatedAt": "2026-12-04"
+ "updatedAt": "2026-12-07"
 }

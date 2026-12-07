@@ -1,0 +1,4 @@
+[
+ {"name":"HOKA Semi de Paris","city":"Paris","postcode":"75008","dept":"75","start":"2027-03-07","activities":["Course à pied"],"distances":[21.1],"url":"https://www.ouest-france.fr/sport/running/marathon/marathon-de-paris/le-semi-marathon-de-paris-change-completement-de-decor-en-2027-voici-le-parcours-avec-toutes-ses-nouveautes-et-une-arrivee-spectaculaire-7df74816-e9e0-11f1-86c1-70195b4d2e52"},
+ {"name":"Marathon de la Loire","city":"Saumur","postcode":"49400","dept":"49","start":"2027-05-15","end":"2027-05-16","activities":["Course à pied"],"distances":[10,21.1,42.195],"url":"https://www.ouest-france.fr/sport/running/marathon/marathon-de-la-loire-2027-les-inscriptions-sont-lancees-une-nouvelle-course-de-10-km-fait-son-apparition-32617f98-a089-11f1-a9be-af36b8f2f435"}
+]
