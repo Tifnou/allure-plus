@@ -2850,9 +2850,13 @@ app.delete('/api/races/:id/certificate', requireSession, (req, res) => {
 // Le kilometrage par paire est la somme des distances des activites assignees
 // au moment de l'assignation (snapshot, pas de reappel Garmin necessaire pour
 // recalculer le total a chaque affichage).
-function computeGearKm(gearId, activityGear) {
+// Une sortie ANTERIEURE a la "date de premiere utilisation" de la paire n'a pas
+// pu etre courue avec elle (assignations creees a tort en ouvrant une vieille
+// activite) : elle ne compte pas. Rien n'est supprime.
+function computeGearKm(gear, activityGear) {
+  const since = gear.firstUseDate ? String(gear.firstUseDate).slice(0, 10) : '';
   return Object.values(activityGear)
-    .filter(a => a.gearId === gearId)
+    .filter(a => a.gearId === gear.id && !(since && a.date && String(a.date).slice(0, 10) < since))
     .reduce((sum, a) => sum + (Number(a.distanceKm) || 0), 0);
 }
 
@@ -2936,7 +2940,7 @@ app.get('/api/gear', requireSession, async (req, res) => {
   await autoAssignDefaultGear(req.session);
   const gear = readScoped(GEAR_FILE, req.session.email, []);
   const activityGear = readScoped(ACTIVITY_GEAR_FILE, req.session.email, {});
-  const withKm = gear.map(g => ({ ...g, currentKm: Math.round(computeGearKm(g.id, activityGear) * 10) / 10 }));
+  const withKm = gear.map(g => ({ ...g, currentKm: Math.round(computeGearKm(g, activityGear) * 10) / 10 }));
   res.json(withKm);
 });
 

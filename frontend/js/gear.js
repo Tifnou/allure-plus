@@ -220,17 +220,26 @@ async function mountActivityGearField(activity) {
 
   let assigned = null;
   try { assigned = await fetch(`${API}/api/activity-gear/${activity.id}`).then(r => r.json()); } catch (e) {}
-  const defaultGear = isHike ? null : _gearData.find(g => g.type === (isTrail ? 'trail' : 'route') && g.isDefault);
-  const selectedId = assigned?.gearId || defaultGear?.id || '';
+  // Seules les paires deja utilisees a la date de la sortie sont possibles
+  const day = String(activity.date || '').slice(0, 10);
+  const startOf = d => String(d || '').slice(0, 10);
+  const usable = _gearData.filter(g => !(day && g.firstUseDate && day < startOf(g.firstUseDate)));
+  // La paire par defaut ne s'applique qu'a partir de sa premiere utilisation
+  // (ou, sans date saisie, de sa creation) : jamais a une sortie plus ancienne.
+  const defaultGear = isHike ? null : usable.find(g => g.type === (isTrail ? 'trail' : 'route') && g.isDefault
+    && !(day && day < startOf(g.firstUseDate || g.createdAt)));
+  // Une assignation devenue impossible (paire posterieure a la sortie) est ignoree
+  const assignedId = usable.some(g => g.id === assigned?.gearId) ? assigned.gearId : '';
+  const selectedId = assignedId || defaultGear?.id || '';
 
   wrap.innerHTML = `<select id="activity-gear-select" class="activity-gear-select">
     <option value="">Non renseigné</option>
-    ${_gearData.map(g => `<option value="${g.id}" ${g.id === selectedId ? 'selected' : ''}>${escapeHtml(g.name)}${g.type === 'trail' ? ' (trail)' : ''}</option>`).join('')}
+    ${usable.map(g =>`<option value="${g.id}" ${g.id === selectedId ? 'selected' : ''}>${escapeHtml(g.name)}${g.type === 'trail' ? ' (trail)' : ''}</option>`).join('')}
   </select>`;
 
   el('activity-gear-select').onchange = (e) => assignActivityGear(activity, e.target.value);
 
-  if (!assigned && defaultGear) assignActivityGear(activity, defaultGear.id, /*silent*/ true);
+  if (!assignedId && defaultGear) assignActivityGear(activity, defaultGear.id, /*silent*/ true);
 }
 
 async function assignActivityGear(activity, gearId, silent = false) {
