@@ -183,7 +183,37 @@ function flattenPlannedExercises(session) {
       (tail.exercises || []).forEach(ex => out.push({ ...ex, blockType: tail.blockType || null, blockIdx, repIdx: block.repeat || 1, blockRepeat: repeat, explicitRoles: !!tail.explicitRoles }));
     }
   });
-  return out;
+  return groupLooseSeries(out);
+}
+
+// Série écrite « à plat » : effort, récup, effort, récup, effort… posés l'un derrière l'autre hors bloc répété
+// (3 × 8' r 2' saisi en trois efforts). C'est la même chose qu'un bloc répété : on leur donne un bloc commun pour
+// que le détail par étape et la moyenne les traitent comme une série. Condition stricte : efforts identiques,
+// séparés par la MÊME récup ; deux efforts identiques collés (sans récup) restent séparés (8' + 8' = un 16' voulu).
+function groupLooseSeries(entries) {
+  const free = e => (e.blockRepeat || 1) === 1 && e.blockType !== 'warm-up' && e.blockType !== 'cool-down';
+  const isWork = e => e && free(e) && e.exerciseType === 'running' && !_isRestEx(e);
+  const isRest = e => e && free(e) && _isRestEx(e);
+  let nextId = 1000;
+  for (let i = 0; i < entries.length; i++) {
+    if (!isWork(entries[i])) continue;
+    const key = plannedEffortKey(entries[i]);
+    const works = [i], rests = [];
+    let k = i + 1;
+    while (isRest(entries[k]) && isWork(entries[k + 1]) && plannedEffortKey(entries[k + 1]) === key
+      && (!rests.length || plannedEffortKey(entries[k]) === plannedEffortKey(entries[rests[0]]))) {
+      rests.push(k); works.push(k + 1); k += 2;
+    }
+    if (works.length < 2) continue;
+    const id = nextId++;
+    const n = works.length;
+    works.forEach((wi, r) => {
+      Object.assign(entries[wi], { blockIdx: id, repIdx: r, blockRepeat: n });
+      if (r < rests.length) Object.assign(entries[rests[r]], { blockIdx: id, repIdx: r, blockRepeat: n });
+    });
+    i = k - 1;
+  }
+  return entries;
 }
 
 function resolvePlannedExerciseZone(ex, goalType) {
