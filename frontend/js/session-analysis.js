@@ -145,12 +145,42 @@ function durationsToSeconds(durations) {
   return (durations || []).reduce((sum, d) => sum + (d.timeUnit === 'minutes' ? d.value * 60 : (d.value || 0)), 0);
 }
 
+// Identité d'un effort : même durée, même allure, même sous-zone, même terrain.
+function plannedEffortKey(ex) {
+  return JSON.stringify([ex.exerciseType, durationsToSeconds(ex.durations), ex.pace || null, ex.sub || null, ex.terrainIncline || null]);
+}
+const _isRestEx = ex => ex.exerciseType === 'recuperation' || (ex.exerciseType === 'running' && ['easy', 'comfortable'].includes(ex.pace?.perception));
+// « 3 × 8' r 2' » est souvent écrit « 2 × (8' + récup 2') » puis un dernier 8' SANS récup (pas de pause avant le
+// retour au calme). Pour l'analyse c'est UNE série de 3 répétitions : on rattache ce dernier effort, identique à
+// celui du bloc répété et placé juste après lui, au bloc (une répétition de plus, sans récup).
+function trailingRepIndex(blocks) {
+  const joins = new Map(); // indice du bloc suivant -> indice du bloc répété
+  blocks.forEach((a, i) => {
+    const b = blocks[i + 1];
+    if (!b || (a.repeat || 1) < 2 || (b.repeat || 1) !== 1) return;
+    if ([a, b].some(x => x.blockType === 'warm-up' || x.blockType === 'cool-down')) return;
+    const aWork = (a.exercises || []).filter(e => !_isRestEx(e) && e.exerciseType === 'running');
+    const bEx = b.exercises || [];
+    if (aWork.length !== 1 || bEx.length !== 1) return;
+    if (plannedEffortKey(aWork[0]) === plannedEffortKey(bEx[0])) joins.set(i + 1, i);
+  });
+  return joins;
+}
+
 function flattenPlannedExercises(session) {
   const out = [];
-  (session.exercisesBlocks || []).forEach((block, blockIdx) => {
-    const repeat = block.repeat || 1;
-    for (let r = 0; r < repeat; r++) {
+  const blocks = session.exercisesBlocks || [];
+  const joins = trailingRepIndex(blocks);
+  const joined = new Set(joins.values());
+  blocks.forEach((block, blockIdx) => {
+    if (joins.has(blockIdx)) return;   // rattaché au bloc répété qui le précède (voir ci-dessous)
+    const repeat = (block.repeat || 1) + (joined.has(blockIdx) ? 1 : 0);
+    for (let r = 0; r < (block.repeat || 1); r++) {
       (block.exercises || []).forEach(ex => out.push({ ...ex, blockType: block.blockType || null, blockIdx, repIdx: r, blockRepeat: repeat, explicitRoles: !!block.explicitRoles }));
+    }
+    if (joined.has(blockIdx)) {
+      const tail = blocks[blockIdx + 1];
+      (tail.exercises || []).forEach(ex => out.push({ ...ex, blockType: tail.blockType || null, blockIdx, repIdx: block.repeat || 1, blockRepeat: repeat, explicitRoles: !!tail.explicitRoles }));
     }
   });
   return out;
