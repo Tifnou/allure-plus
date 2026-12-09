@@ -186,32 +186,43 @@ function flattenPlannedExercises(session) {
   return groupLooseSeries(out);
 }
 
-// Série écrite « à plat » : effort, récup, effort, récup, effort… posés l'un derrière l'autre hors bloc répété
-// (3 × 8' r 2' saisi en trois efforts). C'est la même chose qu'un bloc répété : on leur donne un bloc commun pour
-// que le détail par étape et la moyenne les traitent comme une série. Condition stricte : efforts identiques,
-// séparés par la MÊME récup ; deux efforts identiques collés (sans récup) restent séparés (8' + 8' = un 16' voulu).
+// Série écrite « à plat » : une séquence d'étapes répétée à l'identique, posée hors bloc répété — un effort + sa
+// récup (3 × 8' r 2' saisi en trois efforts) ou plusieurs efforts (1' AS21 + 2' AS42 + 3' Tempo + 2' récup, deux fois
+// à la suite). C'est la même chose qu'un bloc répété : on leur donne un bloc commun pour que le détail par étape et
+// les moyennes (étape par étape) les traitent comme une série. La dernière répétition peut ne pas avoir sa récup.
+// Conditions strictes (jamais de regroupement hasardeux) : étapes strictement identiques ; la séquence contient une
+// récup OU au moins deux efforts différents (deux efforts identiques collés, 8' + 8', restent un 16' voulu).
+const LOOSE_UNIT_MAX = 8;
 function groupLooseSeries(entries) {
-  const free = e => (e.blockRepeat || 1) === 1 && e.blockType !== 'warm-up' && e.blockType !== 'cool-down';
-  const isWork = e => e && free(e) && e.exerciseType === 'running' && !_isRestEx(e);
-  const isRest = e => e && free(e) && _isRestEx(e);
+  const free = e => !!e && (e.blockRepeat || 1) === 1 && e.blockType !== 'warm-up' && e.blockType !== 'cool-down';
+  const isRest = e => free(e) && _isRestEx(e);
+  const isWork = e => free(e) && e.exerciseType === 'running' && !_isRestEx(e);
+  const keys = entries.map(e => plannedEffortKey(e));
   let nextId = 1000;
   for (let i = 0; i < entries.length; i++) {
     if (!isWork(entries[i])) continue;
-    const key = plannedEffortKey(entries[i]);
-    const works = [i], rests = [];
-    let k = i + 1;
-    while (isRest(entries[k]) && isWork(entries[k + 1]) && plannedEffortKey(entries[k + 1]) === key
-      && (!rests.length || plannedEffortKey(entries[k]) === plannedEffortKey(entries[rests[0]]))) {
-      rests.push(k); works.push(k + 1); k += 2;
+    let best = null;
+    for (let L = 1; L <= LOOSE_UNIT_MAX && i + L <= entries.length; L++) {
+      const unit = entries.slice(i, i + L);
+      if (!unit.every(free)) break;
+      const hasRest = unit.some(isRest), distinct = new Set(unit.filter(isWork).map(e => plannedEffortKey(e))).size;
+      if (L === 1 || !(hasRest || distinct >= 2)) continue;
+      const same = (start, len) => { for (let t = 0; t < len; t++) { if (!free(entries[start + t]) || keys[start + t] !== keys[i + t]) return false; } return true; };
+      let n = 1;
+      while (i + (n + 1) * L <= entries.length && same(i + n * L, L)) n++;
+      let covered = n * L, partial = 0;
+      // dernière répétition sans sa récup finale (3 × 8' r 2' = T r T r T)
+      if (isRest(unit[L - 1]) && L > 1 && i + n * L + (L - 1) <= entries.length && same(i + n * L, L - 1)) { partial = L - 1; covered += partial; }
+      if (n + (partial ? 1 : 0) < 2) continue;
+      if (!best || covered > best.covered) best = { L, n, partial, covered };
     }
-    if (works.length < 2) continue;
-    const id = nextId++;
-    const n = works.length;
-    works.forEach((wi, r) => {
-      Object.assign(entries[wi], { blockIdx: id, repIdx: r, blockRepeat: n });
-      if (r < rests.length) Object.assign(entries[rests[r]], { blockIdx: id, repIdx: r, blockRepeat: n });
-    });
-    i = k - 1;
+    if (!best) continue;
+    const id = nextId++, total = best.n + (best.partial ? 1 : 0);
+    for (let t = 0; t < total; t++) {
+      const len = t < best.n ? best.L : best.partial;
+      for (let u = 0; u < len; u++) Object.assign(entries[i + t * best.L + u], { blockIdx: id, repIdx: t, blockRepeat: total });
+    }
+    i += best.covered - 1;
   }
   return entries;
 }
