@@ -2194,8 +2194,11 @@ button.nav-item{background:none;border:none;width:100%;text-align:left;font-fami
   gap: 6px;
   transition: background var(--transition);
 }
+/* Texte blanc impose : sinon la regle .btn-export-garmin:hover le repeint en
+   --accent-text, couleur du fond (texte invisible). */
 .btn-export-garmin--detail:hover {
-  background: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 80%, #000);
+  color: #fff;
 }
 .btn-generate-route {
   background: var(--bg-white);
