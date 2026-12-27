@@ -1,5 +1,5 @@
 #define MyAppName "Allure+"
-#define MyAppVersion "2.18.5"
+#define MyAppVersion "2.18.6"
 #define MyAppPublisher "Allure+"
 
 [Setup]

@@ -96,7 +96,7 @@ test('invitation : on propose une fois, on applique les mises à jour, on ne reh
   assert.equal(S.routineShareDecision({ state: 'declined', inviteSince: 's1', declinedAt: 1000 }, inbox, 1000 + 7 * 3600e3), 'ask');
   assert.equal(S.routineShareDecision({ state: 'declined', inviteSince: 's0' }, inbox), 'ask');        // nouvelle invitation
   assert.equal(S.routineShareDecision({ state: 'accepted', appliedUpdatedAt: '' }, inbox), 'apply');
-  assert.equal(S.routineShareDecision({ state: 'accepted', appliedUpdatedAt: inbox.updatedAt }, inbox), 'none');
+  assert.equal(S.routineShareDecision({ state: 'accepted', appliedUpdatedAt: inbox.updatedAt }, inbox), 'apply');   // rejoué : répare une semaine perdue
   assert.equal(S.routineShareDecision({ state: 'accepted', inviteSince: 's0', appliedUpdatedAt: 'x' }, { offered: true, since: 's1', updatedAt: 'y' }), 'ask');   // invitation neuve : on redemande
   assert.equal(S.routineShareDecision({ state: 'accepted', inviteSince: 's1', appliedUpdatedAt: 'x' }, { offered: true, since: 's1', updatedAt: 'y' }), 'apply');
   assert.equal(S.routineShareDecision({ state: 'accepted' }, { offered: false }), 'end');             // retiré par l'animateur
@@ -143,4 +143,14 @@ test('plan à venir : la routine partagée s\'arrête au début du plan', () => 
   const r = S.applySharedWeeks(store, payload, { now: NOW, anchorMonday: MON, from: 'a@b.c', isTouched: () => false, compile: compileRoutineDsl, nameOf: () => null, planStartMs: MON + 2 * WEEK });
   assert.deepEqual(r.applied.sort(), [MON, MON + WEEK]);
   assert.ok(!store.weeks[MON + 2 * WEEK]);
+});
+
+test('relève rejouée : sans effet si tout est en place, remet une semaine disparue', () => {
+  const payload = { weeks: [0, 1].map(i => ({ weekMs: MON + i * WEEK, phase: 'S1', sessions: [{ dsl: '10m EF', name: 'X', role: 'ef' }] })) };
+  const store = { v: 2, weeks: {} };
+  const ctx = { now: NOW, anchorMonday: MON, from: 'a@b.c', isTouched: () => false, compile: compileRoutineDsl, nameOf: () => null };
+  S.applySharedWeeks(store, payload, ctx);
+  assert.equal(S.applySharedWeeks(store, payload, ctx).changed, false);
+  delete store.weeks[MON + WEEK];
+  assert.deepEqual(S.applySharedWeeks(store, payload, ctx).applied, [MON + WEEK]);
 });

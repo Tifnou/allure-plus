@@ -83,6 +83,11 @@ function sanitizeShareFiche(f, compile, nameOf) {
   };
 }
 
+function _rsSameWeek(w, pw, sessions) {
+  const sig = (phase, list) => JSON.stringify([phase, list.map(s => [s.baseDsl || s.dsl, s.name, s.role, s.wuCd !== false])]);
+  return sig(w.phase, w.sessions || []) === sig(_rsClean(pw.phase, 3) || 'S1', sessions);
+}
+
 // Pose les semaines publiées dans le magasin du suiveur.
 // Règle (celle du moteur) : une semaine est remplacée SAUF si une séance y est pointée ou une
 // variante choisie. Jamais de semaine passée. Une semaine partagée que l'animateur ne publie plus
@@ -121,6 +126,8 @@ function applySharedWeeks(store, payload, ctx) {
       }
       return;
     }
+    // déjà en place à l'identique : rien à réécrire (la relève est rejouée à chaque fois)
+    if (existing && existing.shared && _rsSameWeek(existing, pw, sessions)) return;
     store.weeks[key] = {
       weekNum: n, phase: _rsClean(pw.phase, 3) || 'S1', phaseIdx: Number(pw.phaseIdx) || 0, target: null, cap: ctx.cap != null ? ctx.cap : 2, level: ctx.level || 2,
       caution: false, macro: pw.macro || null, signals: null, plan: null, race: null,
@@ -156,7 +163,7 @@ function leaveSharedWeeks(store, now, isTouched) {
 }
 
 // Rend un état d'invitation à partir de la réponse du serveur et de l'état local.
-//   local : { state: 'accepted'|'declined'|'left'|'ended'|null, inviteSince, appliedUpdatedAt }
+//   local : { state: 'accepted'|'declined'|'left'|'ended'|null, inviteSince }
 //   inbox : { offered, since, updatedAt }
 // → 'ask' (proposer), 'apply' (poser les semaines), 'end' (l'animateur a retiré ce suiveur), 'none'
 const RS_REASK_AFTER_MS = 6 * 3600 * 1000;   // « Pas maintenant » = on redemande plus tard, jamais un refus définitif
@@ -182,7 +189,9 @@ function routineShareDecision(local, inbox, now) {
     // une invitation NEUVE (l'animateur a arrêté puis repartagé : `since` différent) se redemande toujours —
     // l'ancien « oui » ne vaut pas pour une autre routine
     if (inbox.since && local.inviteSince && inbox.since !== local.inviteSince) return 'ask';
-    return (inbox.updatedAt || '') > (local.appliedUpdatedAt || '') ? 'apply' : 'none';
+    // toujours réappliquer (sans effet si tout est en place) : l'état « à jour » et les semaines sont
+    // synchronisés séparément, un autre appareil peut avoir réécrit les semaines sans les nouvelles
+    return 'apply';
   }
   // pas (ou plus) membre : on ne repropose que pour une NOUVELLE invitation (since différent)
   if (st === 'declined' && local.inviteSince === inbox.since) {
@@ -341,7 +350,9 @@ async function applyRoutineShare(inbox) {
     planStartMs: planInfo ? planInfo.startMs : null,
   });
   if (r.changed) saveRoutineStore(store);
-  saveRoutineShareState({ ...local, appliedUpdatedAt: inbox.updatedAt || '', lastAppliedAt: Date.now() });
+  if (r.changed || local.appliedUpdatedAt !== (inbox.updatedAt || '')) {
+    saveRoutineShareState({ ...local, appliedUpdatedAt: inbox.updatedAt || '', lastAppliedAt: Date.now() });
+  }
   if (r.changed) {
     if (r.kept.length) showToast(r.realigned.length
       ? 'Routine partagée mise à jour : les séances pointées ou à variante choisie sont restées telles quelles, les autres ont suivi ton animateur.'
